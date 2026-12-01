@@ -1,0 +1,135 @@
+{
+ "w_ar_assaultriflemk2": [
+  "w_at_ar_barrel_1",
+  "w_at_ar_barrel_2",
+  "w_at_armk2_camo1",
+  "w_at_armk2_camo10",
+  "w_at_armk2_camo2",
+  "w_at_armk2_camo3",
+  "w_at_armk2_camo4",
+  "w_at_armk2_camo5",
+  "w_at_armk2_camo6",
+  "w_at_armk2_camo7",
+  "w_at_armk2_camo8",
+  "w_at_armk2_camo9",
+  "w_at_armk2_camo_ind1"
+ ],
+ "w_ar_bullpupriflem42": [
+  "w_at_ar_flsh_m42",
+  "w_at_ar_scope_small_m42"
+ ],
+ "w_ar_bullpupriflemk2": [
+  "w_ar_bp_mk2_barrel1",
+  "w_ar_bp_mk2_barrel2"
+ ],
+ "w_ar_carbinerifle": [
+  "w_at_railcover_01"
+ ],
+ "w_ar_carbinerifle_reh": [
+  "w_at_ar_flsh_reh"
+ ],
+ "w_ar_carbineriflemk2": [
+  "w_at_cr_barrel_1",
+  "w_at_cr_barrel_2"
+ ],
+ "w_ar_heavyrifleh": [
+  "w_at_hrh_camo1"
+ ],
+ "w_ar_musket": [
+  "p_w_ar_musket_chrg"
+ ],
+ "w_ar_railgun_xm3": [
+  "w_ar_railgun_mag1"
+ ],
+ "w_ar_specialcarbinemk2": [
+  "w_ar_sc_barrel_1",
+  "w_ar_sc_barrel_2"
+ ],
+ "w_lr_grenadelauncher": [
+  "w_lr_40mm"
+ ],
+ "w_me_knife_01": [
+  "w_me_knife_xm3",
+  "w_me_knife_xm3_01",
+  "w_me_knife_xm3_02",
+  "w_me_knife_xm3_03",
+  "w_me_knife_xm3_04",
+  "w_me_knife_xm3_05",
+  "w_me_knife_xm3_06",
+  "w_me_knife_xm3_07",
+  "w_me_knife_xm3_08",
+  "w_me_knife_xm3_09"
+ ],
+ "w_mg_combatmgmk2": [
+  "w_at_mg_barrel_1",
+  "w_at_mg_barrel_2"
+ ],
+ "w_mg_mg": [
+  "w_at_scope_small_2"
+ ],
+ "w_pi_ceramic_pistol": [
+  "w_pi_ceramic_mag1",
+  "w_pi_ceramic_supp"
+ ],
+ "w_pi_pistolmk2": [
+  "w_at_pi_comp_1",
+  "w_at_pi_flsh_2",
+  "w_at_pi_rail_1"
+ ],
+ "w_pi_revolvermk2": [
+  "w_at_pi_comp_3"
+ ],
+ "w_pi_sns_pistolmk2": [
+  "w_at_pi_comp_2",
+  "w_at_pi_rail_2",
+  "w_at_pi_snsmk2_flsh_1"
+ ],
+ "w_pi_wep1_gun": [
+  "w_pi_wep1_mag1"
+ ],
+ "w_sb_smgmk2": [
+  "w_at_sb_barrel_1",
+  "w_at_sb_barrel_2",
+  "w_at_scope_macro_2_mk2",
+  "w_at_scope_small_mk2",
+  "w_at_sights_smg",
+  "w_at_smgmk2_camo1",
+  "w_at_smgmk2_camo10",
+  "w_at_smgmk2_camo2",
+  "w_at_smgmk2_camo3",
+  "w_at_smgmk2_camo4",
+  "w_at_smgmk2_camo5",
+  "w_at_smgmk2_camo6",
+  "w_at_smgmk2_camo7",
+  "w_at_smgmk2_camo8",
+  "w_at_smgmk2_camo9",
+  "w_at_smgmk2_camo_ind1"
+ ],
+ "w_sg_pumpshotgun": [
+  "w_at_sr_supp_2"
+ ],
+ "w_sr_heavysnipermk2": [
+  "w_at_heavysnipermk2_camo1",
+  "w_at_heavysnipermk2_camo10",
+  "w_at_heavysnipermk2_camo2",
+  "w_at_heavysnipermk2_camo3",
+  "w_at_heavysnipermk2_camo4",
+  "w_at_heavysnipermk2_camo5",
+  "w_at_heavysnipermk2_camo6",
+  "w_at_heavysnipermk2_camo7",
+  "w_at_heavysnipermk2_camo8",
+  "w_at_heavysnipermk2_camo9",
+  "w_at_heavysnipermk2_camo_ind1",
+  "w_at_muzzle_9",
+  "w_at_scope_nv",
+  "w_at_sr_barrel_1",
+  "w_at_sr_barrel_2"
+ ],
+ "w_sr_marksmanriflemk2": [
+  "w_sr_mr_mk2_barrel_1",
+  "w_sr_mr_mk2_barrel_2"
+ ],
+ "w_sr_precisionrifle_reh": [
+  "w_sr_w_sr_precisionrifle_reh_mag1"
+ ]
+}

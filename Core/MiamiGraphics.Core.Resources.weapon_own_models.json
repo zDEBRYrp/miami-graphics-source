@@ -1,0 +1,310 @@
+{
+ "w_ar_advancedrifle": [
+  "w_ar_advancedrifle_luxe"
+ ],
+ "w_ar_assaultrifle": [
+  "w_ar_assaultrifle_luxe"
+ ],
+ "w_ar_assaultriflemk2": [
+  "w_ar_assaultriflemk2_mag_ap",
+  "w_ar_assaultriflemk2_mag_fmj",
+  "w_ar_assaultriflemk2_mag_inc",
+  "w_ar_assaultriflemk2_mag_tr"
+ ],
+ "w_ar_bullpuprifle": [
+  "w_ar_bullpuprifle_luxe"
+ ],
+ "w_ar_bullpupriflemk2": [
+  "w_ar_bullpupriflemk2_camo1",
+  "w_ar_bullpupriflemk2_camo10",
+  "w_ar_bullpupriflemk2_camo2",
+  "w_ar_bullpupriflemk2_camo3",
+  "w_ar_bullpupriflemk2_camo4",
+  "w_ar_bullpupriflemk2_camo5",
+  "w_ar_bullpupriflemk2_camo6",
+  "w_ar_bullpupriflemk2_camo7",
+  "w_ar_bullpupriflemk2_camo8",
+  "w_ar_bullpupriflemk2_camo9",
+  "w_ar_bullpupriflemk2_camo_ind1",
+  "w_ar_bullpupriflemk2_mag_ap",
+  "w_ar_bullpupriflemk2_mag_fmj",
+  "w_ar_bullpupriflemk2_mag_inc",
+  "w_ar_bullpupriflemk2_mag_tr"
+ ],
+ "w_ar_carbinerifle": [
+  "w_ar_carbinerifle_boxmag",
+  "w_ar_carbinerifle_luxe",
+  "w_ar_carbinerifle_m31"
+ ],
+ "w_ar_carbineriflemk2": [
+  "w_ar_carbineriflemk2_camo1",
+  "w_ar_carbineriflemk2_camo10",
+  "w_ar_carbineriflemk2_camo2",
+  "w_ar_carbineriflemk2_camo3",
+  "w_ar_carbineriflemk2_camo4",
+  "w_ar_carbineriflemk2_camo5",
+  "w_ar_carbineriflemk2_camo6",
+  "w_ar_carbineriflemk2_camo7",
+  "w_ar_carbineriflemk2_camo8",
+  "w_ar_carbineriflemk2_camo9",
+  "w_ar_carbineriflemk2_camo_ind1",
+  "w_ar_carbineriflemk2_mag_ap",
+  "w_ar_carbineriflemk2_mag_fmj",
+  "w_ar_carbineriflemk2_mag_inc",
+  "w_ar_carbineriflemk2_mag_tr"
+ ],
+ "w_ar_specialcarbine": [
+  "w_ar_specialcarbine_boxmag",
+  "w_ar_specialcarbine_luxe",
+  "w_ar_specialcarbine_m32"
+ ],
+ "w_ar_specialcarbinemk2": [
+  "w_ar_specialcarbinemk2_camo1",
+  "w_ar_specialcarbinemk2_camo10",
+  "w_ar_specialcarbinemk2_camo2",
+  "w_ar_specialcarbinemk2_camo3",
+  "w_ar_specialcarbinemk2_camo4",
+  "w_ar_specialcarbinemk2_camo5",
+  "w_ar_specialcarbinemk2_camo6",
+  "w_ar_specialcarbinemk2_camo7",
+  "w_ar_specialcarbinemk2_camo8",
+  "w_ar_specialcarbinemk2_camo9",
+  "w_ar_specialcarbinemk2_camo_ind",
+  "w_ar_specialcarbinemk2_mag_ap",
+  "w_ar_specialcarbinemk2_mag_fmj",
+  "w_ar_specialcarbinemk2_mag_inc",
+  "w_ar_specialcarbinemk2_mag_tr"
+ ],
+ "w_lr_rpg": [
+  "w_lr_rpg_m31"
+ ],
+ "w_me_bat": [
+  "w_me_bat_xm3",
+  "w_me_bat_xm3_01",
+  "w_me_bat_xm3_02",
+  "w_me_bat_xm3_03",
+  "w_me_bat_xm3_04",
+  "w_me_bat_xm3_05",
+  "w_me_bat_xm3_06",
+  "w_me_bat_xm3_07",
+  "w_me_bat_xm3_08",
+  "w_me_bat_xm3_09"
+ ],
+ "w_me_flashlight": [
+  "w_me_flashlight_flash"
+ ],
+ "w_me_knuckle": [
+  "w_me_knuckle_02",
+  "w_me_knuckle_bg",
+  "w_me_knuckle_dlr",
+  "w_me_knuckle_dmd",
+  "w_me_knuckle_ht",
+  "w_me_knuckle_lv",
+  "w_me_knuckle_pc",
+  "w_me_knuckle_slg",
+  "w_me_knuckle_vg"
+ ],
+ "w_me_switchblade": [
+  "w_me_switchblade_b",
+  "w_me_switchblade_g"
+ ],
+ "w_mg_combatmg": [
+  "w_mg_combatmg_luxe"
+ ],
+ "w_mg_combatmgmk2": [
+  "w_mg_combatmgmk2_camo1",
+  "w_mg_combatmgmk2_camo10",
+  "w_mg_combatmgmk2_camo2",
+  "w_mg_combatmgmk2_camo3",
+  "w_mg_combatmgmk2_camo4",
+  "w_mg_combatmgmk2_camo5",
+  "w_mg_combatmgmk2_camo6",
+  "w_mg_combatmgmk2_camo7",
+  "w_mg_combatmgmk2_camo8",
+  "w_mg_combatmgmk2_camo9",
+  "w_mg_combatmgmk2_camo_ind1",
+  "w_mg_combatmgmk2_mag_ap",
+  "w_mg_combatmgmk2_mag_fmj",
+  "w_mg_combatmgmk2_mag_inc",
+  "w_mg_combatmgmk2_mag_tr"
+ ],
+ "w_mg_mg": [
+  "w_mg_mg_luxe"
+ ],
+ "w_pi_appistol": [
+  "w_pi_appistol_luxe",
+  "w_pi_appistol_sts"
+ ],
+ "w_pi_combatpistol": [
+  "w_pi_combatpistol_luxe",
+  "w_pi_combatpistol_m32"
+ ],
+ "w_pi_heavypistol": [
+  "w_pi_heavypistol_luxe"
+ ],
+ "w_pi_pistol": [
+  "w_pi_pistol_luxe"
+ ],
+ "w_pi_pistol50": [
+  "w_pi_pistol50_luxe"
+ ],
+ "w_pi_pistol_xm3": [
+  "w_pi_pistol_xm3_supp"
+ ],
+ "w_pi_pistolmk2": [
+  "w_pi_pistolmk2_camo1",
+  "w_pi_pistolmk2_camo10",
+  "w_pi_pistolmk2_camo2",
+  "w_pi_pistolmk2_camo3",
+  "w_pi_pistolmk2_camo4",
+  "w_pi_pistolmk2_camo5",
+  "w_pi_pistolmk2_camo6",
+  "w_pi_pistolmk2_camo7",
+  "w_pi_pistolmk2_camo8",
+  "w_pi_pistolmk2_camo9",
+  "w_pi_pistolmk2_camo_ind1",
+  "w_pi_pistolmk2_camo_sg",
+  "w_pi_pistolmk2_camo_sl_ind1",
+  "w_pi_pistolmk2_camo_sl_sg",
+  "w_pi_pistolmk2_mag_fmj",
+  "w_pi_pistolmk2_mag_hp",
+  "w_pi_pistolmk2_mag_inc",
+  "w_pi_pistolmk2_mag_tr",
+  "w_pi_pistolmk2_slide_camo1",
+  "w_pi_pistolmk2_slide_camo10",
+  "w_pi_pistolmk2_slide_camo2",
+  "w_pi_pistolmk2_slide_camo3",
+  "w_pi_pistolmk2_slide_camo4",
+  "w_pi_pistolmk2_slide_camo5",
+  "w_pi_pistolmk2_slide_camo6",
+  "w_pi_pistolmk2_slide_camo7",
+  "w_pi_pistolmk2_slide_camo8",
+  "w_pi_pistolmk2_slide_camo9"
+ ],
+ "w_pi_raygun": [
+  "w_pi_raygun_ev"
+ ],
+ "w_pi_revolver": [
+  "w_pi_revolver_b",
+  "w_pi_revolver_g"
+ ],
+ "w_pi_revolvermk2": [
+  "w_pi_revolvermk2_camo1",
+  "w_pi_revolvermk2_camo10",
+  "w_pi_revolvermk2_camo2",
+  "w_pi_revolvermk2_camo3",
+  "w_pi_revolvermk2_camo4",
+  "w_pi_revolvermk2_camo5",
+  "w_pi_revolvermk2_camo6",
+  "w_pi_revolvermk2_camo7",
+  "w_pi_revolvermk2_camo8",
+  "w_pi_revolvermk2_camo9",
+  "w_pi_revolvermk2_camo_ind",
+  "w_pi_revolvermk2_mag4",
+  "w_pi_revolvermk2_mag5"
+ ],
+ "w_pi_singleshot": [
+  "w_pi_singleshot_shell"
+ ],
+ "w_pi_singleshoth4": [
+  "w_pi_singleshoth4_shell"
+ ],
+ "w_pi_sns_pistol": [
+  "w_pi_sns_pistol_luxe"
+ ],
+ "w_pi_sns_pistolmk2": [
+  "w_pi_sns_pistolmk2_camo1",
+  "w_pi_sns_pistolmk2_camo10",
+  "w_pi_sns_pistolmk2_camo2",
+  "w_pi_sns_pistolmk2_camo3",
+  "w_pi_sns_pistolmk2_camo4",
+  "w_pi_sns_pistolmk2_camo5",
+  "w_pi_sns_pistolmk2_camo6",
+  "w_pi_sns_pistolmk2_camo7",
+  "w_pi_sns_pistolmk2_camo8",
+  "w_pi_sns_pistolmk2_camo9",
+  "w_pi_sns_pistolmk2_camo_ind1",
+  "w_pi_sns_pistolmk2_mag_fmj",
+  "w_pi_sns_pistolmk2_mag_hp",
+  "w_pi_sns_pistolmk2_mag_inc",
+  "w_pi_sns_pistolmk2_mag_tr",
+  "w_pi_sns_pistolmk2_sl_camo1",
+  "w_pi_sns_pistolmk2_sl_camo10",
+  "w_pi_sns_pistolmk2_sl_camo2",
+  "w_pi_sns_pistolmk2_sl_camo3",
+  "w_pi_sns_pistolmk2_sl_camo4",
+  "w_pi_sns_pistolmk2_sl_camo5",
+  "w_pi_sns_pistolmk2_sl_camo6",
+  "w_pi_sns_pistolmk2_sl_camo7",
+  "w_pi_sns_pistolmk2_sl_camo8",
+  "w_pi_sns_pistolmk2_sl_camo9",
+  "w_pi_sns_pistolmk2_sl_camo_ind1"
+ ],
+ "w_pi_stungun": [
+  "w_pi_stungun_m41"
+ ],
+ "w_sg_heavyshotgun": [
+  "w_sg_heavyshotgun_boxmag"
+ ],
+ "w_sg_pumpshotgun": [
+  "w_sg_pumpshotgun_chs",
+  "w_sg_pumpshotgun_luxe",
+  "w_sg_pumpshotgun_xm3"
+ ],
+ "w_sg_pumpshotgunmk2": [
+  "w_sg_pumpshotgunmk2_camo1",
+  "w_sg_pumpshotgunmk2_camo10",
+  "w_sg_pumpshotgunmk2_camo2",
+  "w_sg_pumpshotgunmk2_camo3",
+  "w_sg_pumpshotgunmk2_camo4",
+  "w_sg_pumpshotgunmk2_camo5",
+  "w_sg_pumpshotgunmk2_camo6",
+  "w_sg_pumpshotgunmk2_camo7",
+  "w_sg_pumpshotgunmk2_camo8",
+  "w_sg_pumpshotgunmk2_camo9",
+  "w_sg_pumpshotgunmk2_camo_ind1",
+  "w_sg_pumpshotgunmk2_mag_ap",
+  "w_sg_pumpshotgunmk2_mag_exp",
+  "w_sg_pumpshotgunmk2_mag_hp",
+  "w_sg_pumpshotgunmk2_mag_inc"
+ ],
+ "w_sg_sawnoff": [
+  "w_sg_sawnoff_luxe"
+ ],
+ "w_sl_battlerifle_m32": [
+  "w_sl_battlerifle_m32_mag1",
+  "w_sl_battlerifle_m32_mag2"
+ ],
+ "w_sr_heavysniper": [
+  "w_sr_heavysniper_m32"
+ ],
+ "w_sr_heavysnipermk2": [
+  "w_sr_heavysnipermk2_mag_ap",
+  "w_sr_heavysnipermk2_mag_ap2",
+  "w_sr_heavysnipermk2_mag_fmj",
+  "w_sr_heavysnipermk2_mag_inc"
+ ],
+ "w_sr_marksmanrifle": [
+  "w_sr_marksmanrifle_luxe"
+ ],
+ "w_sr_marksmanriflemk2": [
+  "w_sr_marksmanriflemk2_camo1",
+  "w_sr_marksmanriflemk2_camo10",
+  "w_sr_marksmanriflemk2_camo2",
+  "w_sr_marksmanriflemk2_camo3",
+  "w_sr_marksmanriflemk2_camo4",
+  "w_sr_marksmanriflemk2_camo5",
+  "w_sr_marksmanriflemk2_camo6",
+  "w_sr_marksmanriflemk2_camo7",
+  "w_sr_marksmanriflemk2_camo8",
+  "w_sr_marksmanriflemk2_camo9",
+  "w_sr_marksmanriflemk2_camo_ind",
+  "w_sr_marksmanriflemk2_mag_ap",
+  "w_sr_marksmanriflemk2_mag_fmj",
+  "w_sr_marksmanriflemk2_mag_inc",
+  "w_sr_marksmanriflemk2_mag_tr"
+ ],
+ "w_sr_sniperrifle": [
+  "w_sr_sniperrifle_luxe"
+ ]
+}

@@ -1,0 +1,147 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MiamiGraphics.Core</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net8.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><Nullable>enable</Nullable>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="mg_core.stamp.json" />
+    <None Remove="MiamiGraphics.Core.Resources.gta_versions.json" />
+    <None Remove="MiamiGraphics.Core.Resources.i18n.de.json" />
+    <None Remove="MiamiGraphics.Core.Resources.i18n.en.json" />
+    <None Remove="MiamiGraphics.Core.Resources.i18n.pl.json" />
+    <None Remove="MiamiGraphics.Core.Resources.i18n.ru.json" />
+    <None Remove="MiamiGraphics.Core.Resources.i18n.uk.json" />
+    <None Remove="MiamiGraphics.Core.Resources.sky.tc_defaults.json" />
+    <None Remove="MiamiGraphics.Core.Resources.audio.ambient_silence.json" />
+    <None Remove="MiamiGraphics.Core.Resources.clothing.gloves_torsos.json" />
+    <None Remove="MiamiGraphics.Core.Resources.clothing.gloves_torsos_guess.json" />
+    <None Remove="MiamiGraphics.Core.Resources.clothing.top_torsos.json" />
+    <None Remove="MiamiGraphics.Core.Resources.clothing.top_torsos_guess.json" />
+    <None Remove="MiamiGraphics.Core.Resources.overlays.catalog.json" />
+    <None Remove="MiamiGraphics.Core.Resources.animations.catalog.json" />
+    <None Remove="MiamiGraphics.Core.Resources.weapon_attachments.json" />
+    <None Remove="MiamiGraphics.Core.Resources.weapon_own_models.json" />
+    <None Remove="MiamiGraphics.Core.Resources.baked_magazines.json" />
+    <None Remove="MiamiGraphics.Core.Resources.minimap.fort_tris.json" />
+    <None Remove="MiamiGraphics.Core.Resources.minimap.relief_tris.json" />
+    <None Remove="MiamiGraphics.Core.Resources.gun_sound_targets.json" />
+    <None Remove="MiamiGraphics.Core.Resources.billboards.inventory.json" />
+    <None Remove="MiamiGraphics.Core.Resources.schedule.yoopiyo_schedule.ydr" />
+    <None Remove="MiamiGraphics.Core.Resources.schedule.yoopiyo_mapping.ytyp" />
+    <None Remove="MiamiGraphics.Core.Resources.pso.PsoCollisions.txt" />
+    <None Remove="MiamiGraphics.Core.Resources.pso.PsoCommon.txt" />
+    <None Remove="MiamiGraphics.Core.Resources.pso.PsoEnumValues.txt" />
+    <None Remove="MiamiGraphics.Core.Resources.pso.PsoFieldNames.txt" />
+    <None Remove="MiamiGraphics.Core.Resources.pso.PsoTypeNames.txt" />
+    <None Remove="MiamiGraphics.Core.Resources.killfx.tc_vars.txt" />
+    <None Remove="MiamiGraphics.Core.Resources.clothing.late_patched.txt" />
+    <None Remove="MiamiGraphics.Core.Resources.minimap.vanilla_minimap_tiles.txt" />
+    <None Remove="MiamiGraphics.Core.Resources.vanilla_ityps.txt" />
+    <None Remove="MiamiGraphics.Core.Resources.sky.clouds_nohats.xml" />
+    <None Remove="MiamiGraphics.Core.Gunsmith.templates.animweapons.weaponminismg.meta" />
+    <None Remove="MiamiGraphics.Core.Gunsmith.templates.animweapons.weaponrevolver.meta" />
+    <None Remove="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_carbinerifle_mk2.meta" />
+    <None Remove="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_combatmg_mk2.meta" />
+    <None Remove="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_heavyrifle.meta" />
+    <None Remove="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_heavysniper_mk2.meta" />
+    <None Remove="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_marksmanrifle_mk2.meta" />
+    <None Remove="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_smg_mk2.meta" />
+    <None Remove="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_specialcarbine_mk2.meta" />
+    <None Remove="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapon_precisionrifle.meta" />
+    <None Remove="MiamiGraphics.Core.Resources.minimapfonts.FixedWidthNumbers.bin" />
+    <None Remove="MiamiGraphics.Core.Resources.minimapfonts.Font5.bin" />
+    <None Remove="MiamiGraphics.Core.Resources.minimapfonts.gtaCash.bin" />
+    <None Remove="MiamiGraphics.Core.Resources.minimapfonts.RockstarTAG.bin" />
+    <None Remove="MiamiGraphics.Core.Resources.fonts.Unbounded-800.ttf" />
+    <EmbeddedResource Include="mg_core.stamp.json" LogicalName="mg_core.stamp.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.gta_versions.json" LogicalName="MiamiGraphics.Core.Resources.gta_versions.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.i18n.de.json" LogicalName="MiamiGraphics.Core.Resources.i18n.de.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.i18n.en.json" LogicalName="MiamiGraphics.Core.Resources.i18n.en.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.i18n.pl.json" LogicalName="MiamiGraphics.Core.Resources.i18n.pl.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.i18n.ru.json" LogicalName="MiamiGraphics.Core.Resources.i18n.ru.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.i18n.uk.json" LogicalName="MiamiGraphics.Core.Resources.i18n.uk.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.sky.tc_defaults.json" LogicalName="MiamiGraphics.Core.Resources.sky.tc_defaults.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.audio.ambient_silence.json" LogicalName="MiamiGraphics.Core.Resources.audio.ambient_silence.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.clothing.gloves_torsos.json" LogicalName="MiamiGraphics.Core.Resources.clothing.gloves_torsos.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.clothing.gloves_torsos_guess.json" LogicalName="MiamiGraphics.Core.Resources.clothing.gloves_torsos_guess.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.clothing.top_torsos.json" LogicalName="MiamiGraphics.Core.Resources.clothing.top_torsos.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.clothing.top_torsos_guess.json" LogicalName="MiamiGraphics.Core.Resources.clothing.top_torsos_guess.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.overlays.catalog.json" LogicalName="MiamiGraphics.Core.Resources.overlays.catalog.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.animations.catalog.json" LogicalName="MiamiGraphics.Core.Resources.animations.catalog.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.weapon_attachments.json" LogicalName="MiamiGraphics.Core.Resources.weapon_attachments.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.weapon_own_models.json" LogicalName="MiamiGraphics.Core.Resources.weapon_own_models.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.baked_magazines.json" LogicalName="MiamiGraphics.Core.Resources.baked_magazines.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.minimap.fort_tris.json" LogicalName="MiamiGraphics.Core.Resources.minimap.fort_tris.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.minimap.relief_tris.json" LogicalName="MiamiGraphics.Core.Resources.minimap.relief_tris.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.gun_sound_targets.json" LogicalName="MiamiGraphics.Core.Resources.gun_sound_targets.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.billboards.inventory.json" LogicalName="MiamiGraphics.Core.Resources.billboards.inventory.json" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.schedule.yoopiyo_schedule.ydr" LogicalName="MiamiGraphics.Core.Resources.schedule.yoopiyo_schedule.ydr" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.schedule.yoopiyo_mapping.ytyp" LogicalName="MiamiGraphics.Core.Resources.schedule.yoopiyo_mapping.ytyp" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.pso.PsoCollisions.txt" LogicalName="MiamiGraphics.Core.Resources.pso.PsoCollisions.txt" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.pso.PsoCommon.txt" LogicalName="MiamiGraphics.Core.Resources.pso.PsoCommon.txt" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.pso.PsoEnumValues.txt" LogicalName="MiamiGraphics.Core.Resources.pso.PsoEnumValues.txt" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.pso.PsoFieldNames.txt" LogicalName="MiamiGraphics.Core.Resources.pso.PsoFieldNames.txt" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.pso.PsoTypeNames.txt" LogicalName="MiamiGraphics.Core.Resources.pso.PsoTypeNames.txt" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.killfx.tc_vars.txt" LogicalName="MiamiGraphics.Core.Resources.killfx.tc_vars.txt" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.clothing.late_patched.txt" LogicalName="MiamiGraphics.Core.Resources.clothing.late_patched.txt" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.minimap.vanilla_minimap_tiles.txt" LogicalName="MiamiGraphics.Core.Resources.minimap.vanilla_minimap_tiles.txt" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.vanilla_ityps.txt" LogicalName="MiamiGraphics.Core.Resources.vanilla_ityps.txt" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.sky.clouds_nohats.xml" LogicalName="MiamiGraphics.Core.Resources.sky.clouds_nohats.xml" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Gunsmith.templates.animweapons.weaponminismg.meta" LogicalName="MiamiGraphics.Core.Gunsmith.templates.animweapons.weaponminismg.meta" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Gunsmith.templates.animweapons.weaponrevolver.meta" LogicalName="MiamiGraphics.Core.Gunsmith.templates.animweapons.weaponrevolver.meta" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_carbinerifle_mk2.meta" LogicalName="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_carbinerifle_mk2.meta" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_combatmg_mk2.meta" LogicalName="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_combatmg_mk2.meta" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_heavyrifle.meta" LogicalName="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_heavyrifle.meta" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_heavysniper_mk2.meta" LogicalName="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_heavysniper_mk2.meta" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_marksmanrifle_mk2.meta" LogicalName="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_marksmanrifle_mk2.meta" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_smg_mk2.meta" LogicalName="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_smg_mk2.meta" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_specialcarbine_mk2.meta" LogicalName="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapons_specialcarbine_mk2.meta" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapon_precisionrifle.meta" LogicalName="MiamiGraphics.Core.Gunsmith.templates.animweapons.weapon_precisionrifle.meta" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.minimapfonts.FixedWidthNumbers.bin" LogicalName="MiamiGraphics.Core.Resources.minimapfonts.FixedWidthNumbers.bin" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.minimapfonts.Font5.bin" LogicalName="MiamiGraphics.Core.Resources.minimapfonts.Font5.bin" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.minimapfonts.gtaCash.bin" LogicalName="MiamiGraphics.Core.Resources.minimapfonts.gtaCash.bin" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.minimapfonts.RockstarTAG.bin" LogicalName="MiamiGraphics.Core.Resources.minimapfonts.RockstarTAG.bin" />
+    <EmbeddedResource Include="MiamiGraphics.Core.Resources.fonts.Unbounded-800.ttf" LogicalName="MiamiGraphics.Core.Resources.fonts.Unbounded-800.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="RageLib.GTA5">
+      <HintPath>../dependencies/RageLib.GTA5.dll</HintPath>
+    </Reference>
+    <Reference Include="RageLib">
+      <HintPath>../dependencies/RageLib.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management">
+      <HintPath>../dependencies/System.Management.dll</HintPath>
+    </Reference>
+    <Reference Include="Magick.NET-Q16-AnyCPU">
+      <HintPath>../dependencies/Magick.NET-Q16-AnyCPU.dll</HintPath>
+    </Reference>
+    <Reference Include="Magick.NET.Core">
+      <HintPath>../dependencies/Magick.NET.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="CodeWalker.Core">
+      <HintPath>../dependencies/CodeWalker.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpDX.Mathematics">
+      <HintPath>../dependencies/SharpDX.Mathematics.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing.Common">
+      <HintPath>C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.31\ref\net8.0\System.Drawing.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpGLTF.Toolkit">
+      <HintPath>../dependencies/SharpGLTF.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpGLTF.Core">
+      <HintPath>../dependencies/SharpGLTF.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

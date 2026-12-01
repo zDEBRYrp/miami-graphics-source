@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Miami Graphics</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net8.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Page Remove="MiamiGraphics.Shell\MainWindow.xaml" />
+    <Page Include="MiamiGraphics.Shell\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Resource Remove="assets\icon.ico" />
+    <Resource Remove="assets\nova-logo.png" />
+    <Resource Remove="assets\splash-logo.png" />
+    <Resource Include="assets\icon.ico" LogicalName="assets/icon.ico" />
+    <Resource Include="assets\nova-logo.png" LogicalName="assets/nova-logo.png" />
+    <Resource Include="assets\splash-logo.png" LogicalName="assets/splash-logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+
+    <Reference Include="System.Management">
+      <HintPath>../dependencies/System.Management.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Wpf">
+      <HintPath>../dependencies/Microsoft.Web.WebView2.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>../dependencies/Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+
+    <Reference Include="RageLib.GTA5">
+      <HintPath>../dependencies/RageLib.GTA5.dll</HintPath>
+    </Reference>
+    <Reference Include="RageLib">
+      <HintPath>../dependencies/RageLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Diagnostics.Runtime">
+      <HintPath>../dependencies/Microsoft.Diagnostics.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="CodeWalker.Core">
+      <HintPath>../dependencies/CodeWalker.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Magick.NET.Core">
+      <HintPath>../dependencies/Magick.NET.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Magick.NET-Q16-AnyCPU">
+      <HintPath>../dependencies/Magick.NET-Q16-AnyCPU.dll</HintPath>
+    </Reference>
+    <Reference Include="YoutubeExplode">
+      <HintPath>../dependencies/YoutubeExplode.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpDX.Mathematics">
+      <HintPath>../dependencies/SharpDX.Mathematics.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="../Core/MiamiGraphics.Core.csproj" /><ProjectReference Include="../Bridge/MiamiGraphics.Bridge.csproj" /></ItemGroup>
+</Project>

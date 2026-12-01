@@ -1,0 +1,12 @@
+{
+  "file": "mg_core.dll",
+  "version": "0.1.0",
+  "commit": "09813be54712",
+  "sha256": "d93f419d6f8782d97a3bae1831c6337599ff3e25a39913ef3716c8d39dc63b97",
+  "size": 50483712,
+  "date": "2026-11-27",
+  "abi": 2,
+  "commit_full": "09813be5471213868c33738d81a93312b3f74524",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "target": "x86_64-pc-windows-msvc"
+}

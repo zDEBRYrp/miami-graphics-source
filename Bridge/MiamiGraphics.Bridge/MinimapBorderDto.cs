@@ -1,0 +1,3 @@
+namespace MiamiGraphics.Bridge;
+
+public sealed record MinimapBorderDto(bool Enabled = false, string? Style = null, string? Color = null, string? Fill = null, string? Color2 = null, string? Color3 = null, double? Angle = null, double? Width = null, int? Opacity = null, MinimapBorderSidesDto? Sides = null, double? Offset = null, double? Radius = null, double? Gap = null, double? Dash = null, double? CornerLength = null, bool Shadow = false, string? Anim = null, double? AnimSpeed = null, string? AnimColor = null, bool LowHpPulse = false, string? LowHpColor = null, bool DamageFlash = false, bool WantedFlash = false, string? Layer = null, bool? SkipUnderBar = null);

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru" data-accent="violet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: http: data: blob:; script-src 'self' 'wasm-unsafe-eval' 'sha256-Bmv4WPW+fe6yqulPY+c3nhaReC9M+J5CP9UfEk09CFE=' 'sha256-vqVF7dI+faTIp95Q7If444T4fxqzoP0vpTBy8ySA2Qk='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' data: blob:; frame-src 'self' https://*.huntergraphics.local https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miami Graphics</title>
+    <style>
+      /* Reset only - theme tokens come from theme.css and follow the .dark
+         class applied by the inline bootstrap below. */
+      html, body { margin: 0; padding: 0; }
+    </style>
+    <!--
+      Inline theme bootstrap - applies the .dark class BEFORE React mounts so
+      we don't flash the light palette to dark-mode users. Mirrors the logic
+      in SettingsContext exactly; storage key and option names must stay in sync.
+    -->
+    <script>
+      // Two-state theme bootstrap. Default = dark (matches the visionOS
+      // palette best). Anything other than 'light' is treated as dark so a
+      // corrupt storage value doesn't flash the wrong palette.
+      (function () {
+        try {
+          var stored = localStorage.getItem('hg.theme');
+          if (stored !== 'light') document.documentElement.classList.add('dark');
+        } catch (e) { document.documentElement.classList.add('dark'); }
+        try {
+          var rawApp = localStorage.getItem('mg.appearance.v1');
+          if (rawApp) {
+            var parsed = JSON.parse(rawApp);
+            if (parsed && (parsed.palette === 'daylight' || parsed.palette === 'midnight')) {
+              document.documentElement.dataset.mgPalette = parsed.palette;
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-Z8p53W6f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D0ixhvNN.css">
+  </head>
+  <body>
+    <!--
+      Кадр фона до React (владелец 15.10.2026, видео 23:29: «при загрузке что-то
+      мелькает» - при перезагрузке страницы волны пропадали на чёрный кадр, пока не
+      встанет React). Те же волны и свет, что у MgBackdrop (вариант «Волны», сила
+      full) в момент t=0 их анимаций: прогрев до загрузки настроек всегда рисует
+      волны. MgBackdrop снимает этот слой, как только нарисовал свой. Числа - из
+      design/mg/backdrop.tsx (LOOP, WAVE_H, WAVES, Lights), менять вместе.
+    -->
+    <div id="mg-boot-bg" aria-hidden="true"
+         style="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0a0a0a"></div>
+    <script>
+      (function () {
+        var el = document.getElementById('mg-boot-bg');
+        if (!el) return;
+        var pal = document.documentElement.dataset.mgPalette || 'studio';
+        if (pal === 'daylight') el.style.background = '#e3e3e8';
+        else if (pal === 'midnight') el.style.background = '#0d1016';
+        var strokeCol = pal === 'daylight' ? '#1d1d1f' : pal === 'midnight' ? '#d6e2f5' : '#fff';
+        var lightRgb = pal === 'daylight' ? '29,29,31' : pal === 'midnight' ? '214,226,245' : '255,255,255';
+        var fillMul = pal === 'daylight' ? 0.72 : 1;
+        var strokeMul = pal === 'daylight' ? 0.8 : 1;
+        var lightMul = pal === 'daylight' ? 0.65 : 1;
+        var vignette = pal === 'daylight'
+          ? 'radial-gradient(120% 90% at 50% 45%,rgba(245,245,247,0) 58%,rgba(230,230,236,0.55) 100%)'
+          : pal === 'midnight'
+            ? 'radial-gradient(120% 90% at 50% 45%,rgba(13,16,22,0) 58%,rgba(6,8,14,0.55) 100%)'
+            : 'radial-gradient(120% 90% at 50% 45%,rgba(10,10,10,0) 58%,rgba(0,0,0,0.5) 100%)';
+        var LOOP = 1600, H = 400;
+        var WAVES = [
+          { y: 130, hs: [[LOOP / 2, 30, 0.4], [LOOP / 4, 8, 1.3]], fill: 0.035, stroke: 0.07 },
+          { y: 185, hs: [[LOOP, 42, 2.1], [LOOP / 3, 10, 0.2]], fill: 0.045, stroke: 0.1 },
+          { y: 245, hs: [[LOOP, 52, 4.2], [LOOP / 2, 14, 2.6]], fill: 0.06, stroke: 0.14 }
+        ];
+        function points(w) {
+          var out = [];
+          for (var x = 0; x <= LOOP * 2; x += 10) {
+            var y = w.y;
+            for (var i = 0; i < w.hs.length; i++) y += w.hs[i][1] * Math.sin((2 * Math.PI * x) / w.hs[i][0] + w.hs[i][2]);
+            out.push(x + ',' + y.toFixed(1));
+          }
+          return out.join(' L');
+        }
+        var light = function (pos, size, alpha, shift) {
+          return '<div style="position:absolute;' + pos + ';' + size + ';transform:translate3d(' + shift + ',0);' +
+            'background:radial-gradient(closest-side,rgba(' + lightRgb + ',' + (alpha * lightMul) + '),rgba(' + lightRgb + ',0) 70%)"></div>';
+        };
+        var html = light('left:-10%;top:-30%', 'width:70%;height:90%', 0.044, '-6%,-4%') +
+                   light('right:-15%;bottom:-35%', 'width:75%;height:95%', 0.028, '6%,5%');
+        html += '<div style="position:absolute;left:0;right:0;bottom:0;height:52%;transform:translate3d(0,-2%,0)">';
+        for (var k = 0; k < WAVES.length; k++) {
+          var w = WAVES[k], p = points(w);
+          html += '<div style="position:absolute;top:0;bottom:0;left:0;width:200%">' +
+            '<svg width="100%" height="100%" viewBox="0 0 ' + LOOP * 2 + ' ' + H + '" preserveAspectRatio="none">' +
+            '<defs><linearGradient id="mgbw' + k + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="' + strokeCol + '" stop-opacity="' + (w.fill * fillMul) + '"/><stop offset="1" stop-color="' + strokeCol + '" stop-opacity="0"/>' +
+            '</linearGradient></defs>' +
+            '<path d="M' + p + ' L' + LOOP * 2 + ',' + H + ' L0,' + H + ' Z" fill="url(#mgbw' + k + ')"/>' +
+            '<path d="M' + p + '" fill="none" stroke="' + strokeCol + '" stroke-opacity="' + (w.stroke * strokeMul) + '" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
+            '</svg></div>';
+        }
+        html += '</div><div style="position:absolute;inset:0;background:' + vignette + '"></div>';
+        el.innerHTML = html;
+      })();
+    </script>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,2542 @@
+{
+  "e1791245-ad9e-4ca3-b482-c1521709df99": {
+    "pack": "size white",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_ar_assaultriflemk2": [
+        "w_ar_assaultriflemk2_mag1",
+        "w_ar_assaultriflemk2_mag2",
+        "w_ar_assaultriflemk2_mag_ap",
+        "w_ar_assaultriflemk2_mag_fmj",
+        "w_ar_assaultriflemk2_mag_inc",
+        "w_ar_assaultriflemk2_mag_tr"
+      ],
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ],
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "286a8852-f59d-4ceb-904d-ac6fb930151a": {
+    "pack": "lt black",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmg": [
+        "w_mg_combatmg_mag1",
+        "w_mg_combatmg_mag2"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "0048001b-b2da-4fd1-a3f3-7728fb49b762": {
+    "pack": "gunzone absolute mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "0410b3ee-4405-44a4-9718-c27ac3070050": {
+    "pack": "lego",
+    "guns": {
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "05700579-1bc7-410c-a395-cc8646044288": {
+    "pack": "gunzone banhammer mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "05cf0ce0-a2aa-4390-a1df-1bae8a50e4ce": {
+    "pack": "gunzone unit",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "096617b2-c867-4ee2-92af-8d57d1aa075c": {
+    "pack": "gunzone desolate",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "0a65549d-9392-46e0-ac71-eb334663c70a": {
+    "pack": "cs skins",
+    "guns": {
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "0ba08e0e-8d7f-4777-b59c-7a7d33fb125b": {
+    "pack": "ideynost black v2",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ]
+    }
+  },
+  "0be0f134-6297-4e77-9064-28496abd066e": {
+    "pack": "161",
+    "guns": {
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "0dac0f1e-abc1-48b5-8f6c-0a893cdc0b35": {
+    "pack": "gunzone sacred mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "0dc7def6-0349-40d4-9706-3b2eeb4832ee": {
+    "pack": "black mini",
+    "guns": {
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "0e8646bb-2012-44fa-a682-d03d2cd30838": {
+    "pack": "black x pink",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "111c145d-e1a5-4348-bd74-f809f6ad5ac6": {
+    "pack": "chalk black",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "15ba9db2-1c92-4e46-aa57-67b12dd0a0a5": {
+    "pack": "panika black",
+    "guns": {
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "17e975c3-e3f6-4e35-9361-f6dcc784dd10": {
+    "pack": "ro b-w majestic visual",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ]
+    }
+  },
+  "18c2d8d1-340f-4af4-851d-babf29e8a68e": {
+    "pack": "killa realistic",
+    "guns": {
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "1af76de9-025d-4a0b-9cea-1d1460b90d6c": {
+    "pack": "white hnk",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "1e3ae71f-585c-457e-964e-f3de38f332ac": {
+    "pack": "gunzone circle mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "231bb699-5d1f-4eb6-af24-aa5294b8837d": {
+    "pack": "lover",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "27ccf036-9b3f-4bb3-a1a6-9ff81809b0b9": {
+    "pack": "gunzone nocap",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "28135add-e2e0-4765-b2c9-87e0ebdb3278": {
+    "pack": "alliance red ice",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "28baed4c-b971-43b2-b3e8-b4bcd9a06dc1": {
+    "pack": "databae",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "2cc6b2bc-7d2e-42eb-998e-2b9cea88b32a": {
+    "pack": "dflt default",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "2e1abc49-4592-4076-ae27-ee6f63c8dae8": {
+    "pack": "pharm white",
+    "guns": {
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "31f4e44e-0bb4-433d-a3bb-1f0def67b19c": {
+    "pack": "vex black-grey mini",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ],
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "32ffda14-694c-420a-9ae2-32304e1c5004": {
+    "pack": "vex white-grey",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ],
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmg": [
+        "w_mg_combatmg_mag1",
+        "w_mg_combatmg_mag2"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "33f14303-d9d9-49fa-b3e1-4a7402229b8c": {
+    "pack": "gunzone scavenger",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "3850594d-719c-464c-8d38-94a79bd8f877": {
+    "pack": "ro b-w majestic mini visual",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ]
+    }
+  },
+  "39a5ea97-2569-4a79-8e2c-71039a96ea27": {
+    "pack": "gunzone banhammer",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "3a1202c5-d38a-4512-a83f-67be255c6a97": {
+    "pack": "gunzone desolate mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "3d88183c-b717-489b-a6ca-bf3f4b8a4af9": {
+    "pack": "the lost angel",
+    "guns": {
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "40fed116-f27d-4715-b375-d833c4fec382": {
+    "pack": "depressed v2",
+    "guns": {
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "42322861-2799-4e71-9c42-84e6d04d6dc8": {
+    "pack": "platina",
+    "guns": {
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "42c6cabf-49f7-499b-94a0-c7ba7cba5b3c": {
+    "pack": "gunzone circle",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "444427dc-8775-4d80-a914-829f8e1865f6": {
+    "pack": "gunzone sacred",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "44bc2296-3b5d-4c0e-b686-3473171710fa": {
+    "pack": "sociopath",
+    "guns": {
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "45913cc0-c5cf-460a-af61-9899e7e452fa": {
+    "pack": "lil peep",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "462ed41c-b6e4-4475-ba73-f0aab736b0ec": {
+    "pack": "damage",
+    "guns": {
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "49b13a5f-dab0-4ddf-84d0-1a8a650588ae": {
+    "pack": "amada matrix",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ]
+    }
+  },
+  "4a7e2422-7b91-4457-b66a-3d21d817d34f": {
+    "pack": "darkgold",
+    "guns": {
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "4b42b654-3bb5-41ad-b7a0-182df93475b6": {
+    "pack": "gunzone cortez",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "4b81bcf9-9916-4c1f-bba6-498f3ad5a192": {
+    "pack": "thunder",
+    "guns": {
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "4c1a2a84-192d-4769-a748-da5cb48eb083": {
+    "pack": "transparent distorted ro visual mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ]
+    }
+  },
+  "4c2fe7c8-029e-454a-bcee-8c0ad5ee565a": {
+    "pack": "realistic",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "52d6489c-a77c-4789-9176-d5e46eaf730f": {
+    "pack": "opt",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ],
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "540f7c24-2d50-46dc-a3e9-3b7fbbd1fa5f": {
+    "pack": "vertex ro black mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ]
+    }
+  },
+  "5541ab95-a6db-4091-9fe1-01318786e5b5": {
+    "pack": "comics",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "560df846-6e84-413b-82b5-25a06c7a5a51": {
+    "pack": "undefiend realistic v3",
+    "guns": {
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "56fc29de-47c2-4dc1-857d-8d34a545cea3": {
+    "pack": "vex black-grey",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ],
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmg": [
+        "w_mg_combatmg_mag1",
+        "w_mg_combatmg_mag2"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "59866985-bc10-48ef-8d2f-d09867d068ac": {
+    "pack": "loader v2",
+    "guns": {
+      "w_mg_combatmg": [
+        "w_mg_combatmg_mag1",
+        "w_mg_combatmg_mag2"
+      ]
+    }
+  },
+  "5f50d70b-817c-4a39-b273-54d518621643": {
+    "pack": "new meta - black",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "618a5aa2-e208-45f5-87e8-a4534fd9c4ce": {
+    "pack": "gunzone fear mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "63137b7d-78e7-4458-9f7b-86b78b4a99ad": {
+    "pack": "worn",
+    "guns": {
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "647f5570-05f9-4b9c-ad83-afa6d14aab3c": {
+    "pack": "empty standart",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "65919ac2-e8a8-4f49-9e6b-c17cdcb0bed0": {
+    "pack": "cutting feelings",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "670477b4-f1eb-4570-a985-1b5866d9086a": {
+    "pack": "lt white",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmg": [
+        "w_mg_combatmg_mag1",
+        "w_mg_combatmg_mag2"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "674ebd2d-9203-4a81-a7dc-66aa31b13674": {
+    "pack": "chalk white",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "678f085d-bfc5-48c4-8ee0-639349401a99": {
+    "pack": "elitepun",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmg": [
+        "w_mg_combatmg_mag1",
+        "w_mg_combatmg_mag2"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "69d24b02-d250-4019-94d9-ae65e2720149": {
+    "pack": "cannabis🌿",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "767462ce-37e9-4b8b-b341-26b9f9471adb": {
+    "pack": "gunzone screamz",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "789e0415-37b7-41ad-80b2-285cb44a7521": {
+    "pack": "ideynost white v2",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ]
+    }
+  },
+  "7b4cc4fc-2772-42b0-a1ee-feaf67da8aed": {
+    "pack": "size mini",
+    "guns": {
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "7d5d11aa-b95e-47f7-852d-57de3c8b12d4": {
+    "pack": "scifi killa",
+    "guns": {
+      "w_sb_minismg": [
+        "w_sb_minismg_mag1",
+        "w_sb_minismg_mag2"
+      ]
+    }
+  },
+  "840cdca9-40c6-44f1-8ce9-4a6a72a8729a": {
+    "pack": "ryodan v2",
+    "guns": {
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ]
+    }
+  },
+  "86edbd29-72fb-4dc9-afd0-3990a1affdb9": {
+    "pack": "zangetsu",
+    "guns": {
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "8995d204-68aa-4619-92b1-fa2f5b9839d3": {
+    "pack": "burgershot mini",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ],
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "8a1b9f9f-56bc-4c9a-90be-173e7c92bd5a": {
+    "pack": "dflt v2",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ],
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "8e8eb925-ee33-4ae3-bd87-b6a44935d2ef": {
+    "pack": "blue crusade",
+    "guns": {
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "8fcca437-f50c-4b1a-bc3e-78c03fd7b86d": {
+    "pack": "gunzone scavenger mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "90df4983-de2f-4398-b0da-0d1ce2e18b6f": {
+    "pack": "gunzone screamz mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "9140fcf2-b1e1-46c7-92f0-e1c2e79d6dba": {
+    "pack": "blood miami",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "931ed5bf-be71-4210-8813-db3e01ed9e06": {
+    "pack": "void",
+    "guns": {
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "93a8837e-bf39-45a5-bffc-a4ef9d684147": {
+    "pack": "909 realistic black",
+    "guns": {
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "94d0bba8-001e-4723-a8a5-1d71f8415600": {
+    "pack": "vex white-grey mini",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ],
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "95379f81-5411-430c-ad6f-6e0e32c55f97": {
+    "pack": "miami mops",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "96d10284-3051-4913-8138-dc9341f3a7d7": {
+    "pack": "transparent distorted ro visual",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ]
+    }
+  },
+  "9b2b8366-3b68-4ad7-8dab-4970a1cffcff": {
+    "pack": "humanmade bandage white",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "9e1ff326-7489-43ab-8a9a-9598e648725c": {
+    "pack": "gunzone alarm",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "a0aad0ec-512c-4ccd-a7f1-6828de1c0628": {
+    "pack": "buttstock",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "a39a3cba-48c4-4501-9b8a-6b239db51296": {
+    "pack": "gunzone thugger",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "a48ba478-05fd-4066-9627-dcf16474a12f": {
+    "pack": "blue white",
+    "guns": {
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "a4a74ddf-0c29-4750-97eb-0ceb7e7aef11": {
+    "pack": "glass white-tiffany",
+    "guns": {
+      "w_ar_assaultriflemk2": [
+        "w_ar_assaultriflemk2_mag1",
+        "w_ar_assaultriflemk2_mag2",
+        "w_ar_assaultriflemk2_mag_ap",
+        "w_ar_assaultriflemk2_mag_fmj",
+        "w_ar_assaultriflemk2_mag_inc",
+        "w_ar_assaultriflemk2_mag_tr"
+      ]
+    }
+  },
+  "a4f48c80-ac6a-41b5-8f11-5ca43e01cbb5": {
+    "pack": "alliance yellow ice",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "a6b00196-09a9-48cc-9acd-69c6b6530a0b": {
+    "pack": "web shadow",
+    "guns": {
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ]
+    }
+  },
+  "a9061b04-c98c-424b-abd7-100c54ce4a9d": {
+    "pack": "gunzone absolute",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "b19bb69d-08e1-4733-9677-9a1e905835e8": {
+    "pack": "nintendo",
+    "guns": {
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "b1fff45c-d4e2-4573-bb2e-22c9c8119ee1": {
+    "pack": "burgershot",
+    "guns": {
+      "w_ar_carbineriflemk2": [
+        "w_ar_carbineriflemk2_mag1",
+        "w_ar_carbineriflemk2_mag2",
+        "w_ar_carbineriflemk2_mag_ap",
+        "w_ar_carbineriflemk2_mag_fmj",
+        "w_ar_carbineriflemk2_mag_inc",
+        "w_ar_carbineriflemk2_mag_tr"
+      ],
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "b23d89f8-b110-4e6c-a860-dbf2ebaca9d9": {
+    "pack": "white mini mcl",
+    "guns": {
+      "w_ar_heavyrifleh": [
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbine": [
+        "w_ar_specialcarbine_boxmag",
+        "w_ar_specialcarbine_mag1",
+        "w_ar_specialcarbine_mag2"
+      ],
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "b3459cdb-d636-4ccd-a9ff-bcf5a0c8216d": {
+    "pack": "erd",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "b60111af-ef51-4bfb-ae39-19489cf58279": {
+    "pack": "goodness",
+    "guns": {
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "b9234050-aa01-4d9a-a997-a16239b2cdb3": {
+    "pack": "b&w",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "bade216a-5b86-4e57-8de6-c29defef0368": {
+    "pack": "black ice",
+    "guns": {
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "bc2550a7-96f0-4a9e-9e62-ea6273dc1729": {
+    "pack": "alliance white ice",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "be90746e-5d97-47c1-bcb8-ca88a579aa60": {
+    "pack": "2k8 white transparent",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "bff11f93-acdd-4c7f-9787-7dc567ef351d": {
+    "pack": "vertex ro white mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ]
+    }
+  },
+  "c2fbcff1-5c39-4dde-a8ae-a822529b31b4": {
+    "pack": "undefiend ice tree",
+    "guns": {
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "c357aa81-becc-4143-9f8a-8ebb8d9c1b7d": {
+    "pack": "gunzone fear",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "cc5e7f55-a643-48ac-89c5-6e6f8a12eb7b": {
+    "pack": "44 (glock)",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "d25d3c04-fb95-418c-b275-6dc994251984": {
+    "pack": "red spike",
+    "guns": {
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "d59c256f-f07a-4ec8-a52d-823cb0b8e5fe": {
+    "pack": "44 (revolver)",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ]
+    }
+  },
+  "d7e89b83-834c-4596-945e-e86b4a4e0f6a": {
+    "pack": "humanmade bandage black",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "d9d47e50-ca3a-49f6-9e2c-911f0221dbcf": {
+    "pack": "alliance green ice",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "db0f10c9-59f2-4826-92e8-47a3beda6472": {
+    "pack": "gunzone unit mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "dc77589c-a536-48ac-9361-c7fc0de1d88f": {
+    "pack": "omp",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "e29bfd7f-9d45-4eca-bb7c-5ec1ed9b2b1c": {
+    "pack": "chalk rainbow",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "e32b6db6-a833-460f-8541-071ac7a75226": {
+    "pack": "detection realistic",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ]
+    }
+  },
+  "e46b92cb-48c4-4284-a77c-86c8a6634294": {
+    "pack": "gunzone alarm mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "e955e444-2884-4cee-aa29-16dc768876dd": {
+    "pack": "aquarium",
+    "guns": {
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "ed1cbc0d-40ee-4cbd-8611-8740f9a7ed4b": {
+    "pack": "pharm black",
+    "guns": {
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "eda028f1-a8ab-4919-9143-c879102705f8": {
+    "pack": "gunzone thugger mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "ee54c683-22fa-493a-bdd2-e5336b709c0d": {
+    "pack": "gunzone allegri mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "f2919934-68e4-48b0-b490-2baace9d931e": {
+    "pack": "gunzone cortez mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "f35ec030-1555-4911-a946-ebe0c028ff7f": {
+    "pack": "gunzone allegri",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_mg_combatmgmk2": [
+        "w_mg_combatmgmk2_mag1",
+        "w_mg_combatmgmk2_mag2",
+        "w_mg_combatmgmk2_mag_ap",
+        "w_mg_combatmgmk2_mag_fmj",
+        "w_mg_combatmgmk2_mag_inc",
+        "w_mg_combatmgmk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  },
+  "f8dae321-8c7a-4116-9994-152e3ab45258": {
+    "pack": "size red + special mk2",
+    "guns": {
+      "w_sg_assaultshotgun": [
+        "w_sg_assaultshotgun_mag1",
+        "w_sg_assaultshotgun_mag2"
+      ]
+    }
+  },
+  "fa8b52f4-955f-4f34-a393-2f6fa671520e": {
+    "pack": "vex realistic transparent",
+    "guns": {
+      "w_sr_heavysniper": [
+        "w_sr_heavysniper_mag1"
+      ],
+      "w_sr_heavysnipermk2": [
+        "w_sr_heavysnipermk2_mag1",
+        "w_sr_heavysnipermk2_mag2",
+        "w_sr_heavysnipermk2_mag_ap",
+        "w_sr_heavysnipermk2_mag_ap2",
+        "w_sr_heavysnipermk2_mag_fmj",
+        "w_sr_heavysnipermk2_mag_inc"
+      ],
+      "w_sr_marksmanriflemk2": [
+        "w_sr_marksmanriflemk2_mag1",
+        "w_sr_marksmanriflemk2_mag2",
+        "w_sr_marksmanriflemk2_mag_ap",
+        "w_sr_marksmanriflemk2_mag_fmj",
+        "w_sr_marksmanriflemk2_mag_inc",
+        "w_sr_marksmanriflemk2_mag_tr"
+      ]
+    }
+  },
+  "ff7081da-44b6-4ae2-8c8a-92742e5d98a7": {
+    "pack": "gunzone nocap mini",
+    "guns": {
+      "w_ar_specialcarbinemk2": [
+        "w_ar_specialcarbinemk2_mag1",
+        "w_ar_specialcarbinemk2_mag2",
+        "w_ar_specialcarbinemk2_mag_ap",
+        "w_ar_specialcarbinemk2_mag_fmj",
+        "w_ar_specialcarbinemk2_mag_inc",
+        "w_ar_specialcarbinemk2_mag_tr"
+      ],
+      "w_sg_heavyshotgun": [
+        "w_sg_heavyshotgun_boxmag",
+        "w_sg_heavyshotgun_mag1",
+        "w_sg_heavyshotgun_mag2"
+      ]
+    }
+  }
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Мастерская оружия</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css?v=19">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<!--
+  Редизайн мастерской оружия, вариант C «Ган в центре» (владелец 15.10.2026:
+  «МАСТЕРСКАЯ ОРУЖИЯ ФУЛЛ РЕДИЗАЙН»; «На счёт ганов редактора делай C»).
+  Ган на всю сцену, поверх плавают острова: слева сверху название и состояние
+  сохранения, по центру пилюля из 11 инструментов, справа отмена/повтор,
+  «Управление», «Ещё», «?», «Сохранить» и «Установить в игру». Слева карточка
+  инструмента и карточка клавиш, справа выдвижная панель «Слои / Текстуры»,
+  снизу строка статуса и пилюля вида. Макет: docs/gunsmith-redesign/C3.dc.html.
+
+  Локализация: подписи помечены data-i18n*, их проставляет i18n.js
+  (подключён в конце body, перед app.js). Русский текст в разметке - дефолт.
+    data-i18n       - весь текст элемента
+    data-i18n-tail  - последний текстовый узел (иконка-svg + подпись)
+    data-i18n-head  - первый текстовый узел (подпись + хвостовой span)
+    data-i18n-title / -ph / -aria - title / placeholder / aria-label
+  data-tour - якоря обучения (мост tour-bridge.js отдаёт их прямоугольники хосту).
+-->
+<div id="app">
+
+  <!-- ═══ Сцена на всё окно ═══ -->
+  <main id="viewport">
+    <div id="canvas3d-wrap">
+      <canvas id="canvas3d"></canvas>
+      <!-- подписи деталей прямо на гане: линии в svg, пилюли поверх -->
+      <svg id="partLines" aria-hidden="true"></svg>
+      <div id="partLabels" data-tour="gs.parts"></div>
+      <div id="brushRing" hidden></div>
+      <div id="dropHint" data-i18n="viewport.dropHint">Выбери ган в списке слева</div>
+      <div id="spinner" hidden></div>
+    </div>
+  </main>
+
+  <!-- ═══ Верхняя полоса: три острова, пилюля инструментов между ними ═══ -->
+  <div id="topbar">
+  <!-- остров слева сверху: закрыть, название, сохранено ли -->
+  <header id="docBlock" class="island">
+    <button id="btnClose" class="round-btn" title="Закрыть редактор" aria-label="Закрыть редактор" data-i18n-title="doc.close" data-i18n-aria="doc.close">
+      <svg class="ic" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+    <div class="doc-text">
+      <span id="docName" class="doc-name">Мастерская оружия</span>
+      <span class="doc-status"><i id="docDot" class="dot"></i><span id="docStatus" data-i18n="doc.status.clean">Без изменений</span></span>
+    </div>
+    <!-- только открытие без флоу («Создать скин» из «Кастомных»): выбор гана из каталога -->
+    <button id="btnCatalog" class="chip-btn" aria-expanded="false" hidden data-tour="gs.catalog" data-i18n-tail="catalog.pick">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Выбрать ган</button>
+  </header>
+
+  <!-- ═══ Пилюля инструментов ═══ -->
+  <nav id="rail" class="island pill" role="toolbar" aria-label="Инструменты" data-i18n-aria="rail.label" data-tour="gs.rail">
+    <button class="rtool active" data-mode="orbit" data-tour-ev="gs.tool.picked" aria-label="Осмотр" data-i18n-aria="tool.orbit">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5c4.7 0 8.5 3.8 8.5 8.5s-3.8 8.5-8.5 8.5"/><path d="M12 20.5c-4.7 0-8.5-3.8-8.5-8.5 0-2.6 1.2-5 3-6.5"/><path d="M4.5 3.8 6.6 5.6 4.8 7.7"/><circle cx="12" cy="12" r="2.4"/></svg><span class="rlabel" data-i18n="tool.orbit">Осмотр</span><span class="rtip" data-i18n="tool.orbit">Осмотр</span></button>
+    <span class="rail-sep"></span>
+    <button class="rtool" data-mode="brush" data-tour-ev="gs.tool.picked" aria-label="Кисть" data-i18n-aria="tool.brush">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 1.5-1 3-1 3s4 0 6-2c1.5-1.5 2-3.5 2-3.5"/></svg><span class="rlabel" data-i18n="tool.brush">Кисть</span><span class="rtip" data-i18n="tool.brush">Кисть</span></button>
+    <button class="rtool" data-mode="eraser" data-tour-ev="gs.tool.picked" aria-label="Ластик" data-i18n-aria="tool.eraser">
+      <svg class="ic" viewBox="0 0 24 24"><path d="m7 20-3.6-3.6a2 2 0 0 1 0-2.8l9-9a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L12 20z"/><path d="M20 20H7"/><path d="m8.5 10.5 5 5"/></svg><span class="rlabel" data-i18n="tool.eraser">Ластик</span><span class="rtip" data-i18n="tool.eraser">Ластик</span></button>
+    <button class="rtool" data-mode="fill" data-tour-ev="gs.tool.picked" aria-label="Заливка" data-i18n-aria="tool.fill">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M9 3.5 3.8 8.7a2 2 0 0 0 0 2.8l5.7 5.7a2 2 0 0 0 2.8 0L18 11.5z"/><path d="M4.5 14h13"/><path d="M20 15.5c0 1.8-1.2 2.8-1.2 2.8s-1.2-1-1.2-2.8a1.2 1.2 0 0 1 2.4 0z"/></svg><span class="rlabel" data-i18n="tool.fill">Заливка</span><span class="rtip" data-i18n="tool.fill">Заливка</span></button>
+    <button class="rtool" data-mode="picker" data-tour-ev="gs.tool.picked" aria-label="Пипетка" data-i18n-aria="tool.picker">
+      <svg class="ic" viewBox="0 0 24 24"><path d="m12 9 3 3"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L14 13l-3-3z"/><path d="M11 10 4 17a2 2 0 0 0 0 3 2 2 0 0 0 3 0l7-7"/></svg><span class="rlabel" data-i18n="tool.picker">Пипетка</span><span class="rtip" data-i18n="tool.picker">Пипетка</span></button>
+    <span class="rail-sep"></span>
+    <button class="rtool" data-mode="alpha" data-tour-ev="gs.tool.picked" aria-label="Прозрачность" data-i18n-aria="tool.alpha">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 3 6.8 9.6a6.6 6.6 0 1 0 10.4 0z"/><path d="M12 9v11" stroke-dasharray="2 2.4"/></svg><span class="rlabel" data-i18n="tool.alpha">Прозрачность</span><span class="rtip" data-i18n="tool.alpha">Прозрачность</span></button>
+    <button class="rtool" data-mode="glass" data-tour-ev="gs.tool.picked" aria-label="Стекло" data-i18n-aria="tool.glass">
+      <svg class="ic" viewBox="0 0 24 24"><path d="m12 3 8 6-8 12L4 9z"/><path d="M4 9h16"/><path d="m9 9 3 12 3-12"/></svg><span class="rlabel" data-i18n="tool.glass">Стекло</span><span class="rtip" data-i18n="tool.glass">Стекло</span></button>
+    <span class="rail-sep"></span>
+    <button class="rtool" data-mode="sticker" data-tour-ev="gs.tool.picked" aria-label="Наклейка" data-i18n-aria="tool.sticker">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m20.5 15-5-5-11 11"/></svg><span class="rlabel" data-i18n="tool.sticker">Наклейка</span><span class="rtip" data-i18n="tool.sticker">Наклейка</span></button>
+    <button class="rtool" data-mode="text" data-tour-ev="gs.tool.picked" aria-label="Текст" data-i18n-aria="tool.text">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5"/><path d="M12 5v14"/><path d="M9.5 19h5"/></svg><span class="rlabel" data-i18n="tool.text">Текст</span><span class="rtip" data-i18n="tool.text">Текст</span></button>
+    <button class="rtool" data-mode="pattern" data-tour-ev="gs.tool.picked" aria-label="Узор и износ" data-i18n-aria="tool.pattern">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7 9c2-2 4 2 6 0s3-2 4-1"/><path d="M7 15c1.5-1.5 3 .5 4.5-.5S14 13 17 15.5"/><circle cx="15.5" cy="10.5" r="1"/></svg><span class="rlabel" data-i18n="tool.pattern">Узор и износ</span><span class="rtip" data-i18n="tool.pattern">Узор и износ</span></button>
+    <button class="rtool" data-mode="glow" data-tour-ev="gs.tool.picked" aria-label="Свечение" data-i18n-aria="tool.glow">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span class="rlabel" data-i18n="tool.glow">Свечение</span><span class="rtip" data-i18n="tool.glow">Свечение</span></button>
+    <span class="rail-sep"></span>
+    <button class="rtool" data-mode="attach" data-tour-ev="gs.tool.picked" aria-label="Брелки и 3D" data-i18n-aria="tool.attach">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5 19 7.5V16L12 20 5 16V7.5Z"/><path d="M5 7.5 12 11.5 19 7.5M12 11.5V20"/></svg><span class="rlabel" data-i18n="tool.attach">Брелки и 3D</span><span class="rtip" data-i18n="tool.attach">Брелки и 3D</span></button>
+    <button class="rtool" data-mode="cut" data-tour-ev="gs.tool.picked" aria-label="Убрать деталь" data-i18n-aria="tool.cut">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 17M8.2 16.4 20 7"/></svg><span class="rlabel" data-i18n="tool.cut">Убрать деталь</span><span class="rtip" data-i18n="tool.cut">Убрать деталь</span></button>
+    <button class="rtool" data-mode="anim" data-tour-ev="gs.tool.picked" aria-label="Анимация" data-i18n-aria="tool.anim">
+      <svg class="ic" viewBox="0 0 24 24"><path d="m12 3 1.9 4.6 4.6 1.9-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="m18.5 15.5.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9z"/></svg><span class="rlabel" data-i18n="tool.anim">Анимация</span><span class="rtip" data-i18n="tool.anim">Анимация</span></button>
+  </nav>
+
+  <!-- ═══ Остров справа сверху: история, управление, ещё, обучение, сохранить, установить ═══ -->
+  <div id="actionsBlock" class="island" data-tour="gs.actions">
+    <div class="seg" id="histbar" data-tour="gs.history">
+      <button id="btnUndoBig" class="seg-icon" title="Отменить (Ctrl+Z)" aria-label="Отменить" data-i18n-title="hist.undo.title" data-i18n-aria="hist.undo" disabled>
+        <svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button id="btnRedoBig" class="seg-icon" title="Повторить (Ctrl+Y)" aria-label="Повторить" data-i18n-title="hist.redo.title" data-i18n-aria="hist.redo" disabled>
+        <svg class="ic" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    </div>
+    <button id="btnKeys" class="chip-btn" aria-pressed="false" data-i18n-tail="btn.keys">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h1M11 10h2M16 10h1M8 14h8"/></svg>Управление</button>
+    <button id="btnMore" class="round-btn" aria-haspopup="menu" aria-expanded="false" title="Ещё" aria-label="Ещё" data-i18n-title="btn.more" data-i18n-aria="btn.more">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg></button>
+    <button id="btnHelp" class="round-btn help" data-tour-start title="Обучение" aria-label="Обучение" data-i18n-title="btn.help" data-i18n-aria="btn.help">?</button>
+    <span class="vsep"></span>
+    <button id="btnSave" class="pill-btn secondary" data-tour-ev="gs.save.opened" disabled data-i18n="btn.save">Сохранить</button>
+    <button id="btnApply" class="pill-btn primary" data-tour-ev="gs.save.opened" disabled data-i18n="btn.applyGame">Установить в игру</button>
+  </div>
+
+  </div>
+
+  <!-- ═══ Каталог: выпадает под названием, только при открытии без флоу ═══ -->
+  <aside id="sidebar" class="card float" hidden>
+    <div class="sb-head"><label class="search-field">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <input id="search" placeholder="Найти ган" data-i18n-ph="search.placeholder" autocomplete="off">
+    </label><button id="sbClose" class="round-btn sm" title="Закрыть" aria-label="Закрыть" data-i18n-title="btn.close" data-i18n-aria="btn.close"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+    <div id="packs" class="packs"></div>
+  </aside>
+
+  <!-- ═══ Меню «Ещё» ═══ -->
+  <div id="moreMenu" class="menu" role="menu" hidden>
+    <button role="menuitem" class="menu-item" id="miCover">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.5-2h5L16 6h1.5A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg><span data-i18n="more.cover">Обложка из этого ракурса</span></button>
+    <button role="menuitem" class="menu-item" id="miCopy">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span data-i18n="more.copy">Сохранить копию</span></button>
+    <button role="menuitem" class="menu-item" id="miSlots">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span data-i18n="more.slots">Открыть из «Мои ганы»</span></button>
+    <span class="menu-sep"></span>
+    <button role="menuitem" class="menu-item two" id="miResetTex">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3L3.5 8"/><path d="M3.5 3.5V8H8"/></svg><span class="two-text"><span data-i18n="more.resetTex">Сбросить текстуру</span><small id="miResetTexSub"></small></span></button>
+    <button role="menuitem" class="menu-item danger" id="miResetGun">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6.5 7l.8 12.5A1.5 1.5 0 0 0 8.8 21h6.4a1.5 1.5 0 0 0 1.5-1.5L17.5 7"/></svg><span data-i18n="more.resetGun">Сбросить весь ган</span></button>
+    <div id="menuConfirm" class="menu-confirm" hidden>
+      <span class="mc-title" id="mcTitle"></span>
+      <span class="mc-body" id="mcBody"></span>
+      <div class="mc-btns"><button class="pill-btn secondary sm" id="mcCancel" data-i18n="btn.cancel">Отмена</button><button class="pill-btn danger sm" id="mcGo" data-i18n="btn.reset">Сбросить</button></div>
+    </div>
+  </div>
+
+  <!-- ═══ Левая колонка: карточка инструмента и карточка клавиш ═══ -->
+  <div id="leftCol">
+  <section id="opts" class="card float" data-tour="gs.opts">
+    <div class="card-head"><span id="optsTitle" class="card-title">Осмотр</span><span id="optsKey" class="kbd" hidden></span><span class="grow"></span><span id="optsCtx" class="card-ctx"></span></div>
+    <div id="optsBody"></div>
+  </section>
+
+  <!-- ═══ Карточка клавиш ═══ -->
+  <section id="keysCard" class="card float" hidden>
+    <div class="card-head"><span class="card-title" data-i18n="keys.title">Управление</span><span class="grow"></span><span class="card-ctx" data-i18n="keys.hide">Клавиша H прячет</span></div>
+    <div id="keysList" class="keys-list"></div>
+  </section>
+
+  </div>
+
+  <!-- ═══ Строка статуса (тихая, слева снизу) ═══ -->
+  <div id="statusbar" role="status"><i class="dot"></i><span id="status" data-i18n="status.ready">Готово к работе</span><span id="gunLabel" hidden></span></div>
+
+  <!-- ═══ Пилюля вида (снизу по центру) ═══ -->
+  <div id="viewPill" class="island pill">
+    <div class="seg" role="radiogroup" aria-label="Вид модели" data-i18n-aria="view.label">
+      <button id="vAssembled" role="radio" aria-checked="true" class="seg-btn on" data-i18n="view.assembled">Собран</button>
+      <button id="vExploded" role="radio" aria-checked="false" class="seg-btn" data-i18n="view.exploded">Детали отдельно</button>
+    </div>
+    <span class="vsep"></span>
+    <button id="vLabels" class="switch-row" role="switch" aria-checked="true"><span data-i18n="view.labels">Подписи деталей</span><i class="switch"><i></i></i></button>
+    <span class="vsep"></span>
+    <button id="vZoomOut" class="round-btn ghost sm" title="Отдалить" aria-label="Отдалить" data-i18n-title="view.zoomOut" data-i18n-aria="view.zoomOut">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+    <span id="vZoom" class="mono zoom-val">100%</span>
+    <button id="vZoomIn" class="round-btn ghost sm" title="Приблизить" aria-label="Приблизить" data-i18n-title="view.zoomIn" data-i18n-aria="view.zoomIn">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+    <button id="vReset" class="pill-btn quiet sm" data-i18n="view.reset">Ракурс по центру</button>
+  </div>
+
+  <!-- ═══ Выдвижная панель справа: «Слои» / «Текстуры» ═══ -->
+  <button id="drawerToggle" class="drawer-handle" title="Свернуть панель" aria-label="Свернуть панель" aria-expanded="true" data-i18n-title="drawer.hide" data-i18n-aria="drawer.hide">
+    <svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <aside id="drawer" class="card float" data-push-avoid="left">
+    <div class="seg wide" role="tablist">
+      <button id="tabLayers" role="tab" aria-selected="true" class="seg-btn on" data-tour="gs.layers"><span data-i18n="card.layers">Слои</span> <span id="layerCount" class="muted"></span></button>
+      <button id="tabTex" role="tab" aria-selected="false" class="seg-btn" data-tour="gs.textures"><span data-i18n="card.textures">Текстуры</span> <span id="texCount" class="muted"></span></button>
+    </div>
+    <div id="paneLayers" class="pane">
+      <div class="pane-row">
+        <span class="muted small" data-i18n="card.layers.hint">Верхний слой сверху</span>
+        <span class="grow"></span>
+        <button class="pill-btn quiet xs" id="addSticker" data-i18n="tool.sticker">Наклейка</button>
+        <button class="pill-btn quiet xs" id="addText" data-i18n="tool.text">Текст</button>
+      </div>
+      <div id="layerList" class="layer-list"></div>
+    </div>
+    <div id="paneTex" class="pane" hidden>
+      <div id="texList" class="tex-list"></div>
+    </div>
+    <div class="tex-info">
+      <span class="muted small" data-i18n="tex.partLabel">Текстура детали</span>
+      <span id="texPart" class="tex-part">Ничего не выбрано</span>
+      <span id="texMeta" class="mono muted small"></span>
+      <span class="faint small" data-i18n="tex.clickHint">Кликни деталь на гане, и откроется её текстура</span>
+      <!-- swaga_i_ 06.11.2026: заменить текстуру детали своей картинкой целиком (флаг на дробовике) -->
+      <label id="texReplace" class="file-btn" hidden><span data-i18n="tex.replace">Заменить картинкой</span><input type="file" id="texReplaceFile" accept="image/png,image/webp,image/jpeg" hidden></label>
+    </div>
+    <div class="uv-box">
+      <button id="uvSwitch" class="switch-row wide" role="switch" aria-checked="false"><span data-i18n="card.uv">Развёртка</span><i class="switch"><i></i></i></button>
+      <input type="checkbox" id="uvOverlay" hidden>
+      <div id="tex2d-wrap"><canvas id="tex2d" width="256" height="256"></canvas></div>
+    </div>
+  </aside>
+
+  <!-- плавающая панель трансформа выбранной наклейки / текста -->
+  <div id="hud" class="card float" hidden>
+    <div class="card-head"><span id="hudName" class="card-title" data-i18n="tool.sticker">Наклейка</span><span class="grow"></span>
+      <button id="hudDel" class="round-btn ghost sm" title="Удалить (Del)" aria-label="Удалить" data-i18n-title="hud.del.title" data-i18n-aria="hud.del">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6.5 7l.8 12.5A1.5 1.5 0 0 0 8.8 21h6.4a1.5 1.5 0 0 0 1.5-1.5L17.5 7"/></svg></button></div>
+    <label class="hud-row"><span data-i18n="field.size">Размер</span><input type="range" id="hudScale" min="10" max="600" value="100"><input type="number" class="num" id="hudScaleN" min="10" max="600" value="100"></label>
+    <label class="hud-row"><span data-i18n="field.rot">Поворот</span><input type="range" id="hudRot" min="-180" max="180" value="0"><input type="number" class="num" id="hudRotN" min="-180" max="180" value="0"></label>
+    <label class="hud-row"><span data-i18n="field.opacity">Непрозрачность</span><input type="range" id="hudOpacity" min="5" max="100" value="100"><input type="number" class="num" id="hudOpacityN" min="5" max="100" value="100"></label>
+    <div class="hud-foot"><span class="faint small" data-i18n="hud.hint">Тащи по гану, размер ползунком</span><button id="hudDone" class="pill-btn primary sm" data-i18n="hud.done">Готово</button></div>
+  </div>
+
+  <!-- плавающая панель 3D-превью (брелок из картинки / своя .glb) -->
+  <div id="hud3d" class="card float" hidden>
+    <div class="card-head"><span id="hud3dName" class="card-title" data-i18n="tool.attach">3D-деталь</span><span class="grow"></span>
+      <button id="hud3dDel" class="round-btn ghost sm" title="Убрать превью" aria-label="Убрать превью" data-i18n-title="hud3d.del" data-i18n-aria="hud3d.del">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6.5 7l.8 12.5A1.5 1.5 0 0 0 8.8 21h6.4a1.5 1.5 0 0 0 1.5-1.5L17.5 7"/></svg></button></div>
+    <div id="hud3dRows"></div>
+    <div class="hud-foot"><span class="faint small" data-i18n="hud3d.hint">Тащи модель по гану</span><button id="hud3dApply" class="pill-btn primary sm" data-i18n="hud3d.apply">Вшить в ган</button></div>
+  </div>
+
+  <!-- скрытый журнал: для разбора ошибок; ошибки видны тостом -->
+  <div id="log" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+</div>
+<!-- Обычный <script>, а не модуль: классический скрипт выполняется здесь и
+     сейчас, а модуль app.js - отложенно, после разбора документа. Значит t()
+     уже лежит в window к моменту старта редактора. -->
+<script src="i18n.js?v=10"></script>
+<!-- Строки узоров, износа, свечения и эмблем (25.11.2026) - отдельным словарём поверх i18n.js. -->
+<script src="i18n-studio.js?v=1"></script>
+<script type="module" src="app.js?v=41"></script>
+<script src="tour-bridge.js?v=1"></script>
+</body>
+</html>

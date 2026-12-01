@@ -1,0 +1,664 @@
+{
+ "version": 1,
+ "built": "2026-11-02",
+ "path": "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+ "stock": {
+  "text": "86507e013136983e",
+  "cond": "e198294c98c14041",
+  "cash": "0399af6851c28e0c",
+  "timer": "b2d0ca1dd6bda990",
+  "numbers": "e7992be6b919e0c9",
+  "script": "38197610e190880d",
+  "tag": "b411e30cc93109fe",
+  "leaderboard": "4f97a5a7a5922212"
+ },
+ "sets": [
+  {
+   "id": "panamera_v4",
+   "title": "Panamera V4",
+   "redux": "panamera_v4",
+   "slot": 1,
+   "versionId": "0916eb46-b24b-4811-9d93-049adae8f34e",
+   "members": [
+    "panamera_v4",
+    "panamera_v3",
+    "panamera",
+    "alliance_v2",
+    "purple",
+    "tripz",
+    "demorgan"
+   ],
+   "downloads": 26037,
+   "kind": "ui",
+   "slots": {
+    "numbers": "90f4c66a977970a3",
+    "cond": "57317d6982bd5ec4",
+    "leaderboard": "25997e69b5589f0f",
+    "cash": "eb0fb43b5c2bebf2",
+    "timer": "cb24cdcd1cc8b418",
+    "text": "bfa180e7774a6af9"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "2f9d2c4e171118e2f53349e798cc991b4d99f0fd8d38133be88c70600c88406b",
+    "size": 587609,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "panamera_v4.webp"
+  },
+  {
+   "id": "gos",
+   "title": "GOS",
+   "redux": "gos",
+   "slot": 1,
+   "versionId": "863a40ed-4092-48c3-9fe6-4514c3409c80",
+   "members": [
+    "gos"
+   ],
+   "downloads": 3215,
+   "kind": "ui",
+   "slots": {
+    "text": "048c2c2b7574d766"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "8305148e94f7d61007bc056664a8ea22f7818de70c43a70adb4dcb55930981e3",
+    "size": 232883,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "gos.webp"
+  },
+  {
+   "id": "glek",
+   "title": "Glek",
+   "redux": "glek",
+   "slot": 1,
+   "versionId": "ba99b0fa-b8b5-484d-9c97-3f43c7329d9c",
+   "members": [
+    "glek",
+    "killa_bloom"
+   ],
+   "downloads": 2293,
+   "kind": "ui",
+   "slots": {
+    "numbers": "3ed3c58f36088491",
+    "cond": "35a59be99c5a73e0",
+    "cash": "39c506f8bf301830",
+    "timer": "a576cbc8084261fe",
+    "text": "bcca0f70e84c297f"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "7bf7b2e14373857299f70e78e3615ea491b78a75a428d51403ee202ee949c203",
+    "size": 421892,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "glek.webp"
+  },
+  {
+   "id": "vanilla_onex_redux",
+   "title": "vanilla onex redux",
+   "redux": "vanilla_onex_redux",
+   "slot": 1,
+   "versionId": "88f0cafb-2486-4764-b8d7-1b451ab45064",
+   "members": [
+    "vanilla_onex_redux",
+    "banhammer_gray"
+   ],
+   "downloads": 1282,
+   "kind": "ui",
+   "slots": {
+    "numbers": "2163377830a8a9f0",
+    "cond": "e5e07fb142048c17",
+    "cash": "87c178924784f1fc",
+    "timer": "5723aaad13c5f2c8",
+    "text": "fd32309c4cb6b9df"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "69b5570b2c3715681986fe20e6c6f70817a61e474eb7c467dba1837643420758",
+    "size": 228399,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "vanilla_onex_redux.webp"
+  },
+  {
+   "id": "mid",
+   "title": "Mid",
+   "redux": "mid",
+   "slot": 1,
+   "versionId": "5fb89a25-6366-4ee9-a06b-47f903047129",
+   "members": [
+    "mid"
+   ],
+   "downloads": 1066,
+   "kind": "ui",
+   "slots": {
+    "numbers": "29ccf9656ff9172d",
+    "cond": "f13fc62ae0861873",
+    "leaderboard": "1a3bf016a4017532",
+    "cash": "03cec3a31f21864d",
+    "timer": "4e175e03e6e78af8",
+    "text": "d21cd4c4972db869"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "f381d9acff771b7fdfe103acea892f641a1a5792d7d018deba5e5f1d7201b576",
+    "size": 309504,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "mid.webp"
+  },
+  {
+   "id": "gray_699_v2",
+   "title": "699 Gray V2",
+   "redux": "gray_699_v2",
+   "slot": 1,
+   "versionId": "abe234a7-5175-4d8d-b027-f72581352262",
+   "members": [
+    "gray_699_v2"
+   ],
+   "downloads": 178,
+   "kind": "ui",
+   "slots": {
+    "numbers": "920b595e79740a3a",
+    "cond": "ff684837fb0643fc",
+    "cash": "28d79889657c4275",
+    "timer": "ef00d23861237dac",
+    "text": "fcd54b01c68c5f8d"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "9adc07a23e02338c43bd1e0a2d20e7b408d39f9f11264b2f759d8b5bac5a2fca",
+    "size": 355788,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "gray_699_v2.webp"
+  },
+  {
+   "id": "insomnia_v2",
+   "title": "Insomnia V2",
+   "redux": "insomnia_v2",
+   "slot": 1,
+   "versionId": "1e578238-bb7d-4efc-8919-18a1b40ccffb",
+   "members": [
+    "insomnia_v2"
+   ],
+   "downloads": 96,
+   "kind": "ui",
+   "slots": {
+    "numbers": "fa8d7f57bebc3541",
+    "cond": "92f08d803dbcc955",
+    "cash": "d1ce5bd6ddebd7c1",
+    "timer": "d693cab99cbf8094",
+    "text": "497f0e69c506f104"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "e2dc1a5960dd8454ca02007bf3952c656fb63c30e6c3a2c782393a20ecab591e",
+    "size": 331731,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "insomnia_v2.webp"
+  },
+  {
+   "id": "dominate",
+   "title": "Dominate",
+   "redux": "dominate",
+   "slot": 1,
+   "versionId": "34029ba8-310d-4ce9-80f1-2f9692f65bd6",
+   "members": [
+    "dominate"
+   ],
+   "downloads": 90,
+   "kind": "ui",
+   "slots": {
+    "numbers": "87bbff98e8bc2c84",
+    "cond": "41da38e2d0e289a7",
+    "script": "d3d2e85b34472ac5",
+    "cash": "812dd50ed04c37ae",
+    "timer": "13fae77f8151368a",
+    "text": "28e3fafe26d3d56f"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "7aed231ab44aac4bd7e626c26ebbd48400bb8fbed7471bbc464f5c281175c677",
+    "size": 466301,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "dominate.webp"
+  },
+  {
+   "id": "overtake",
+   "title": "Overtake",
+   "redux": "overtake",
+   "slot": 1,
+   "versionId": "66ea6627-3fd1-4664-9d3a-7a52be579028",
+   "members": [
+    "overtake"
+   ],
+   "downloads": 85,
+   "kind": "ui",
+   "slots": {
+    "numbers": "709ef51301d42b92",
+    "cond": "73934a104531b3a8",
+    "cash": "cbd003456fbe84b0",
+    "timer": "575492f25cbefcaf",
+    "text": "7934b2643794c91d"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "1c59b0bf5f8a93ab27a3035f2faea49dac6318d4a8c3223d17fdbf3d415ced5f",
+    "size": 669438,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "overtake.webp"
+  },
+  {
+   "id": "inc_v2",
+   "title": "INC V2",
+   "redux": "inc_v2",
+   "slot": 1,
+   "versionId": "b8b6013e-3fc4-4a67-b4ab-c94802042866",
+   "members": [
+    "inc_v2"
+   ],
+   "downloads": 76,
+   "kind": "ui",
+   "slots": {
+    "numbers": "6f693b4d47db7fb2",
+    "cond": "048716b9036a20bf",
+    "cash": "5844ea4b7b785bd8",
+    "timer": "53721e6167e2b664",
+    "text": "4ac1403802a51f54"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "50acc21d9ad78e0e7f285bb1fb0b4da18f5168819198c904a8a679415bcee97b",
+    "size": 465997,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "inc_v2.webp"
+  },
+  {
+   "id": "amnesia",
+   "title": "Amnesia",
+   "redux": "amnesia",
+   "slot": 1,
+   "versionId": "99d18eff-8c14-4b20-942e-63985cb11fdd",
+   "members": [
+    "amnesia"
+   ],
+   "downloads": 52,
+   "kind": "ui",
+   "slots": {
+    "numbers": "24388dd570c02620",
+    "cond": "0ed8fe684024bfab",
+    "cash": "5aa4c22d855ea11e",
+    "timer": "39ca518a5d84f840",
+    "text": "9be8ccfdc78a977a"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "6628382dc4affbabedb403f2aa80370e88e10f80d48c170d6c82fa7a7050b96d",
+    "size": 500042,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "amnesia.webp"
+  },
+  {
+   "id": "silence_v2",
+   "title": "Silence V2",
+   "redux": "silence_v2",
+   "slot": 1,
+   "versionId": "4d01a69a-81f4-4c79-9d17-403742c9ee35",
+   "members": [
+    "silence_v2"
+   ],
+   "downloads": 44,
+   "kind": "ui",
+   "slots": {
+    "numbers": "25c23c5c0f4f31fd",
+    "cond": "a51443750c8d6dd5",
+    "leaderboard": "1a3bf016a4017532",
+    "cash": "f88652385be672ca",
+    "timer": "9fab82a85a07d2fc",
+    "text": "0cac0661f6a3afe6"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "f5af77dfaa66e866aceb31c69daa74710ca70045d7eb7bd05bfdd202db7a41da",
+    "size": 295020,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "silence_v2.webp"
+  },
+  {
+   "id": "allegri_v3",
+   "title": "Allegri V3",
+   "redux": "allegri_v3",
+   "slot": 1,
+   "versionId": "f18c0bd5-5d5f-4d4f-9f22-b1a2776e1da5",
+   "members": [
+    "allegri_v3",
+    "gucci_v2",
+    "tuller",
+    "kiroki",
+    "deku_v1",
+    "neverxisted",
+    "nocap",
+    "erd",
+    "pain_v1",
+    "world",
+    "asteria",
+    "fear_v1",
+    "screamz_v3",
+    "sadovskyy",
+    "glow",
+    "kukanka_v2",
+    "kukanka",
+    "redan",
+    "freestylers",
+    "competitive",
+    "blade_legacy",
+    "zombie",
+    "dashhxa_dark",
+    "cortez_v1",
+    "anteiku_remake",
+    "vista_v1",
+    "velocity_v2",
+    "alcoholic_v1",
+    "diabolik",
+    "uzi_purple_v2",
+    "godspell_v1",
+    "panika_v3",
+    "r_veries",
+    "black_preshh",
+    "sistim_allegri",
+    "anteiku_v2",
+    "vanilla",
+    "plavny",
+    "lonely_v1",
+    "redux_667",
+    "kray_v2",
+    "korolevskiy",
+    "trnd_v2",
+    "enemy_v2",
+    "vein",
+    "demigod",
+    "senjy_black",
+    "whole_v4",
+    "vendetta_v1",
+    "majorka_240",
+    "de_por_vida",
+    "arbitraj",
+    "rocket_v1",
+    "goth_v2",
+    "zavisimost",
+    "maller_v2",
+    "hyperkry_v1",
+    "die_alone",
+    "insomnia",
+    "egor",
+    "seth",
+    "despondency",
+    "9999_redux",
+    "zitrex_v6",
+    "godmode",
+    "запах_гари",
+    "gothic_russia_2",
+    "insomniac",
+    "skye_gng_v2",
+    "sauz",
+    "central",
+    "era"
+   ],
+   "downloads": 99890,
+   "kind": "digits",
+   "slots": {
+    "numbers": "25c23c5c0f4f31fd",
+    "leaderboard": "6e88e672a4cbcd77"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "1d84b50bfc1a7b55d19a2bfb597d3fb29739949c4eeeb10452fa717de35fa7de",
+    "size": 254558,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "allegri_v3.webp"
+  },
+  {
+   "id": "ashes",
+   "title": "Ashes",
+   "redux": "ashes",
+   "slot": 1,
+   "versionId": "412691b0-fa4a-4e74-b500-85a376d79308",
+   "members": [
+    "ashes",
+    "monochrome_v2",
+    "mafia_017",
+    "valorant_v1",
+    "mafia_016",
+    "apocalypse",
+    "prince_redux",
+    "mafia_indie",
+    "monochrome_rp",
+    "warmup",
+    "blink_skye",
+    "monochrome",
+    "wave"
+   ],
+   "downloads": 9771,
+   "kind": "digits",
+   "slots": {
+    "numbers": "b8ee0f4eabd7f96a",
+    "timer": "4f3de147349e8695"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "c74b24a31465b5190e9bd8f539e366eeca487d478b98c230345f204681951393",
+    "size": 376726,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "ashes.webp"
+  },
+  {
+   "id": "ydarnik_v2",
+   "title": "Ydarnik V2",
+   "redux": "ydarnik_v2",
+   "slot": 1,
+   "versionId": "53a58f52-5d6d-4f6f-a551-3b9304be1467",
+   "members": [
+    "ydarnik_v2",
+    "314",
+    "still"
+   ],
+   "downloads": 3985,
+   "kind": "digits",
+   "slots": {
+    "leaderboard": "1c7aa2513b113b82"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "0796dcad9e5db43b67d199b6014e35a7664725f4ba650247173fdc173a8939ff",
+    "size": 643906,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "ydarnik_v2.webp"
+  },
+  {
+   "id": "fiend_v3",
+   "title": "Fiend V3",
+   "redux": "fiend_v3",
+   "slot": 1,
+   "versionId": "220c1822-867a-4cc6-8308-6d25139b1339",
+   "members": [
+    "fiend_v3"
+   ],
+   "downloads": 3000,
+   "kind": "digits",
+   "slots": {
+    "numbers": "2a7227364534b207"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "b1f5e805dbd4a61159275f029b022f770d2c635bbeb493d36b4b73eddeb5d2ea",
+    "size": 239516,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "fiend_v3.webp"
+  },
+  {
+   "id": "miami_v2",
+   "title": "Miami V2",
+   "redux": "miami_v2",
+   "slot": 1,
+   "versionId": "d812cf24-3835-4936-a6fa-bc45955e0a76",
+   "members": [
+    "miami_v2"
+   ],
+   "downloads": 2279,
+   "kind": "digits",
+   "slots": {
+    "numbers": "74a66d7d6d3f764f"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "4689116020278dd7cdab137fffa9c6289599b36d5291954486407faf295da67c",
+    "size": 235872,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "miami_v2.webp"
+  },
+  {
+   "id": "riot_v1",
+   "title": "Riot V1",
+   "redux": "riot_v1",
+   "slot": 1,
+   "versionId": "a6d2807a-bd49-48b1-8774-47e1fd3ca053",
+   "members": [
+    "riot_v1",
+    "zitrex_v5"
+   ],
+   "downloads": 2102,
+   "kind": "digits",
+   "slots": {
+    "numbers": "932b8b194b4c4eab",
+    "leaderboard": "1c7aa2513b113b82"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "b6390fadd24c6e557566a3e075837405a72f6f26c5bdbc30acebaa95ddd0b7ee",
+    "size": 850848,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "riot_v1.webp"
+  },
+  {
+   "id": "kitsune_new_gen",
+   "title": "Kitsune New Gen",
+   "redux": "kitsune_new_gen",
+   "slot": 1,
+   "versionId": "088c061b-13e7-4cfa-987d-c772c8af04d6",
+   "members": [
+    "kitsune_new_gen",
+    "cutting_feelings"
+   ],
+   "downloads": 863,
+   "kind": "digits",
+   "slots": {
+    "leaderboard": "e6d08054eb14e744"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "98ef726b646e3381be53dc720adb046151cce5925068ed372324528865f0c842",
+    "size": 245000,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "kitsune_new_gen.webp"
+  },
+  {
+   "id": "freestyle",
+   "title": "freestyle",
+   "redux": "freestyle",
+   "slot": 1,
+   "versionId": "c7fd5d1c-66a0-4fc4-b37c-13a7cd161004",
+   "members": [
+    "freestyle"
+   ],
+   "downloads": 538,
+   "kind": "digits",
+   "slots": {
+    "numbers": "8b2c77943dcb7ad6",
+    "leaderboard": "6e88e672a4cbcd77"
+   },
+   "noCyr": [],
+   "lib": {
+    "sha256": "f6fed612679774b800b1c95eddd652250b861c99ef75c0c67dfb038f2eb37714",
+    "size": 254601,
+    "entries": [
+     "x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx",
+     "patch_files/x64/data/cdimages/scaleform_platform_pc.rpf/font_lib_efigs_pc.gfx"
+    ]
+   },
+   "preview": "freestyle.webp"
+  }
+ ]
+}

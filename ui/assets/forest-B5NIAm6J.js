@@ -1,0 +1,1 @@
+const s="Majestic RP wiki",t="2026-10-10",o=["forest"],c=[-414,4764,0,0,-27,3354,0,0,2527,1138,0,0,-723,5364,0,0],n={src:s,date:t,icons:o,points:c};export{t as date,n as default,o as icons,c as points,s as src};

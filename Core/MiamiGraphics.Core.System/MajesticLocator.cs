@@ -1,0 +1,207 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+
+namespace MiamiGraphics.Core.System;
+
+public sealed class MajesticLocator
+{
+	private static readonly string AppDataBase = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "majestic-launcher");
+
+	public string? AppDataPath { get; }
+
+	public string? ModsGraphicsPath { get; }
+
+	public IReadOnlyList<string> PrefsFilePaths { get; }
+
+	public string? PrefsFilePath
+	{
+		get
+		{
+			if (PrefsFilePaths.Count <= 0)
+			{
+				return null;
+			}
+			return PrefsFilePaths[0];
+		}
+	}
+
+	public bool IsInstalled
+	{
+		get
+		{
+			if (AppDataPath != null)
+			{
+				return Directory.Exists(AppDataPath);
+			}
+			return false;
+		}
+	}
+
+	private MajesticLocator(string? appData, string? modsGraphics, IReadOnlyList<string> prefs)
+	{
+		AppDataPath = appData;
+		ModsGraphicsPath = modsGraphics;
+		PrefsFilePaths = prefs;
+	}
+
+	public static MajesticLocator Locate()
+	{
+		if (!Directory.Exists(AppDataBase))
+		{
+			return new MajesticLocator(null, null, Array.Empty<string>());
+		}
+		string modsGraphics = Path.Combine(AppDataBase, "Multiplayer", "mods", "graphics");
+		return new MajesticLocator(AppDataBase, modsGraphics, FindPrefsFiles(AppDataBase));
+	}
+
+	private static IReadOnlyList<string> FindPrefsFiles(string dir)
+	{
+		try
+		{
+			return (from p in Directory.EnumerateFiles(dir, "prefs*.json")
+				where !p.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase)
+				select p).OrderByDescending(File.GetLastWriteTimeUtc).ToList();
+		}
+		catch
+		{
+			return Array.Empty<string>();
+		}
+	}
+
+	public (bool? Value, DateTime WrittenAt) ReadPrefsModSupport()
+	{
+		foreach (string prefsFilePath in PrefsFilePaths)
+		{
+			try
+			{
+				bool? flag = JsonNode.Parse(File.ReadAllText(prefsFilePath))?["settings"]?["enableModSupport"]?.GetValue<bool>();
+				if (flag.HasValue)
+				{
+					bool valueOrDefault = flag == true;
+					return (Value: valueOrDefault, WrittenAt: File.GetLastWriteTime(prefsFilePath));
+				}
+			}
+			catch
+			{
+			}
+		}
+		return (Value: null, WrittenAt: DateTime.MinValue);
+	}
+
+	public bool IsModSupportEnabled()
+	{
+		(bool? Value, DateTime WrittenAt) tuple = ReadPrefsModSupport();
+		bool? item = tuple.Value;
+		DateTime item2 = tuple.WrittenAt;
+		MajesticLaunchInfo majesticLaunchInfo = MajesticLauncherLog.ReadLastLaunch();
+		if (item.HasValue)
+		{
+			bool valueOrDefault = item == true;
+			if (!(majesticLaunchInfo?.ModSupport).HasValue || item2 > majesticLaunchInfo.At)
+			{
+				return valueOrDefault;
+			}
+		}
+		return majesticLaunchInfo?.ModSupport ?? (item == true);
+	}
+
+	public IReadOnlyList<string> SetModSupportEnabled(bool enabled)
+	{
+		List<string> list = new List<string>();
+		foreach (string prefsFilePath in PrefsFilePaths)
+		{
+			try
+			{
+				if (JsonNode.Parse(File.ReadAllText(prefsFilePath)) is JsonObject jsonObject)
+				{
+					JsonObject jsonObject2 = jsonObject["settings"] as JsonObject;
+					if (jsonObject2 == null)
+					{
+						jsonObject2 = (JsonObject)(jsonObject["settings"] = new JsonObject());
+					}
+					jsonObject2["enableModSupport"] = enabled;
+					jsonObject2["skipModVersionCheck"] = enabled;
+					JsonSerializerOptions options = new JsonSerializerOptions
+					{
+						WriteIndented = true
+					};
+					string text = prefsFilePath + ".tmp";
+					File.WriteAllText(text, jsonObject.ToJsonString(options));
+					File.Move(text, prefsFilePath, overwrite: true);
+					list.Add(prefsFilePath);
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+		return list;
+	}
+
+	public void EnsureModsGraphicsDir()
+	{
+		if (ModsGraphicsPath != null)
+		{
+			Directory.CreateDirectory(ModsGraphicsPath);
+		}
+	}
+
+	public static string? ReadGamePath()
+	{
+		try
+		{
+			string path = Path.Combine(AppDataBase, "Multiplayer", "majestic.json");
+			if (!File.Exists(path))
+			{
+				return null;
+			}
+			string text = JsonNode.Parse(File.ReadAllText(path))?["gtapath"]?.GetValue<string>();
+			if (string.IsNullOrWhiteSpace(text))
+			{
+				return null;
+			}
+			return File.Exists(Path.Combine(text, "GTA5.exe")) ? text : null;
+		}
+		catch
+		{
+			return null;
+		}
+	}
+
+	public static bool SameFolder(string? a, string? b)
+	{
+		if (string.IsNullOrWhiteSpace(a) || string.IsNullOrWhiteSpace(b))
+		{
+			return false;
+		}
+		try
+		{
+			return string.Equals(Norm(a), Norm(b), StringComparison.OrdinalIgnoreCase);
+		}
+		catch
+		{
+			return string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+		}
+		static string Norm(string p)
+		{
+			return Path.GetFullPath(p).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+		}
+	}
+
+	public static bool IsLauncherRunning()
+	{
+		try
+		{
+			return Process.GetProcessesByName("majestic-launcher").Length != 0 || Process.GetProcessesByName("Majestic Launcher").Length != 0;
+		}
+		catch
+		{
+			return false;
+		}
+	}
+}

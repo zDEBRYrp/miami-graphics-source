@@ -1,0 +1,1 @@
+import{l as m}from"./three.module-C3HO_ieS.js";import{R as s}from"./RoomEnvironment-frIp4zo7.js";function c(e,n=.04){const o=new m(e),r=new s,t=o.fromScene(r,n).texture;return o.dispose(),r.dispose(),t}export{c as r};
