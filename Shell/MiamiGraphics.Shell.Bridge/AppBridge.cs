@@ -18074,6 +18074,30 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		throw new NotImplementedException("TODO: future prompt");
 	}
 
+	public Task<string?> PickLocalReticleAsync()
+	{
+		return Application.Current.Dispatcher.InvokeAsync(() =>
+		{
+			var dialog = new OpenFileDialog { Title = "Выбери файл прицела", Filter = "Прицел GTA V (*.gfx)|*.gfx", CheckFileExists = true, Multiselect = false };
+			if (dialog.ShowDialog(Application.Current.MainWindow) != true) return null;
+			try
+			{
+				if (!Path.GetExtension(dialog.FileName).Equals(".gfx", StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Выбери файл .gfx.");
+				var info = new FileInfo(dialog.FileName);
+				if (info.Length < 64 || info.Length > 33554432) throw new InvalidDataException("Размер файла прицела должен быть не больше 32 МБ.");
+				byte[] data = File.ReadAllBytes(info.FullName);
+				if (!ReticleBuilderService.LooksLikeReticleGfx(data)) throw new InvalidDataException("Этот файл не похож на прицел GTA V.");
+				string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MiamiGraphics", "custom-crosshairs");
+				Directory.CreateDirectory(folder);
+				string hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(data)).ToLowerInvariant();
+				string dest = Path.Combine(folder, hash + ".gfx");
+				File.WriteAllBytes(dest, data);
+				return dest;
+			}
+			catch (Exception ex) { MessageBox.Show(ex.Message, "Не удалось выбрать прицел", MessageBoxButton.OK, MessageBoxImage.Warning); return null; }
+		}).Task;
+	}
+
 	public Task<string?> OpenFileDialogAsync(string? filterDescription, string? filterPattern)
 	{
 		TaskCompletionSource<string?> tcs = new TaskCompletionSource<string>();
@@ -29050,7 +29074,19 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 		byte[] donorBytes;
 		string importedNote;
-		if (c.Kind == "custom")
+		if (c.Kind == "file")
+		{
+			string path = c.CustomSpecJson ?? "";
+			string root = Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MiamiGraphics", "custom-crosshairs")) + Path.DirectorySeparatorChar;
+			if (!Path.GetFullPath(path).StartsWith(root, StringComparison.OrdinalIgnoreCase) || !Path.GetExtension(path).Equals(".gfx", StringComparison.OrdinalIgnoreCase) || !File.Exists(path))
+				throw new InvalidDataException("Файл прицела не найден. Выбери его заново.");
+			var info = new FileInfo(path);
+			if (info.Length < 64 || info.Length > 33554432) throw new InvalidDataException("Некорректный размер файла прицела.");
+			donorBytes = await File.ReadAllBytesAsync(path);
+			if (!ReticleBuilderService.LooksLikeReticleGfx(donorBytes)) throw new InvalidDataException("Файл не является прицелом GTA V.");
+			importedNote = "Прицел из своего файла";
+		}
+		else if (c.Kind == "custom")
 		{
 			if (string.IsNullOrWhiteSpace(c.CustomSpecJson))
 			{
@@ -29189,6 +29225,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		{
 			notes.Add(Loc.T("customize.crosshair.injectFailed", ("message", ex6.Message)));
 		}
+		if (c.Kind == "file") throw new InvalidOperationException("Не удалось применить прицел из файла.");
 		return false;
 	}
 

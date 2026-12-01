@@ -969,6 +969,7 @@ internal sealed class WebViewBridgeHost
 				}
 				return GpuAccelSettings.TryRestart(browserPid);
 			},
+			["pickLocalReticle"] = async (JsonElement? _) => await _bridge.PickLocalReticleAsync(),
 			["openFileDialog"] = async (JsonElement? payload) =>
 			{
 				string filterDescription = payload?.GetProperty("filterDescription").GetString();

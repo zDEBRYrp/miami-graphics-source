@@ -191,6 +191,8 @@ public interface IAppBridge
 
 	Task<string?> OpenFileDialogAsync(string? filterDescription, string? filterPattern);
 
+	Task<string?> PickLocalReticleAsync();
+
 	Task<string[]> OpenFileDialogMultiAsync(string? filterDescription, string? filterPattern);
 
 	Task<string?> SaveImageFileAsync(string suggestedName, string base64);
