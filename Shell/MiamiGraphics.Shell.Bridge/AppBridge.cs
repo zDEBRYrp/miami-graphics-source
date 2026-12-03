@@ -18074,6 +18074,37 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		throw new NotImplementedException("TODO: future prompt");
 	}
 
+	public async Task<string?> PickLocalArmorAsync()
+	{
+		string? selected = await Application.Current.Dispatcher.InvokeAsync(() =>
+		{
+			var dialog = new OpenFileDialog { Title = "Выбери файл с бронёй", Filter = "Броня GTA V (*.zip;*.rpf)|*.zip;*.rpf", CheckFileExists = true, Multiselect = false };
+			return dialog.ShowDialog(Application.Current.MainWindow) == true ? dialog.FileName : null;
+		});
+		if (selected == null) return null;
+		try
+		{
+			return await Task.Run(() =>
+			{
+				string keyDir = Path.Combine(AppContext.BaseDirectory, "additionals", "keys");
+				string root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MiamiGraphics", "custom-armor", Guid.NewGuid().ToString("N"));
+				string relative = "miamigraphics/miami_graphics_armor.rpf";
+				string component = Path.Combine(root, "components", "armor", "miamigraphics");
+				Directory.CreateDirectory(component);
+				LocalArmorPackage.Build(selected, Path.Combine(component, "miami_graphics_armor.rpf"), keyDir);
+				var map = new ResolvedComponentMap();
+				map.Components["armor"] = new ComponentInfo { IsFound = true, SourceRpf = relative, InternalPaths = new List<string> { relative }, Flags = new List<string> { "transferable", "clearable" } };
+				File.WriteAllText(Path.Combine(root, "component_map.json"), JsonSerializer.Serialize(map, new JsonSerializerOptions { WriteIndented = true }));
+				return root;
+			});
+		}
+		catch (Exception ex)
+		{
+			await Application.Current.Dispatcher.InvokeAsync(() => MessageBox.Show(ex.Message, "Не удалось импортировать броню", MessageBoxButton.OK, MessageBoxImage.Warning));
+			return null;
+		}
+	}
+
 	public Task<string?> PickLocalReticleAsync()
 	{
 		return Application.Current.Dispatcher.InvokeAsync(() =>
@@ -18123,6 +18154,25 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			}
 		});
 		return tcs.Task;
+	}
+
+	public async Task<string?> SaveReduxTransferAsync(string suggestedName, string content, string extension)
+	{
+		if ((extension != ".mgr2" && extension != ".miamiredux") || string.IsNullOrEmpty(content) || content.Length > 5 * 1024 * 1024) return null;
+		try { using var doc = JsonDocument.Parse(content); if (doc.RootElement.ValueKind != JsonValueKind.Object) return null; }
+		catch (JsonException) { return null; }
+		string name = string.Concat((suggestedName ?? "").Where(ch => !Path.GetInvalidFileNameChars().Contains(ch))).Trim();
+		if (string.IsNullOrWhiteSpace(name)) name = "redux";
+		if (name.Length > 100) name = name.Substring(0, 100);
+		string? path = null;
+		Application.Current.Dispatcher.Invoke(() =>
+		{
+			var dialog = new SaveFileDialog { Title = "Сохранить файл сборки", FileName = name + extension, DefaultExt = extension, AddExtension = true, OverwritePrompt = true, Filter = $"Файл сборки (*{extension})|*{extension}", InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) };
+			if (dialog.ShowDialog(Application.Current.MainWindow) == true) path = dialog.FileName;
+		});
+		if (path == null) return null;
+		try { await File.WriteAllTextAsync(path, content); return path; }
+		catch (Exception ex) { SessionLog.Warn("redux-transfer", "Не удалось сохранить файл: " + ex.Message); return null; }
 	}
 
 	public async Task<string?> SaveImageFileAsync(string suggestedName, string base64)
@@ -29421,7 +29471,15 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		string donorRoot = null;
 		try
 		{
-			if (a.Kind == "library" && !string.IsNullOrWhiteSpace(a.LibraryItemId))
+			if (a.Kind == "file" && !string.IsNullOrWhiteSpace(a.CustomSpecJson))
+			{
+				string baseDir = Path.GetFullPath(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MiamiGraphics", "custom-armor")) + Path.DirectorySeparatorChar;
+				string path = Path.GetFullPath(a.CustomSpecJson);
+				if (!path.StartsWith(baseDir, StringComparison.OrdinalIgnoreCase) || !Directory.Exists(path))
+					throw new InvalidDataException("Импортированный файл брони не найден. Выбери его снова.");
+				donorRoot = path;
+			}
+			else if (a.Kind == "library" && !string.IsNullOrWhiteSpace(a.LibraryItemId))
 			{
 				emitDetail?.Invoke("downloading_new", 51, Loc.T("progress.armor.downloading"));
 				donorRoot = await EnsureLibraryCachedAsync(a.LibraryItemId, "armor", http, emitDetail, 51, 2);
@@ -67525,24 +67583,48 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 	}
 
+	private static string? LocalMappingWorkPath(string? id)
+	{
+		if (id == null || !Regex.IsMatch(id, "^local-[a-f0-9]{32}$")) return null;
+		string dir = Path.Combine(MappingWorksDir, "local");
+		Directory.CreateDirectory(dir);
+		return Path.Combine(dir, id + ".json");
+	}
+
+	private static MappingWorkDto? ReadLocalMappingWork(string? id)
+	{
+		string? path = LocalMappingWorkPath(id);
+		if (path == null || !File.Exists(path)) return null;
+		try { return JsonSerializer.Deserialize<MappingWorkDto>(File.ReadAllText(path)); }
+		catch (Exception ex) { SessionLog.Warn("mapping.works", "Не удалось прочитать локальную работу: " + ex.Message); return null; }
+	}
+
+	private static List<MappingWorkDto> LocalMappingWorks(string kind)
+	{
+		string dir = Path.Combine(MappingWorksDir, "local");
+		if (!Directory.Exists(dir)) return new List<MappingWorkDto>();
+		return Directory.EnumerateFiles(dir, "local-*.json").Select(p => ReadLocalMappingWork(Path.GetFileNameWithoutExtension(p))).Where(w => w != null && w.Kind == kind).Cast<MappingWorkDto>().OrderByDescending(w => w.UpdatedAt).ToList();
+	}
+
 	public async Task<List<MappingWorkDto>> MappingWorksListAsync(string kind, string source)
 	{
 		if (!MappingWorkKinds.Contains(kind))
 		{
 			return new List<MappingWorkDto>();
 		}
+		List<MappingWorkDto> local = source == "players" ? new List<MappingWorkDto>() : LocalMappingWorks(kind);
 		try
 		{
-			return (!(source == "players")) ? (await MappingWorksRepo.MineAsync(kind)) : (await MappingWorksRepo.ListPublishedAsync(kind));
+			if (source == "players") return await MappingWorksRepo.ListPublishedAsync(kind);
+			if (!string.IsNullOrEmpty(SupabaseClient.UserSessionToken)) local.AddRange(await MappingWorksRepo.MineAsync(kind));
 		}
-		catch (Exception)
-		{
-			return new List<MappingWorkDto>();
-		}
+		catch (Exception ex) { SessionLog.Warn("mapping.works", "Не удалось загрузить облачные работы: " + ex.Message); }
+		return local;
 	}
 
 	public async Task<MappingWorkDto?> MappingWorkGetAsync(string id)
 	{
+		if (id.StartsWith("local-", StringComparison.Ordinal)) return ReadLocalMappingWork(id);
 		_ = 1;
 		try
 		{
@@ -67569,10 +67651,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	public async Task<MappingWorkResultDto> MappingWorkSaveAsync(string? id, string kind, string name, JsonElement recipe, string? coverBase64, bool publish)
 	{
-		if (string.IsNullOrEmpty(SupabaseClient.UserSessionToken))
-		{
-			return new MappingWorkResultDto(Ok: false, "unauthorized", null);
-		}
+		bool local = string.IsNullOrEmpty(SupabaseClient.UserSessionToken) || (id?.StartsWith("local-", StringComparison.Ordinal) ?? false);
+		if (local && publish) return new MappingWorkResultDto(Ok: false, "unauthorized", null);
 		if (!MappingWorkKinds.Contains(kind))
 		{
 			SessionLog.Warn("mapping.works", "неизвестный вид работы: " + kind);
@@ -67587,6 +67667,23 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		{
 			SessionLog.Warn("mapping.works", "assets FAIL: " + ex.Message);
 			return new MappingWorkResultDto(Ok: false, "failed", null);
+		}
+		if (local)
+		{
+			try
+			{
+				if (full.GetRawText().Length > 128 * 1024 * 1024) return new MappingWorkResultDto(false, "too_big", null);
+				string localId = id?.StartsWith("local-", StringComparison.Ordinal) == true ? id : "local-" + Guid.NewGuid().ToString("N");
+				string? path = LocalMappingWorkPath(localId);
+				if (path == null) return new MappingWorkResultDto(false, "failed", null);
+				MappingWorkDto? previous = ReadLocalMappingWork(localId);
+				if (previous != null && previous.Kind != kind) return new MappingWorkResultDto(false, "failed", null);
+				string? preview = !string.IsNullOrEmpty(coverBase64) && coverBase64.Length <= 4 * 1024 * 1024 ? "data:image/png;base64," + coverBase64 : null;
+				var work = new MappingWorkDto(localId, kind, "local", "На этом ПК", name, preview, "draft", 0, previous?.CreatedAt ?? DateTime.UtcNow, DateTime.UtcNow, full);
+				AtomicFile.WriteAllText(path, JsonSerializer.Serialize(work));
+				return new MappingWorkResultDto(true, null, work);
+			}
+			catch (Exception ex) { SessionLog.Warn("mapping.works", "Локальное сохранение: " + ex.Message); return new MappingWorkResultDto(false, "failed", null); }
 		}
 		if (full.GetRawText().Length > 7340032)
 		{
@@ -67655,6 +67752,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	public async Task<MappingWorkResultDto> MappingWorkDeleteAsync(string id)
 	{
+		if (id.StartsWith("local-", StringComparison.Ordinal))
+		{
+			try { string? path = LocalMappingWorkPath(id); if (path == null || !File.Exists(path)) return new MappingWorkResultDto(false, "not_found", null); File.Delete(path); return new MappingWorkResultDto(true, null, null); }
+			catch (Exception ex) { SessionLog.Warn("mapping.works", "Удаление локальной работы: " + ex.Message); return new MappingWorkResultDto(false, "failed", null); }
+		}
 		if (string.IsNullOrEmpty(SupabaseClient.UserSessionToken))
 		{
 			return new MappingWorkResultDto(Ok: false, "unauthorized", null);

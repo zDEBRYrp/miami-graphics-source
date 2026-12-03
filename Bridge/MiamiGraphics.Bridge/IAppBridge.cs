@@ -193,9 +193,13 @@ public interface IAppBridge
 
 	Task<string?> PickLocalReticleAsync();
 
+	Task<string?> PickLocalArmorAsync();
+
 	Task<string[]> OpenFileDialogMultiAsync(string? filterDescription, string? filterPattern);
 
 	Task<string?> SaveImageFileAsync(string suggestedName, string base64);
+
+	Task<string?> SaveReduxTransferAsync(string suggestedName, string content, string extension);
 
 	Task<List<ReduxVersionDto>> ReduxVersionsAsync(string reduxId);
 

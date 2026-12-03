@@ -970,6 +970,7 @@ internal sealed class WebViewBridgeHost
 				return GpuAccelSettings.TryRestart(browserPid);
 			},
 			["pickLocalReticle"] = async (JsonElement? _) => await _bridge.PickLocalReticleAsync(),
+			["pickLocalArmor"] = async (JsonElement? _) => await _bridge.PickLocalArmorAsync(),
 			["openFileDialog"] = async (JsonElement? payload) =>
 			{
 				string filterDescription = payload?.GetProperty("filterDescription").GetString();
@@ -1027,6 +1028,11 @@ internal sealed class WebViewBridgeHost
 			{
 				string loc = payload?.GetProperty("loc").GetString() ?? throw new ArgumentException("loc required");
 				return await _bridge.MappingInstallVanillaAsync(loc);
+			},
+			["saveReduxTransfer"] = async (JsonElement? payload) =>
+			{
+				JsonElement p = payload ?? throw new ArgumentException("payload required");
+				return await _bridge.SaveReduxTransferAsync(p.GetProperty("name").GetString() ?? "redux", p.GetProperty("content").GetString() ?? "", p.GetProperty("extension").GetString() ?? "");
 			},
 			["mappingWorksList"] = async (JsonElement? payload) =>
 			{
