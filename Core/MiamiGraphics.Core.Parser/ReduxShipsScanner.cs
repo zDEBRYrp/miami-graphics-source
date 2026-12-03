@@ -148,7 +148,7 @@ public static class ReduxShipsScanner
 		}
 	}
 
-	public const int SchemaVersion = 3;
+	public const int SchemaVersion = 4;
 
 	[ThreadStatic]
 	public static bool KeepNames;
@@ -170,6 +170,13 @@ public static class ReduxShipsScanner
 	private const int MinBansModels = 3;
 
 	private static readonly string[] BansBuildingSuffixes = new string[5] { "_apa_ss1_02_building01.ydr", "_bh1_02_fsgrnd.ydr", "_bh1_02_office1.ydr", "_dt1_05_carparkshell.ydr", "_dt1_05_ground.ydr" };
+
+	internal static readonly HashSet<string> VanillaPropYtyps = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+	{
+		"v_rubbish.ytyp", "v_storage.ytyp", "v_utility.ytyp", "v_construction.ytyp", "v_sports.ytyp", "v_bush.ytyp", "v_proc1.ytyp", "procobj.ytyp", "v_fastfood.ytyp", "v_bar.ytyp",
+		"v_office.ytyp", "lev_des.ytyp", "int_retail.ytyp", "v_industrial.ytyp", "v_seating.ytyp", "v_minigame.ytyp", "v_residential.ytyp", "v_coin_op.ytyp", "v_electrical.ytyp", "v_garden.ytyp",
+		"v_kitchen.ytyp", "v_trailer.ytyp", "v_trolley.ytyp"
+	};
 
 	private static readonly Regex GrassYmap = new Regex("_grass_\\d+\\.ymap$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
@@ -296,33 +303,42 @@ public static class ReduxShipsScanner
 				shipsArchive.Kinds.Add("optimization");
 				shipsArchive.Hits["optimization"] = item4.Names.First((string n) => GrassYmap.IsMatch(n));
 			}
+			else
+			{
+				string text5 = OptimizationByContent(item4.Path, item4.Names, item4.Models, item4.Stubs);
+				if (text5 != null)
+				{
+					shipsArchive.Kinds.Add("optimization");
+					shipsArchive.Hits["optimization"] = text5;
+				}
+			}
 			if (shipsArchive.WeaponFiles >= 3)
 			{
 				shipsArchive.Kinds.Add("weapons");
 				shipsArchive.Hits["weapons"] = item4.Names.First((string n) => WeaponName.IsMatch(n));
 			}
-			string text5 = item4.Names.FirstOrDefault(IsMajesticArenaFile);
-			if (text5 != null)
-			{
-				shipsArchive.Kinds.Add("arena_majestic");
-				shipsArchive.Hits["arena_majestic"] = text5;
-			}
-			string text6 = item4.Names.FirstOrDefault(IsGta5rpArenaFile);
+			string text6 = item4.Names.FirstOrDefault(IsMajesticArenaFile);
 			if (text6 != null)
 			{
+				shipsArchive.Kinds.Add("arena_majestic");
+				shipsArchive.Hits["arena_majestic"] = text6;
+			}
+			string text7 = item4.Names.FirstOrDefault(IsGta5rpArenaFile);
+			if (text7 != null)
+			{
 				shipsArchive.Kinds.Add("arena_gta5rp");
-				shipsArchive.Hits["arena_gta5rp"] = text6;
+				shipsArchive.Hits["arena_gta5rp"] = text7;
 			}
 			foreach (MappingLocation item6 in MappingLocations.All)
 			{
 				if (!(item6.ShipKey == "arena_gta5rp") && !shipsArchive.Kinds.Contains(item6.ShipKey))
 				{
-					string text7 = LeafName(item4.Path);
-					string text8 = item4.Names.FirstOrDefault(item6.IsSignature) ?? (item6.IsSignature(text7) ? text7 : null);
-					if (text8 != null)
+					string text8 = LeafName(item4.Path);
+					string text9 = item4.Names.FirstOrDefault(item6.IsSignature) ?? (item6.IsSignature(text8) ? text8 : null);
+					if (text9 != null)
 					{
 						shipsArchive.Kinds.Add(item6.ShipKey);
-						shipsArchive.Hits[item6.ShipKey] = text8;
+						shipsArchive.Hits[item6.ShipKey] = text9;
 					}
 				}
 			}
@@ -595,6 +611,78 @@ public static class ReduxShipsScanner
 			return true;
 		}
 		return BansBuildingSuffixes.Any((string s) => name.Length > s.Length && name.EndsWith(s, StringComparison.OrdinalIgnoreCase));
+	}
+
+	public static string? OptimizationByContent(string archivePath, IReadOnlyCollection<string> names, int models, int stubs)
+	{
+		string leafStem = Path.GetFileNameWithoutExtension(LeafName(archivePath));
+		if (names.Any((string n) => n.Equals(leafStem + ".ytyp", StringComparison.OrdinalIgnoreCase)))
+		{
+			return null;
+		}
+		string text = names.FirstOrDefault(VanillaPropYtyps.Contains);
+		if (text == null)
+		{
+			return null;
+		}
+		if (models > 0 && stubs * 2 < models)
+		{
+			return null;
+		}
+		if (names.Any(IsComponentFile))
+		{
+			return null;
+		}
+		return text;
+	}
+
+	public static bool IsComponentFile(string name)
+	{
+		string text = name.ToLowerInvariant();
+		string extension = Path.GetExtension(text);
+		if (extension == ".ypt")
+		{
+			return !text.StartsWith("cut_");
+		}
+		if (IsMajesticArenaFile(text) || IsGta5rpArenaFile(text) || text.StartsWith("sp1_10_"))
+		{
+			return true;
+		}
+		bool flag;
+		switch (extension)
+		{
+		case ".ydr":
+		case ".ydd":
+		case ".yft":
+			flag = true;
+			break;
+		default:
+			flag = false;
+			break;
+		}
+		bool flag2 = flag;
+		if (flag2 && (text.Contains("_slod") || text.Contains("_lod")))
+		{
+			return true;
+		}
+		if ((flag2 || extension == ".ytd") && (text.StartsWith("w_") || text.StartsWith("hand_") || text.StartsWith("task_")))
+		{
+			return true;
+		}
+		if (BigMapService.LooksLikeMinimapAsset(text))
+		{
+			return true;
+		}
+		return false;
+	}
+
+	public static bool IsOptimizationArchive(string archivePath, IReadOnlyCollection<string> names, int models, int stubs)
+	{
+		if (!OptimizationName.IsMatch(Path.GetFileNameWithoutExtension(archivePath)) && names.Count((string n) => GrassYmap.IsMatch(n)) < 50)
+		{
+			return OptimizationByContent(archivePath, names, models, stubs) != null;
+		}
+		return true;
 	}
 
 	public static bool IsMajesticArenaFile(string name)

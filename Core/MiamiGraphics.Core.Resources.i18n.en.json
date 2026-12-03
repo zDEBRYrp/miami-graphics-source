@@ -582,6 +582,8 @@
   "warn.openIvMods": "Heads up: you have OpenIV.asi installed, and the game loads {files} from the mods folder instead of the files the launcher edits. The changes may not show up in game: rename the mods folder in your game folder (for example, to mods_old).",
   "warn.openIvMods.update": "update.rpf (build, crosshair, minimap)",
   "warn.openIvMods.guns": "weapons (patchday18ng)",
+  "warn.majesticMapMod": "Heads up: last session Majestic loaded the {name} mod from the Majestic mod catalog, so the pause menu will show its map instead of this one. Remove or turn off this mod in the Majestic launcher's mod catalog and rejoin the server.",
+  "warn.majesticMapPack": "Heads up: last session Majestic loaded its own pause map from its settings ({owner} pack), so the pause menu will show it instead of this one. Turn this pack off in Majestic's settings and rejoin the server.",
   "warn.openIvMods.backpacks": "backpacks (patchday11ng)",
   "warn.openIvMods.sounds": "sounds ({names})",
   "error.indicesNotMultipleOf3": "indices are not a multiple of 3",
@@ -2547,7 +2549,8 @@
   "error.hotSwapUpdatePairMissing": "Rockstar mode is not on: update2.rpf with places goes into the image, but update.rpf with the references to them ({count}) doesn't - the launcher has no clean copy of it. Without the pair the game won't start between sessions. Quit Miami completely (in the tray too), open it again, wait for «Clean GTA is ready» and try again.",
   "error.hotswap.soundPackOutsideMode": "Rockstar mode can't protect the sound pack {packs}: its sound {files} is written straight into the game archive {archives}, and the launcher has no clean copy of that archive (the pack was installed by an older launcher version or the copy couldn't be saved). To keep the whole pack under the mode: remove it in \"Sounds\", verify file integrity in Rockstar Games Launcher and install the pack again - the launcher will save a copy of the archive. Or install the pack without that gun: remove the pack, untick the gun from {archives} under \"Sounds by gun\" in its card and press \"Install\". Then turn the mode on.",
   "error.hotswap.reduxMissingInGame": "The \"{redux}\" build is gone: it is no longer in update.rpf, although the launcher remembers it as installed - most likely Rockstar Launcher restored the original file. The mode wasn't turned on so it doesn't freeze the game without the build. Close Rockstar Launcher (in the tray too), install the build again and turn the mode on right after. If you no longer need it, press Downloads - Roll back all.",
-  "error.hotswap.gunSoundsOutsideMode": "Rockstar mode can't protect your weapon sounds: some of them are written straight into game archives ({archives}) that the mode doesn't hide. Rockstar Launcher will see them as changed and download them again, and those guns will lose their sounds. First remove them (\"Remove gun sounds\"), then turn the mode on.",
+  "error.hotswap.gunSoundsOutsideMode": "Rockstar mode can't protect the sounds of these guns: {guns}. They are written straight into game archives ({archives}) that the mode doesn't hide: Rockstar Launcher will see them as changed and download them again, and the sounds will be lost. Remove these guns in \"Gun sounds\" and install the sounds again, then turn the mode on - it will keep the sounds of the other guns.",
+  "error.hotswap.gunSoundsNoArchiveCopy": "Rockstar mode can't protect the sounds of these guns yet: {guns}. They are written straight into game archives ({archives}), and the launcher has no clean copy of these archives: the sounds were installed before it started making one, or the archive has changed since. Rockstar Launcher will see the archives as changed and download them again, and the sounds will be lost. To have the mode keep them too: press \"Remove gun sounds\", turn the mode on and launch the game once through Rockstar Games Launcher - it will restore its archives. Then turn the mode off, install the sounds again (the launcher will copy the archives) and turn the mode on. Or remove these guns in \"Gun sounds\" and install the sounds without them.",
   "error.logReadFailed": "Couldn't read the log: {message}",
   "error.downloadLogReadFailed": "Couldn't read the download log: {message}",
   "minimap.fontStock": "Stock (as in the game)",
@@ -3529,5 +3532,10 @@
   "fxWorkshop.plan.hitClass.rubber": "rubber bullets",
   "fxWorkshop.plan.hitClass.explosion": "explosions and fire",
   "fxWorkshop.plan.hitClass.stungun": "stun gun and laser",
-  "fxWorkshop.plan.hitClass.special": "special weapons"
+  "fxWorkshop.plan.hitClass.special": "special weapons",
+  "error.overlayAdd.inRedux": "Your redux already has these - ours would go on top as a second layer. To use ours, remove the redux ones first: the rest of the redux stays as is.",
+  "error.overlayAdd.foreign": "The game already has foreign ones (built in by a server or another mod) - ours would go on top as a second layer. Remove the foreign ones first.",
+  "progress.display.foreignStripMatka": "Removing foreign matka zones",
+  "progress.display.reduxStripMatka": "Removing the redux matka zones",
+  "mapCreator.warn.waterRemovedMinimap": "water was also removed from the minimap: this base draws the pause-map sea from the same map. The minimap will show garbage where the sea is - bring the water back to avoid it"
 }

@@ -769,6 +769,74 @@ public static class BackpackDlcService
 		fileStream.Flush(flushToDisk: true);
 	}
 
+	public static List<(string Path, long OldLength)> AdoptLiveAsBackups(string livePack, IEnumerable<string?> backupPaths, IReadOnlyCollection<string> ours, out string? refused)
+	{
+		List<(string, long)> list = new List<(string, long)>();
+		string text = CheckPackHealth(livePack);
+		refused = ((text != null) ? ("файл игры не годится (" + text + ")") : null);
+		if (refused == null)
+		{
+			List<string> list2 = NestedRpfsOf(livePack, ours);
+			if (list2 != null && list2.Count > 0)
+			{
+				refused = "в файле игры наше (" + string.Join(", ", list2) + ") - это не оригинал";
+			}
+		}
+		if (refused != null)
+		{
+			return list;
+		}
+		long length = new FileInfo(livePack).Length;
+		byte[] array = null;
+		foreach (string backupPath in backupPaths)
+		{
+			if (string.IsNullOrWhiteSpace(backupPath) || !File.Exists(backupPath))
+			{
+				continue;
+			}
+			long length2 = new FileInfo(backupPath).Length;
+			if (length2 == length)
+			{
+				if (array == null)
+				{
+					array = FileSha256(livePack);
+				}
+				if (FileSha256(backupPath).AsSpan().SequenceEqual(array))
+				{
+					continue;
+				}
+			}
+			string text2 = backupPath + ".mgnew";
+			try
+			{
+				File.Copy(livePack, text2, overwrite: true);
+				FlushToDisk(text2);
+				File.Move(text2, backupPath, overwrite: true);
+			}
+			finally
+			{
+				try
+				{
+					if (File.Exists(text2))
+					{
+						File.Delete(text2);
+					}
+				}
+				catch
+				{
+				}
+			}
+			list.Add((backupPath, length2));
+		}
+		return list;
+	}
+
+	private static byte[] FileSha256(string path)
+	{
+		using FileStream source = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1048576);
+		return SHA256.HashData(source);
+	}
+
 	private static void SnapshotBackup(string target, string? backupPath)
 	{
 		if (string.IsNullOrWhiteSpace(backupPath))

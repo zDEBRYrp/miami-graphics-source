@@ -26,6 +26,12 @@ public static class MajesticLauncherLog
 
 	private static readonly Regex ModEventRx = new Regex("^\\[(\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d:\\d\\d)(?:\\.\\d+)?\\][^\\r\\n]*mods: graphics (install|uninstall) ok \\{(?:[^}]*?)modId: '([^']+)'", RegexOptions.Multiline | RegexOptions.Compiled | RegexOptions.Singleline);
 
+	private static readonly Regex PersistedRx = new Regex("^\\[(\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d:\\d\\d)(?:\\.\\d+)?\\][^\\r\\n]*game install persisted \\{[^}]*?\\bpath:\\s*(?:'((?:\\\\.|[^'\\\\\\r\\n])*)'|\"((?:\\\\.|[^\"\\\\\\r\\n])*)\")", RegexOptions.Multiline | RegexOptions.Compiled);
+
+	private static readonly Regex JsEscape = new Regex("\\\\(.)", RegexOptions.Compiled);
+
+	private const int PersistedTailBytes = 524288;
+
 	public static MajesticLaunchInfo? ReadLastLaunch(string? logsDir = null)
 	{
 		string[] array = new string[2] { "main.log", "main.old.log" };
@@ -80,6 +86,42 @@ public static class MajesticLauncherLog
 		Match match2 = ModSupportRx.Match(input);
 		bool? modSupport = (match2.Success ? new bool?(match2.Groups[1].Value == "true") : ((bool?)null));
 		return new MajesticLaunchInfo(result, modSupport, text2.Contains("MAJESTIC: Detected ReShade", StringComparison.Ordinal), text2.Contains("MAJESTIC: Injected ReShade", StringComparison.Ordinal));
+	}
+
+	public static MajesticGameInstallPersisted? ReadLastGameInstallPersisted(string? logsDir = null)
+	{
+		string text = ReadTail(Path.Combine(logsDir ?? LogsDir, "main.log"), 524288);
+		if (text != null)
+		{
+			return ParseLastGameInstallPersisted(text);
+		}
+		return null;
+	}
+
+	public static MajesticGameInstallPersisted? ParseLastGameInstallPersisted(string text)
+	{
+		try
+		{
+			text = Ansi.Replace(text, "");
+			MajesticGameInstallPersisted result = null;
+			foreach (Match item in PersistedRx.Matches(text))
+			{
+				if (DateTime.TryParseExact(item.Groups[1].Value, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.AssumeLocal, out var result2))
+				{
+					string input = (item.Groups[2].Success ? item.Groups[2].Value : item.Groups[3].Value);
+					string text2 = JsEscape.Replace(input, "$1");
+					if (!string.IsNullOrWhiteSpace(text2))
+					{
+						result = new MajesticGameInstallPersisted(result2, text2);
+					}
+				}
+			}
+			return result;
+		}
+		catch
+		{
+			return null;
+		}
 	}
 
 	public static IEnumerable<MajesticGraphicsModEvent> ParseGraphicsModEvents(string text)

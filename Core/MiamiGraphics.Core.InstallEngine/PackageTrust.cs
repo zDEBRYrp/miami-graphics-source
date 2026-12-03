@@ -169,6 +169,25 @@ public static class PackageTrust
 		return new HashSet<string>(e, StringComparer.OrdinalIgnoreCase);
 	}
 
+	public static PackagePolicy FxWithOverlayCores(IEnumerable<string>? overlayCores)
+	{
+		HashSet<string> set = new HashSet<string>((overlayCores ?? Enumerable.Empty<string>()).Select(Normalize), StringComparer.Ordinal);
+		if (set.Count == 0)
+		{
+			return Fx;
+		}
+		return new PackagePolicy
+		{
+			Kind = Fx.Kind,
+			AllowedExtensions = Fx.AllowedExtensions,
+			PathAllowed = (string norm) => FxPathAllowed(norm) || (ExtensionOf(norm) == ".rpf" && set.Contains(norm)),
+			RootOnly = Fx.RootOnly,
+			MaxFiles = Fx.MaxFiles,
+			MaxFileBytes = Fx.MaxFileBytes,
+			MaxTotalBytes = Fx.MaxTotalBytes
+		};
+	}
+
 	internal static bool FxPathAllowed(string norm)
 	{
 		switch (ExtensionOf(norm))

@@ -582,6 +582,8 @@
   "warn.openIvMods": "Uwaga: masz zainstalowany OpenIV.asi, a gra wczytuje {files} z folderu mods zamiast z plików, które zmienia launcher. Zmian może nie być widać w grze: zmień nazwę folderu mods w folderze gry (na przykład na mods_old).",
   "warn.openIvMods.update": "update.rpf (paczkę, celownik, minimapę)",
   "warn.openIvMods.guns": "broń (patchday18ng)",
+  "warn.majesticMapMod": "Uwaga: w ostatniej sesji Majestic wczytał mod {name} z katalogu modów Majestic, więc menu pauzy pokaże jego mapę, a nie tę. Usuń lub wyłącz ten mod w launcherze Majestic, w katalogu modów, i wejdź na serwer ponownie.",
+  "warn.majesticMapPack": "Uwaga: w ostatniej sesji Majestic wczytał własną mapę pauzy z ustawień (paczka {owner}), więc menu pauzy pokaże ją, a nie tę. Wyłącz tę paczkę w ustawieniach Majestic i wejdź na serwer ponownie.",
   "warn.openIvMods.backpacks": "plecaki (patchday11ng)",
   "warn.openIvMods.sounds": "dźwięki ({names})",
   "error.indicesNotMultipleOf3": "indeksy nie są wielokrotnością 3",
@@ -2547,7 +2549,8 @@
   "error.hotSwapUpdatePairMissing": "Tryb Rockstar nie jest włączony: update2.rpf z miejscami trafia do obrazu, a update.rpf z odwołaniami do nich ({count}) - nie: launcher nie ma jego czystej kopii. Bez pary gra między sesjami się nie uruchomi. Zamknij całkowicie Miami (także w zasobniku), otwórz ponownie, poczekaj na „Czysta GTA gotowa” i spróbuj jeszcze raz.",
   "error.hotswap.soundPackOutsideMode": "Tryb Rockstar nie ochroni paczki dźwięków {packs}: jej dźwięk {files} jest wpisany bezpośrednio do archiwum gry {archives}, a launcher nie ma czystej kopii tego archiwum (paczkę zainstalowała starsza wersja launchera albo kopii nie udało się zapisać). Żeby tryb chronił całą paczkę: zdejmij ją w „Dźwiękach”, sprawdź integralność plików w Rockstar Games Launcher i zainstaluj paczkę ponownie - launcher zapisze kopię archiwum. Albo zainstaluj paczkę bez tej broni: zdejmij paczkę, w jej karcie w „Dźwiękach według broni” odznacz broń z {archives} i kliknij „Zainstaluj”. Potem włącz tryb.",
   "error.hotswap.reduxMissingInGame": "Build „{redux}” zniknął: nie ma go już w update.rpf, choć launcher pamięta go jako zainstalowany - najpewniej Rockstar Launcher przywrócił oryginalny plik. Tryb nie został włączony, żeby nie zamrozić gry bez buildu. Zamknij Rockstar Launcher (także w zasobniku), zainstaluj build ponownie i od razu włącz tryb. Jeśli nie jest już potrzebny, kliknij „Pobrane” - „Cofnij wszystko”.",
-  "error.hotswap.gunSoundsOutsideMode": "Tryb Rockstar nie ochroni dźwięków broni: część z nich jest wpisana bezpośrednio do archiwów gry ({archives}), których tryb nie ukrywa. Rockstar Launcher uzna je za zmienione i pobierze ponownie, a te bronie stracą swoje dźwięki. Najpierw je zdejmij („Zdejmij dźwięki broni”), potem włącz tryb.",
+  "error.hotswap.gunSoundsOutsideMode": "Tryb Rockstar nie ochroni dźwięków tych broni: {guns}. Są wpisane bezpośrednio do archiwów gry ({archives}), których tryb nie ukrywa: Rockstar Launcher uzna je za zmienione i pobierze ponownie, a dźwięki znikną. Usuń te bronie w „Dźwiękach broni” i zainstaluj dźwięki ponownie, potem włącz tryb - dźwięki pozostałych broni utrzyma.",
+  "error.hotswap.gunSoundsNoArchiveCopy": "Tryb Rockstar jeszcze nie ochroni dźwięków tych broni: {guns}. Są wpisane bezpośrednio do archiwów gry ({archives}), a launcher nie ma czystej kopii tych archiwów: dźwięki zainstalowano, zanim zaczął ją robić, albo archiwum od tego czasu się zmieniło. Rockstar Launcher uzna archiwa za zmienione i pobierze je ponownie, a dźwięki znikną. Aby tryb trzymał też je: kliknij „Zdejmij dźwięki broni”, włącz tryb i raz uruchom grę przez Rockstar Games Launcher - przywróci swoje archiwa. Potem wyłącz tryb, zainstaluj dźwięki ponownie (launcher skopiuje archiwa) i włącz tryb. Albo usuń te bronie w „Dźwiękach broni” i zainstaluj dźwięki bez nich.",
   "error.logReadFailed": "Nie udało się odczytać logu: {message}",
   "error.downloadLogReadFailed": "Nie udało się odczytać dziennika pobierania: {message}",
   "minimap.fontStock": "Domyślna (jak w grze)",
@@ -3529,5 +3532,10 @@
   "fxWorkshop.plan.hitClass.rubber": "gumowe kule",
   "fxWorkshop.plan.hitClass.explosion": "wybuchy i ogień",
   "fxWorkshop.plan.hitClass.stungun": "paralizator i laser",
-  "fxWorkshop.plan.hitClass.special": "broń specjalna"
+  "fxWorkshop.plan.hitClass.special": "broń specjalna",
+  "error.overlayAdd.inRedux": "Twój redux już je ma - nasze weszłyby drugą warstwą na wierzch. Aby użyć naszych, najpierw usuń te z reduxa: reszta reduxa się nie zmieni.",
+  "error.overlayAdd.foreign": "W grze są już obce (wbudowane przez serwer lub inny mod) - nasze weszłyby drugą warstwą na wierzch. Najpierw usuń obce.",
+  "progress.display.foreignStripMatka": "Usuwanie obcych stref matki",
+  "progress.display.reduxStripMatka": "Usuwanie stref matki reduxa",
+  "mapCreator.warn.waterRemovedMinimap": "woda usunięta także z minimapy: przy tej bazie duża mapa rysuje morze z tej samej mapy. Minimapa w miejscu morza pokaże śmieci - przywróć wodę, żeby tego uniknąć"
 }

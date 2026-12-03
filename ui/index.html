@@ -2,7 +2,7 @@
 <html lang="ru" data-accent="violet">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: http: data: blob:; script-src 'self' 'wasm-unsafe-eval' 'sha256-Bmv4WPW+fe6yqulPY+c3nhaReC9M+J5CP9UfEk09CFE=' 'sha256-vqVF7dI+faTIp95Q7If444T4fxqzoP0vpTBy8ySA2Qk='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' data: blob:; frame-src 'self' https://*.huntergraphics.local https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: http: data: blob:; script-src 'self' 'wasm-unsafe-eval' 'sha256-aryYj5mJ4pFRSPDt4X8HiDgLTJpcYQveEzlx/b7993E=' 'sha256-9r2Hk5cmyK1DIX+tSBqYPNhgB4L8y5zChqHSmOArTpc='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' data: blob:; frame-src 'self' https://*.huntergraphics.local https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Miami Graphics</title>
     <style>
@@ -26,17 +26,23 @@
         } catch (e) { document.documentElement.classList.add('dark'); }
         try {
           var rawApp = localStorage.getItem('mg.appearance.v1');
-          if (rawApp) {
-            var parsed = JSON.parse(rawApp);
-            if (parsed && (parsed.palette === 'daylight' || parsed.palette === 'midnight')) {
-              document.documentElement.dataset.mgPalette = parsed.palette;
-            }
+          var parsed = rawApp ? JSON.parse(rawApp) : null;
+          if (parsed && (parsed.palette === 'daylight' || parsed.palette === 'midnight')) {
+            document.documentElement.dataset.mgPalette = parsed.palette;
+          }
+          // Зимний ивент (appearance.ts: WINTER_EVENT, applySeason) - сроки и id менять вместе.
+          // Зима стоит, если игрок её не снимал, или включится сама: ивент ещё не отмечен.
+          var now = new Date();
+          var winterActive = now >= new Date(2026, 11, 1) && now < new Date(2027, 2, 1);
+          if (winterActive && (!parsed || parsed.winter === true || parsed.seasonApplied !== 'winter-2026')) {
+            document.documentElement.dataset.mgPalette = 'studio';
+            document.documentElement.dataset.mgWinter = 'on';
           }
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-uLY-qhJO.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BMDOmWSR.css">
+    <script type="module" crossorigin src="./assets/index-BI-txkXj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DD9MimLE.css">
   </head>
   <body>
     <!--
@@ -54,13 +60,18 @@
         var el = document.getElementById('mg-boot-bg');
         if (!el) return;
         var pal = document.documentElement.dataset.mgPalette || 'studio';
+        // Зима - красный поверх Тёмной (как MgBackdrop: WINTER в design/tokens.ts).
+        if (document.documentElement.dataset.mgWinter === 'on') pal = 'winter';
         if (pal === 'daylight') el.style.background = '#e3e3e8';
         else if (pal === 'midnight') el.style.background = '#0d1016';
         var strokeCol = pal === 'daylight' ? '#1d1d1f' : pal === 'midnight' ? '#d6e2f5' : '#fff';
+        var waveCols = pal === 'winter' ? ['#ffffff', '#ff4552', '#ff2a3a'] : [strokeCol, strokeCol, strokeCol];
         var lightRgb = pal === 'daylight' ? '29,29,31' : pal === 'midnight' ? '214,226,245' : '255,255,255';
-        var fillMul = pal === 'daylight' ? 0.72 : 1;
-        var strokeMul = pal === 'daylight' ? 0.8 : 1;
-        var lightMul = pal === 'daylight' ? 0.65 : 1;
+        var lightRgbA = pal === 'winter' ? '255,48,64' : lightRgb;
+        var lightRgbB = pal === 'winter' ? '255,240,235' : lightRgb;
+        var fillMul = pal === 'daylight' ? 0.72 : pal === 'winter' ? 1.3 : 1;
+        var strokeMul = pal === 'daylight' ? 0.8 : pal === 'winter' ? 1.2 : 1;
+        var lightMul = pal === 'daylight' ? 0.65 : pal === 'winter' ? 1.9 : 1;
         var vignette = pal === 'daylight'
           ? 'radial-gradient(120% 90% at 50% 45%,rgba(245,245,247,0) 58%,rgba(230,230,236,0.55) 100%)'
           : pal === 'midnight'
@@ -81,22 +92,22 @@
           }
           return out.join(' L');
         }
-        var light = function (pos, size, alpha, shift) {
+        var light = function (pos, size, alpha, shift, rgb) {
           return '<div style="position:absolute;' + pos + ';' + size + ';transform:translate3d(' + shift + ',0);' +
-            'background:radial-gradient(closest-side,rgba(' + lightRgb + ',' + (alpha * lightMul) + '),rgba(' + lightRgb + ',0) 70%)"></div>';
+            'background:radial-gradient(closest-side,rgba(' + rgb + ',' + (alpha * lightMul) + '),rgba(' + rgb + ',0) 70%)"></div>';
         };
-        var html = light('left:-10%;top:-30%', 'width:70%;height:90%', 0.044, '-6%,-4%') +
-                   light('right:-15%;bottom:-35%', 'width:75%;height:95%', 0.028, '6%,5%');
+        var html = light('left:-10%;top:-30%', 'width:70%;height:90%', 0.044, '-6%,-4%', lightRgbA) +
+                   light('right:-15%;bottom:-35%', 'width:75%;height:95%', 0.028, '6%,5%', lightRgbB);
         html += '<div style="position:absolute;left:0;right:0;bottom:0;height:52%;transform:translate3d(0,-2%,0)">';
         for (var k = 0; k < WAVES.length; k++) {
-          var w = WAVES[k], p = points(w);
+          var w = WAVES[k], p = points(w), col = waveCols[k];
           html += '<div style="position:absolute;top:0;bottom:0;left:0;width:200%">' +
             '<svg width="100%" height="100%" viewBox="0 0 ' + LOOP * 2 + ' ' + H + '" preserveAspectRatio="none">' +
             '<defs><linearGradient id="mgbw' + k + '" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0" stop-color="' + strokeCol + '" stop-opacity="' + (w.fill * fillMul) + '"/><stop offset="1" stop-color="' + strokeCol + '" stop-opacity="0"/>' +
+            '<stop offset="0" stop-color="' + col + '" stop-opacity="' + (w.fill * fillMul) + '"/><stop offset="1" stop-color="' + col + '" stop-opacity="0"/>' +
             '</linearGradient></defs>' +
             '<path d="M' + p + ' L' + LOOP * 2 + ',' + H + ' L0,' + H + ' Z" fill="url(#mgbw' + k + ')"/>' +
-            '<path d="M' + p + '" fill="none" stroke="' + strokeCol + '" stroke-opacity="' + (w.stroke * strokeMul) + '" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
+            '<path d="M' + p + '" fill="none" stroke="' + col + '" stroke-opacity="' + (w.stroke * strokeMul) + '" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
             '</svg></div>';
         }
         html += '</div><div style="position:absolute;inset:0;background:' + vignette + '"></div>';

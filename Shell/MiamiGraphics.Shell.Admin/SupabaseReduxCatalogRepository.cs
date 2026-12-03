@@ -61,6 +61,8 @@ public sealed class SupabaseReduxCatalogRepository : IReduxCatalogRepository
 		public bool TagBest { get; set; }
 
 		public bool ArmorStandaloneInstallHidden { get; set; }
+
+		public List<string>? CoverRisk { get; set; }
 	}
 
 	private readonly SupabaseClient _sb;
@@ -146,7 +148,7 @@ public sealed class SupabaseReduxCatalogRepository : IReduxCatalogRepository
 
 	private static ReduxItem ToItem(Row r)
 	{
-		return new ReduxItem
+		ReduxItem reduxItem = new ReduxItem
 		{
 			Id = r.Id,
 			Name = r.Name,
@@ -175,6 +177,9 @@ public sealed class SupabaseReduxCatalogRepository : IReduxCatalogRepository
 			TagBest = r.TagBest,
 			ArmorStandaloneInstallHidden = r.ArmorStandaloneInstallHidden
 		};
+		List<string> coverRisk = r.CoverRisk;
+		reduxItem.CoverRisk = ((coverRisk != null && coverRisk.Count > 0) ? coverRisk : null);
+		return reduxItem;
 	}
 
 	private static Row ToRow(ReduxItem i)

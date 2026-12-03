@@ -1008,6 +1008,62 @@ public static class PatchCustomizationSupport
 		}
 	}
 
+	public static bool ReplaceAndDeleteInLiveArchive(string archivePath, IReadOnlyList<KeyValuePair<string, byte[]>> replacements, IReadOnlyCollection<string> deletePlainPaths, out int appliedCount, out List<string> deletedPaths)
+	{
+		int applied = 0;
+		List<string> deleted = new List<string>();
+		bool result;
+		try
+		{
+			result = UnderLiveEditJournal(archivePath, () => ReplaceFilesInLiveArchiveCore(archivePath, replacements, out applied, out List<string> _, addMissingPlainPaths: false, deletePlainPaths, deleted));
+		}
+		finally
+		{
+			appliedCount = applied;
+		}
+		deletedPaths = new List<string>();
+		foreach (string item in deleted)
+		{
+			try
+			{
+				if (ReadLiveFileBytes(archivePath, item) == null)
+				{
+					deletedPaths.Add(item);
+				}
+			}
+			catch
+			{
+			}
+		}
+		return result;
+	}
+
+	private static bool TryDeletePlainFile(IArchiveDirectory root, string path)
+	{
+		string[] parts = NormalizePath(path).Split('/', StringSplitOptions.RemoveEmptyEntries);
+		if (parts.Length == 0 || parts.SkipLast(1).Any((string x) => x.EndsWith(".rpf", StringComparison.OrdinalIgnoreCase)))
+		{
+			return false;
+		}
+		IArchiveDirectory archiveDirectory = root;
+		int i;
+		for (i = 0; i < parts.Length - 1; i++)
+		{
+			if (archiveDirectory == null)
+			{
+				break;
+			}
+			archiveDirectory = archiveDirectory.GetDirectories().FirstOrDefault((IArchiveDirectory d) => d.Name.Equals(parts[i], StringComparison.OrdinalIgnoreCase));
+		}
+		IArchiveFile archiveFile = archiveDirectory?.GetFiles().FirstOrDefault((IArchiveFile x) => x.Name.Equals(parts[^1], StringComparison.OrdinalIgnoreCase));
+		if (archiveFile == null)
+		{
+			return false;
+		}
+		archiveDirectory.DeleteFile(archiveFile);
+		return true;
+	}
+
 	private static bool UnderLiveEditJournal(string archivePath, Func<bool> body)
 	{
 		RpfUndoLog rpfUndoLog = null;
@@ -1044,7 +1100,7 @@ public static class PatchCustomizationSupport
 		return result;
 	}
 
-	private static bool ReplaceFilesInLiveArchiveCore(string archivePath, IReadOnlyList<KeyValuePair<string, byte[]>> replacements, out int appliedCount, out List<string> skippedPaths, bool addMissingPlainPaths)
+	private static bool ReplaceFilesInLiveArchiveCore(string archivePath, IReadOnlyList<KeyValuePair<string, byte[]>> replacements, out int appliedCount, out List<string> skippedPaths, bool addMissingPlainPaths, IReadOnlyCollection<string>? deletePlainPaths = null, List<string>? deleted = null)
 	{
 		appliedCount = 0;
 		skippedPaths = new List<string>();
@@ -1091,7 +1147,17 @@ public static class PatchCustomizationSupport
 				IL_0124:
 				skippedPaths.Add(replacement.Key);
 			}
-			if (appliedCount == 0)
+			if (deletePlainPaths != null && deletePlainPaths.Count > 0 && deleted != null)
+			{
+				foreach (string deletePlainPath in deletePlainPaths)
+				{
+					if (TryDeletePlainFile(archive.Root, deletePlainPath))
+					{
+						deleted.Add(deletePlainPath);
+					}
+				}
+			}
+			if (appliedCount == 0 && (deleted == null || deleted.Count == 0))
 			{
 				return false;
 			}

@@ -46,9 +46,9 @@ public class ReduxParserPipeline
 		}
 		string text = DateTime.Now.ToString("yyyyMMdd_HHmmss");
 		string text2 = Path.Combine(_resultBaseDir, "Redux_" + reduxName + "_" + text);
-		string text3 = Path.Combine(text2, "patch_files");
+		string patchDir = Path.Combine(text2, "patch_files");
 		Directory.CreateDirectory(text2);
-		Directory.CreateDirectory(text3);
+		Directory.CreateDirectory(patchDir);
 		DiffManifest diffManifest = new DiffManifest
 		{
 			ReduxName = reduxName,
@@ -65,7 +65,7 @@ public class ReduxParserPipeline
 		}
 		RpfDiffEngine rpfDiffEngine = new RpfDiffEngine();
 		Console.WriteLine("[Pipeline] Запуск движка сравнения...");
-		rpfDiffEngine.CompareDirectories(rageArchiveWrapper.Root, rageArchiveWrapper2.Root, "", text3, diffManifest.Actions);
+		rpfDiffEngine.CompareDirectories(rageArchiveWrapper.Root, rageArchiveWrapper2.Root, "", patchDir, diffManifest.Actions);
 		ComponentScanner componentScanner = new ComponentScanner();
 		Console.WriteLine("[Pipeline] Сканирование компонентов...");
 		ResolvedComponentMap resolvedComponentMap = componentScanner.BuildResolvedComponentMap(rageArchiveWrapper2.Root, contentXmlInfo);
@@ -101,11 +101,34 @@ public class ReduxParserPipeline
 		try
 		{
 			Console.WriteLine("[Pipeline] Что везёт редукс...");
-			ShipsScanResult shipsScanResult = ReduxShipsScanner.ScanLocalPatch(diffManifest.Actions, text3, ReduxShipsScanner.ReadArchiveFile(rageArchiveWrapper2.Root, "content.xml"), ReduxShipsScanner.ReadArchiveFile(rageArchiveWrapper2.Root, "common/data/levels/gta5/images.meta"), contentXmlInfo);
+			ShipsScanResult shipsScanResult = ReduxShipsScanner.ScanLocalPatch(diffManifest.Actions, patchDir, ReduxShipsScanner.ReadArchiveFile(rageArchiveWrapper2.Root, "content.xml"), ReduxShipsScanner.ReadArchiveFile(rageArchiveWrapper2.Root, "common/data/levels/gta5/images.meta"), contentXmlInfo);
 			reduxShipsInfo = shipsScanResult.Ships;
 			foreach (string item in shipsScanResult.Errors.Take(10))
 			{
 				_ = item;
+			}
+		}
+		catch (Exception)
+		{
+		}
+		CoverRiskInfo coverRiskInfo = null;
+		try
+		{
+			Console.WriteLine("[Pipeline] Опасные правки укрытий...");
+			CoverRiskScanner.Collector collector = new CoverRiskScanner.Collector();
+			coverRiskInfo = CoverRiskScanner.ScanPatch(diffManifest.Actions, (PatchAction a) =>
+			{
+				string text3 = (a.TargetPath ?? "").Replace('\\', '/').TrimStart('/');
+				string path = Path.Combine(patchDir, text3.Replace('/', Path.DirectorySeparatorChar));
+				return (!File.Exists(path)) ? null : new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 65536);
+			}, ReduxShipsScanner.ReadArchiveFile(rageArchiveWrapper2.Root, "content.xml"), ReduxShipsScanner.ReadArchiveFile(rageArchiveWrapper2.Root, "common/data/levels/gta5/images.meta"), collector);
+			foreach (string item2 in collector.Errors.Take(10))
+			{
+				_ = item2;
+			}
+			if (coverRiskInfo.Objects.Count > 0)
+			{
+				Console.WriteLine("[Pipeline] Опасные правки укрытий: " + string.Join(", ", coverRiskInfo.Objects.Select((CoverRiskObject o) => o.Name + " (" + string.Join("+", o.How) + ")")));
 			}
 		}
 		catch (Exception)
@@ -119,8 +142,12 @@ public class ReduxParserPipeline
 		{
 			SaveJson(Path.Combine(text2, "ships.json"), reduxShipsInfo);
 		}
+		if (coverRiskInfo != null)
+		{
+			SaveJson(Path.Combine(text2, "cover_risk.json"), coverRiskInfo);
+		}
 		Console.WriteLine("[Pipeline] Экспорт компонентов...");
-		new ComponentExportService().ExportResolvedComponents(text2, text3, rageArchiveWrapper2.Root, resolvedComponentMap);
+		new ComponentExportService().ExportResolvedComponents(text2, patchDir, rageArchiveWrapper2.Root, resolvedComponentMap);
 		try
 		{
 			TracerComponentTextures.DumpForComponent(text2, resolvedComponentMap);

@@ -153,7 +153,69 @@ public sealed class MajesticLocator
 
 	public static string? ReadGamePath()
 	{
-		return GamePathFrom(Path.Combine(AppDataBase, "Multiplayer", "majestic.json"));
+		string source;
+		return ReadGamePath(out source);
+	}
+
+	public static string? ReadGamePath(out string source)
+	{
+		return ChooseGamePath(Path.Combine(AppDataBase, "Multiplayer", "majestic.json"), FindPrefsFiles(AppDataBase), Path.Combine(AppDataBase, "logs"), out source);
+	}
+
+	internal static string? ChooseGamePath(string majesticJson, IEnumerable<string> prefsFiles, string? logsDir, out string source)
+	{
+		source = "majestic.json";
+		string text = GamePathFrom(majesticJson);
+		try
+		{
+			if (text != null && !IsPlainGtaFolder(text))
+			{
+				return text;
+			}
+			DateTime dateTime = (File.Exists(majesticJson) ? File.GetLastWriteTimeUtc(majesticJson) : DateTime.MinValue);
+			(string, DateTime, string)? tuple = ReadPersistedGameInstall(prefsFiles, logsDir);
+			if (tuple.HasValue)
+			{
+				(string, DateTime, string) valueOrDefault = tuple.GetValueOrDefault();
+				if (valueOrDefault.Item2 > dateTime && IsPlainGtaFolder(valueOrDefault.Item1) && !SameFolder(valueOrDefault.Item1, text))
+				{
+					source = valueOrDefault.Item3;
+					return valueOrDefault.Item1;
+				}
+			}
+		}
+		catch (Exception)
+		{
+		}
+		return text;
+	}
+
+	internal static (string Path, DateTime AtUtc, string From)? ReadPersistedGameInstall(IEnumerable<string> prefsFiles, string? logsDir)
+	{
+		foreach (string prefsFile in prefsFiles)
+		{
+			try
+			{
+				string text = JsonNode.Parse(File.ReadAllText(prefsFile))?["gameInstall"]?["persisted"]?["path"]?.GetValue<string>();
+				if (!string.IsNullOrWhiteSpace(text))
+				{
+					return (text, File.GetLastWriteTimeUtc(prefsFile), "выбор в лаунчере Majestic, " + Path.GetFileName(prefsFile));
+				}
+			}
+			catch
+			{
+			}
+		}
+		if (logsDir == null)
+		{
+			return null;
+		}
+		MajesticGameInstallPersisted majesticGameInstallPersisted = MajesticLauncherLog.ReadLastGameInstallPersisted(logsDir);
+		if ((object)majesticGameInstallPersisted != null)
+		{
+			return (majesticGameInstallPersisted.Path, majesticGameInstallPersisted.At.ToUniversalTime(), "выбор в лаунчере Majestic, main.log");
+		}
+		return null;
 	}
 
 	internal static string? GamePathFrom(string file)

@@ -39,6 +39,8 @@ public sealed class ReduxItem
 
 	public bool ArmorStandaloneInstallHidden { get; set; }
 
+	public List<string>? CoverRisk { get; set; }
+
 	public Dictionary<string, ReduxComponentInfo> Components { get; set; } = new Dictionary<string, ReduxComponentInfo>();
 
 	public Dictionary<string, string> ComponentScreenshots { get; set; } = new Dictionary<string, string>();
