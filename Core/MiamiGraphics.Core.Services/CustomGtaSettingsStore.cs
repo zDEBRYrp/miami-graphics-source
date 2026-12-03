@@ -21,6 +21,8 @@ public sealed class CustomGtaSettingsStore
 		public DateTime UpdatedAt { get; set; }
 
 		public GtaSettingsModel Model { get; set; } = GtaSettingsModel.Defaults();
+
+		public bool ScreenChosen { get; set; }
 	}
 
 	private sealed class FileShape
@@ -67,7 +69,7 @@ public sealed class CustomGtaSettingsStore
 		}
 	}
 
-	public Item Save(string? id, string name, GtaSettingsModel model)
+	public Item Save(string? id, string name, GtaSettingsModel model, bool? screenChosen = null)
 	{
 		name = (name ?? "").Trim();
 		if (name.Length == 0)
@@ -98,6 +100,11 @@ public sealed class CustomGtaSettingsStore
 			}
 			item.Name = name;
 			item.Model = model;
+			if (screenChosen.HasValue)
+			{
+				bool valueOrDefault = screenChosen == true;
+				item.ScreenChosen = valueOrDefault;
+			}
 			item.UpdatedAt = now;
 			Persist(list);
 			return item;
@@ -108,8 +115,9 @@ public sealed class CustomGtaSettingsStore
 	{
 		lock (_gate)
 		{
-			GtaSettingsModel model = JsonSerializer.Deserialize<GtaSettingsModel>(JsonSerializer.Serialize((Load().FirstOrDefault((Item i) => i.Id == id) ?? throw NotFound()).Model)) ?? GtaSettingsModel.Defaults();
-			return Save(null, copyName, model);
+			Item item = Load().FirstOrDefault((Item i) => i.Id == id) ?? throw NotFound();
+			GtaSettingsModel model = JsonSerializer.Deserialize<GtaSettingsModel>(JsonSerializer.Serialize(item.Model)) ?? GtaSettingsModel.Defaults();
+			return Save(null, copyName, model, item.ScreenChosen);
 		}
 	}
 

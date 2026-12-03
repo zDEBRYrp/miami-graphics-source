@@ -80,6 +80,8 @@ internal static class PcDiagDisplay
 
 	private const uint DmDisplayFrequency = 4194304u;
 
+	private const int SmCMonitors = 80;
+
 	[DllImport("user32.dll", CharSet = CharSet.Unicode)]
 	private static extern bool EnumDisplaySettingsW(string? deviceName, int modeNum, ref DEVMODE devMode);
 
@@ -111,6 +113,34 @@ internal static class PcDiagDisplay
 			}
 		}
 		return (CurrentHz: (int)devMode.dmDisplayFrequency, MaxHz: (int)dmDisplayFrequency);
+	}
+
+	[DllImport("user32.dll")]
+	private static extern int GetSystemMetrics(int index);
+
+	public static int? MaxHzSingleMonitor()
+	{
+		if (GetSystemMetrics(80) != 1)
+		{
+			return null;
+		}
+		DEVMODE devMode = new DEVMODE
+		{
+			dmSize = (ushort)Marshal.SizeOf<DEVMODE>()
+		};
+		uint num = 0u;
+		for (int i = 0; EnumDisplaySettingsW(null, i, ref devMode); i++)
+		{
+			if (devMode.dmDisplayFrequency > num)
+			{
+				num = devMode.dmDisplayFrequency;
+			}
+		}
+		if (num <= 1)
+		{
+			return null;
+		}
+		return (int)num;
 	}
 
 	public static bool SetHz(int hz)

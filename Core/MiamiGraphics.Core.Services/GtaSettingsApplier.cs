@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using MiamiGraphics.Core.I18n;
+using MiamiGraphics.Core.PcDiag;
 using MiamiGraphics.Core.System;
 
 namespace MiamiGraphics.Core.Services;
@@ -93,7 +95,124 @@ public sealed class GtaSettingsApplier
 		return applyResult;
 	}
 
-	private static ApplyResult Apply(string targetPath, string presetXml, string? presetId, bool edited, GtaSettingsPresetMark.Mark? state, out GtaSettingsPresetMark.Mark? mark, IReadOnlyList<KeyValuePair<string, string>>? videoEdits = null)
+	public Task<ApplyResult> ApplyModelAsync(GtaSettingsModel model, string? presetId, bool modelScreen, CancellationToken ct = default(CancellationToken))
+	{
+		return Task.Run(() =>
+		{
+			ApplyResult applyResult = ApplyModel(GetSettingsPath(), model, presetId, modelScreen, MonitorMaxRefreshRate(), (presetId == null) ? null : GtaSettingsPresetMark.LoadState(), out GtaSettingsPresetMark.Mark mark);
+			if (applyResult.Success)
+			{
+				GtaSettingsPresetMark.SaveState(mark);
+			}
+			return applyResult;
+		}, ct);
+	}
+
+	public Task<ApplyResult> ApplyCustomSettingAsync(CustomGtaSettingsStore.Item item, CancellationToken ct = default(CancellationToken))
+	{
+		return ApplyModelAsync(item.Model, CustomGtaSettingsStore.MarkId(item.Id), item.ScreenChosen, ct);
+	}
+
+	internal static ApplyResult ApplyCustomSetting(string targetPath, CustomGtaSettingsStore.Item item, int? monitorMaxHz, GtaSettingsPresetMark.Mark? state, out GtaSettingsPresetMark.Mark? mark)
+	{
+		return ApplyModel(targetPath, item.Model, CustomGtaSettingsStore.MarkId(item.Id), item.ScreenChosen, monitorMaxHz, state, out mark);
+	}
+
+	internal static ApplyResult ApplyModel(string targetPath, GtaSettingsModel model, string? presetId, bool modelScreen, int? monitorMaxHz, GtaSettingsPresetMark.Mark? state, out GtaSettingsPresetMark.Mark? mark)
+	{
+		mark = null;
+		string text = model.Problem();
+		if (text != null)
+		{
+			FeatureLog.Write("настройки", "модель настроек отклонена (" + (presetId ?? "не каталог") + "): " + text);
+			return new ApplyResult(Success: false, text, targetPath, null, GameWasRunning: false);
+		}
+		XDocument xDocument = null;
+		try
+		{
+			if (File.Exists(targetPath))
+			{
+				xDocument = GtaSettingsXml.Load(targetPath);
+			}
+		}
+		catch
+		{
+			xDocument = null;
+		}
+		XDocument xDocument2 = ((xDocument != null) ? new XDocument(xDocument) : XDocument.Parse(model.ToXml()));
+		model.ApplyTo(xDocument2);
+		List<string> list = new List<string>();
+		List<KeyValuePair<string, string>> videoEdits = ScreenEdits(model, xDocument?.Root?.Element("video"), modelScreen, monitorMaxHz, list);
+		return Apply(targetPath, xDocument2.ToString(), presetId, edited: false, state, out mark, videoEdits, list);
+	}
+
+	internal static List<KeyValuePair<string, string>> ScreenEdits(GtaSettingsModel model, XElement? playerVideo, bool modelScreen, int? monitorMaxHz, List<string> log)
+	{
+		List<KeyValuePair<string, string>> list = new List<KeyValuePair<string, string>>();
+		int? num;
+		if (modelScreen || playerVideo == null)
+		{
+			if (playerVideo != null)
+			{
+				list.Add(new KeyValuePair<string, string>("ScreenWidth", S(model.ScreenWidth)));
+				list.Add(new KeyValuePair<string, string>("ScreenHeight", S(model.ScreenHeight)));
+				list.Add(new KeyValuePair<string, string>("RefreshRate", S(model.RefreshRate)));
+				list.Add(new KeyValuePair<string, string>("AspectRatio", S(model.AspectRatio)));
+				list.Add(new KeyValuePair<string, string>("Windowed", S(model.Windowed)));
+				string text = playerVideo.Element("VSync")?.Attribute("value")?.Value?.Trim();
+				List<KeyValuePair<string, string>> list2 = list;
+				string value;
+				if (model.VSync)
+				{
+					value = ((text == "2") ? "2" : "1");
+				}
+				else
+				{
+					value = "0";
+				}
+				list2.Add(new KeyValuePair<string, string>("VSync", value));
+				log.Add($"экран из сеттинга: {model.ScreenWidth}x{model.ScreenHeight}@{model.RefreshRate}, окно {model.Windowed}, пропорции {model.AspectRatio}");
+			}
+			num = model.RefreshRate;
+		}
+		else
+		{
+			num = (int.TryParse(playerVideo?.Element("RefreshRate")?.Attribute("value")?.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var result) ? new int?(result) : ((int?)null));
+		}
+		if (num.HasValue)
+		{
+			int valueOrDefault = num.GetValueOrDefault();
+			if (monitorMaxHz.HasValue)
+			{
+				int valueOrDefault2 = monitorMaxHz.GetValueOrDefault();
+				if (valueOrDefault2 > 1 && valueOrDefault > valueOrDefault2 + 1)
+				{
+					list.RemoveAll((KeyValuePair<string, string> e) => e.Key == "RefreshRate");
+					list.Add(new KeyValuePair<string, string>("RefreshRate", S(valueOrDefault2)));
+					log.Add($"частота {valueOrDefault} Гц выше максимума монитора {valueOrDefault2} Гц - записано {valueOrDefault2} Гц");
+				}
+			}
+		}
+		return list;
+		static string S(int v)
+		{
+			return v.ToString(CultureInfo.InvariantCulture);
+		}
+	}
+
+	private static int? MonitorMaxRefreshRate()
+	{
+		try
+		{
+			return OperatingSystem.IsWindows() ? PcDiagDisplay.MaxHzSingleMonitor() : ((int?)null);
+		}
+		catch
+		{
+			return null;
+		}
+	}
+
+	private static ApplyResult Apply(string targetPath, string presetXml, string? presetId, bool edited, GtaSettingsPresetMark.Mark? state, out GtaSettingsPresetMark.Mark? mark, IReadOnlyList<KeyValuePair<string, string>>? videoEdits = null, IReadOnlyList<string>? videoLog = null)
 	{
 		mark = null;
 		try
@@ -135,7 +254,14 @@ public sealed class GtaSettingsApplier
 			}
 			GtaPresetOverrides.ApplyVideoEdits(root, videoEdits);
 			FeatureLog.Write("настройки", (list.Count > 0) ? ("из файла игрока сохранено: " + string.Join(", ", list)) : "своего settings.xml нет - пресет применяется целиком, включая экран автора");
-			if (videoEdits != null && videoEdits.Count > 0)
+			if (videoLog != null)
+			{
+				foreach (string item2 in videoLog)
+				{
+					FeatureLog.Write("настройки", item2);
+				}
+			}
+			else if (videoEdits != null && videoEdits.Count > 0)
 			{
 				FeatureLog.Write("настройки", "экран по правкам игрока: " + string.Join(", ", videoEdits.Select((KeyValuePair<string, string> e) => e.Key + "=" + e.Value)));
 			}

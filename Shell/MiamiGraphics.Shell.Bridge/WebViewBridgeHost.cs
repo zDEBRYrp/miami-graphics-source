@@ -1212,6 +1212,19 @@ internal sealed class WebViewBridgeHost
 			["reduxSoundPreview"] = async (JsonElement? payload) => await _bridge.ReduxSoundPreviewAsync(Opt(payload, "reduxId") ?? throw new ArgumentException("reduxId required"), Opt(payload, "weaponKey")),
 			["catalogRemove"] = async (JsonElement? payload) => await _bridge.CatalogRemoveAsync(Opt(payload, "kind") ?? throw new ArgumentException("kind required"), Opt(payload, "id") ?? throw new ArgumentException("id required"), Opt(payload, "reason")),
 			["catalogCommunityRestore"] = async (JsonElement? payload) => await _bridge.CatalogCommunityRestoreAsync(Opt(payload, "kind") ?? throw new ArgumentException("kind required"), Opt(payload, "id") ?? throw new ArgumentException("id required")),
+			["previewFlags"] = async (JsonElement? _) => await _bridge.PreviewFlagsAsync(),
+			["adminPreviewFlagsList"] = async (JsonElement? _) => await _bridge.AdminPreviewFlagsListAsync(),
+			["adminPreviewFlagSet"] = async (JsonElement? payload) =>
+			{
+				PreviewFlagDto flag = payload?.Deserialize<PreviewFlagDto>(JsonOptions) ?? throw new ArgumentException("flag required");
+				await _bridge.AdminPreviewFlagSetAsync(flag);
+				return (object?)null;
+			},
+			["adminPreviewFlagDelete"] = async (JsonElement? payload) =>
+			{
+				await _bridge.AdminPreviewFlagDeleteAsync(Opt(payload, "prefix") ?? throw new ArgumentException("prefix required"));
+				return (object?)null;
+			},
 			["catalogTrashList"] = async (JsonElement? payload) => await _bridge.CatalogTrashListAsync(Opt(payload, "scope"), Opt(payload, "removedBy")),
 			["catalogTrashRestore"] = async (JsonElement? payload) =>
 			{
@@ -3872,7 +3885,15 @@ internal sealed class WebViewBridgeHost
 				string id = ((value2.TryGetProperty("id", out var value3) && value3.ValueKind == JsonValueKind.String) ? value3.GetString() : null);
 				string name = value2.GetProperty("name").GetString() ?? "";
 				GtaSettingsModelDto model = value2.GetProperty("model").Deserialize<GtaSettingsModelDto>(JsonOptions) ?? throw new ArgumentException("could not parse model");
-				return await _bridge.GtaCustomSettingSaveAsync(id, name, model);
+				bool flag = value2.TryGetProperty("screenChosen", out var value4);
+				if (flag)
+				{
+					JsonValueKind valueKind = value4.ValueKind;
+					bool flag2 = valueKind - 5 <= JsonValueKind.Object;
+					flag = flag2;
+				}
+				bool? screenChosen = (flag ? new bool?(value4.GetBoolean()) : ((bool?)null));
+				return await _bridge.GtaCustomSettingSaveAsync(id, name, model, screenChosen);
 			},
 			["gtaCustomSettingDuplicate"] = async (JsonElement? payload) =>
 			{

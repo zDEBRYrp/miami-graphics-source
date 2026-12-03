@@ -14,9 +14,9 @@ public sealed class GtaSettingsModel
 
 	private const double SamplesMax = 16.0;
 
-	private const double ScaleMin = -10.0;
+	private const double ScaleMin = -100.0;
 
-	private const double ScaleMax = 10.0;
+	private const double ScaleMax = 100.0;
 
 	public int ScreenWidth { get; set; } = 1920;
 
@@ -206,24 +206,24 @@ public sealed class GtaSettingsModel
 		yield return (Key: "ShadowQuality", Value: ShadowQuality, Min: -1.0, Max: 8.0);
 		yield return (Key: "MSAA", Value: Msaa, Min: 0.0, Max: 16.0);
 		yield return (Key: "ReflectionMSAA", Value: ReflectionMsaa, Min: 0.0, Max: 16.0);
-		yield return (Key: "CityDensity", Value: CityDensity, Min: -10.0, Max: 10.0);
-		yield return (Key: "PedVarietyMultiplier", Value: PedVariety, Min: -10.0, Max: 10.0);
-		yield return (Key: "VehicleVarietyMultiplier", Value: VehicleVariety, Min: -10.0, Max: 10.0);
-		yield return (Key: "LodScale", Value: LodScale, Min: -10.0, Max: 10.0);
-		yield return (Key: "VehicleLodBias", Value: VehicleLodBias, Min: -10.0, Max: 10.0);
-		yield return (Key: "PedLodBias", Value: PedLodBias, Min: -10.0, Max: 10.0);
+		yield return (Key: "CityDensity", Value: CityDensity, Min: -100.0, Max: 100.0);
+		yield return (Key: "PedVarietyMultiplier", Value: PedVariety, Min: -100.0, Max: 100.0);
+		yield return (Key: "VehicleVarietyMultiplier", Value: VehicleVariety, Min: -100.0, Max: 100.0);
+		yield return (Key: "LodScale", Value: LodScale, Min: -100.0, Max: 100.0);
+		yield return (Key: "VehicleLodBias", Value: VehicleLodBias, Min: -100.0, Max: 100.0);
+		yield return (Key: "PedLodBias", Value: PedLodBias, Min: -100.0, Max: 100.0);
 		yield return (Key: "GrassQuality", Value: GrassQuality, Min: -1.0, Max: 8.0);
 		yield return (Key: "ReflectionQuality", Value: ReflectionQuality, Min: -1.0, Max: 8.0);
-		yield return (Key: "Shadow_Distance", Value: ShadowDistance, Min: -10.0, Max: 10.0);
-		yield return (Key: "MaxLodScale", Value: MaxLodScale, Min: -10.0, Max: 10.0);
+		yield return (Key: "Shadow_Distance", Value: ShadowDistance, Min: -100.0, Max: 100.0);
+		yield return (Key: "MaxLodScale", Value: MaxLodScale, Min: -100.0, Max: 100.0);
 		yield return (Key: "Tessellation", Value: Tessellation, Min: -1.0, Max: 8.0);
 		yield return (Key: "AnisotropicFiltering", Value: AnisotropicFiltering, Min: 0.0, Max: 16.0);
 		yield return (Key: "SSAO", Value: Ssao, Min: -1.0, Max: 8.0);
 		yield return (Key: "Shadow_SoftShadows", Value: ShadowSoftShadows, Min: -1.0, Max: 8.0);
-		yield return (Key: "Shadow_SplitZStart", Value: ShadowSplitZStart, Min: -10.0, Max: 10.0);
-		yield return (Key: "Shadow_SplitZEnd", Value: ShadowSplitZEnd, Min: -10.0, Max: 10.0);
+		yield return (Key: "Shadow_SplitZStart", Value: ShadowSplitZStart, Min: -100.0, Max: 100.0);
+		yield return (Key: "Shadow_SplitZEnd", Value: ShadowSplitZEnd, Min: -100.0, Max: 100.0);
 		yield return (Key: "DX_Version", Value: DxVersion, Min: -1.0, Max: 8.0);
-		yield return (Key: "MotionBlurStrength", Value: MotionBlur, Min: -10.0, Max: 10.0);
+		yield return (Key: "MotionBlurStrength", Value: MotionBlur, Min: -100.0, Max: 100.0);
 	}
 
 	public void ApplyTo(XDocument doc)

@@ -6,7 +6,7 @@ namespace MiamiGraphics.Core.Parser;
 public sealed class ReduxShipsInfo
 {
 	[JsonPropertyName("v")]
-	public int V { get; set; } = 3;
+	public int V { get; set; } = 4;
 
 	[JsonPropertyName("zalazy")]
 	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

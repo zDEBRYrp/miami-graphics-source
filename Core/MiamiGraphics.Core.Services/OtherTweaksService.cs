@@ -126,6 +126,8 @@ public static class OtherTweaksService
 		public string? Level { get; set; }
 	}
 
+	public sealed record OursCheck(List<Tweak> Ours, List<Tweak> Forgotten, string? Unread);
+
 	public sealed record Probe(string Id, string State, bool Present, string? Detail, bool Ours, bool VanillaKnown, IReadOnlyList<string> Changed, bool ReduxOwned, bool Readable = true)
 	{
 		public string? Level { get; init; }
@@ -581,6 +583,20 @@ public static class OtherTweaksService
 		return All.Where((Tweak t) => t.Archive == archive && HasOurState(stateRoot, t)).ToList();
 	}
 
+	public static Dictionary<string, string> OurFiles(string stateRoot, TweakArchive archive)
+	{
+		Dictionary<string, string> dictionary = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+		foreach (Tweak item in OursIn(stateRoot, archive))
+		{
+			IEnumerable<string> enumerable = ReadState(stateRoot, item).Ours?.Keys;
+			foreach (string item2 in enumerable ?? Enumerable.Empty<string>())
+			{
+				dictionary.TryAdd(item2.Replace('\\', '/').TrimStart('/'), item.Id);
+			}
+		}
+		return dictionary;
+	}
+
 	public static List<Tweak> OursInArchive(string archivePath, TweakArchive archive, string stateRoot)
 	{
 		return (from t in OursIn(stateRoot, archive)
@@ -612,6 +628,46 @@ public static class OtherTweaksService
 			list.Add(item);
 		}
 		return list;
+	}
+
+	public static OursCheck VerifyOursIn(string archivePath, TweakArchive archive, string stateRoot, bool forget = true)
+	{
+		List<Tweak> list = new List<Tweak>();
+		List<Tweak> list2 = new List<Tweak>();
+		string text = null;
+		foreach (Tweak item in OursIn(stateRoot, archive))
+		{
+			if (item.RebaseOnRewrite)
+			{
+				list.Add(item);
+				continue;
+			}
+			bool flag;
+			try
+			{
+				flag = StillOurs(archivePath, item, stateRoot);
+			}
+			catch (Exception ex)
+			{
+				if (text == null)
+				{
+					text = ex.GetType().Name + ": " + ex.Message;
+				}
+				list.Add(item);
+				continue;
+			}
+			if (flag)
+			{
+				list.Add(item);
+				continue;
+			}
+			if (forget)
+			{
+				Forget(stateRoot, item);
+			}
+			list2.Add(item);
+		}
+		return new OursCheck(list, list2, text);
 	}
 
 	private static bool StillOurs(string archivePath, Tweak t, string stateRoot)

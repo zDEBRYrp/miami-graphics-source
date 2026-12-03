@@ -41,6 +41,8 @@ public sealed class SupabaseReduxVersionsRepository : IReduxVersionsRepository
 
 		public JsonElement? Ships { get; set; }
 
+		public JsonElement? CoverRisk { get; set; }
+
 		public DateTime? CreatedAt { get; set; }
 
 		public DateTime? UpdatedAt { get; set; }
@@ -124,6 +126,7 @@ public sealed class SupabaseReduxVersionsRepository : IReduxVersionsRepository
 			ComponentMapUrl = r.ComponentMapUrl,
 			ContentInfoUrl = r.ContentInfoUrl,
 			Ships = r.Ships,
+			CoverRisk = r.CoverRisk,
 			CreatedAt = r.CreatedAt.GetValueOrDefault(),
 			UpdatedAt = r.UpdatedAt.GetValueOrDefault()
 		};
@@ -148,6 +151,7 @@ public sealed class SupabaseReduxVersionsRepository : IReduxVersionsRepository
 			ComponentMapUrl = v.ComponentMapUrl,
 			ContentInfoUrl = v.ContentInfoUrl,
 			Ships = v.Ships,
+			CoverRisk = v.CoverRisk,
 			CreatedAt = null,
 			UpdatedAt = DateTime.UtcNow
 		};

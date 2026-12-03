@@ -703,6 +703,14 @@ public interface IAppBridge
 
 	Task<CatalogTrashResultDto> CatalogTrashRestoreByAsync(string removedBy, DateTime? since);
 
+	Task<List<string>> PreviewFlagsAsync();
+
+	Task<List<PreviewFlagDto>> AdminPreviewFlagsListAsync();
+
+	Task AdminPreviewFlagSetAsync(PreviewFlagDto flag);
+
+	Task AdminPreviewFlagDeleteAsync(string prefix);
+
 	Task<InjectResultDto> MappingWorkInstallAsync(string id, string? place = null);
 
 	Task<MappingTextureDto> MappingTextureAsync(string loc, string tex, string? arch);
@@ -1343,7 +1351,7 @@ public interface IAppBridge
 
 	Task<List<CustomGtaSettingDto>> GtaCustomSettingsListAsync();
 
-	Task<CustomGtaSettingDto> GtaCustomSettingSaveAsync(string? id, string name, GtaSettingsModelDto model);
+	Task<CustomGtaSettingDto> GtaCustomSettingSaveAsync(string? id, string name, GtaSettingsModelDto model, bool? screenChosen = null);
 
 	Task<CustomGtaSettingDto> GtaCustomSettingDuplicateAsync(string id, string copyName);
 

@@ -365,20 +365,24 @@ internal static class SupportLogCollector
 				{
 					Grab(job, item9, sub, 8192);
 				}
-				Grab(job, Path.Combine(item8, "prefs.latest-global.json"), sub, 8192);
+				foreach (string item10 in Files(item8, "prefs*.json"))
+				{
+					Grab(job, item10, sub, 8192);
+				}
 			}
-			foreach (string item10 in Dirs(folderPath, "MajesticLauncher*"))
+			foreach (string item11 in Dirs(folderPath, "MajesticLauncher*"))
 			{
-				Grab(job, Path.Combine(item10, "debug.log"), "majestic-launcher", 8192);
+				Grab(job, Path.Combine(item11, "debug.log"), "majestic-launcher", 8192);
 			}
-			foreach (string item11 in Files(Path.Combine(folderPath3, "Rockstar Games", "Launcher"), "launcher*.log").OrderByDescending(File.GetLastWriteTimeUtc).Take(2))
+			foreach (string item12 in Files(Path.Combine(folderPath3, "Rockstar Games", "Launcher"), "launcher*.log").OrderByDescending(File.GetLastWriteTimeUtc).Take(2))
 			{
-				Grab(job, item11, "rockstar-launcher", 192, 7);
+				Grab(job, item12, "rockstar-launcher", 192, 7);
 			}
 			string text = FindMultiplayer(list2);
 			string text2 = null;
 			List<FileInfo> list3 = new List<FileInfo>();
 			string item5 = null;
+			string source = "majestic.json";
 			if (text != null)
 			{
 				Grab(job, Path.Combine(text, "majestic.json"), "majestic-game", 8192);
@@ -386,14 +390,14 @@ internal static class SupportLogCollector
 				Grab(job, Path.Combine(text, "crashdumps", "crashinfo.pending"), "majestic-game", 8192);
 				string text3 = Path.Combine(text, "mods", "graphics");
 				Grab(job, Path.Combine(text3, "ReShade.log"), "majestic-graphics", 8192);
-				foreach (string item12 in Files(text3, "ReShade*.ini"))
+				foreach (string item13 in Files(text3, "ReShade*.ini"))
 				{
-					Grab(job, item12, "majestic-graphics", 8192);
+					Grab(job, item13, "majestic-graphics", 8192);
 				}
 				List<string> list4 = Files(Path.Combine(text, "logs"), "client_*.log").OrderByDescending(Path.GetFileName).Take(3).ToList();
-				foreach (string item13 in list4)
+				foreach (string item14 in list4)
 				{
-					Grab(job, item13, "majestic-game", 8192);
+					Grab(job, item14, "majestic-game", 8192);
 				}
 				text2 = list4.FirstOrDefault();
 				list3 = (from p in Files(Path.Combine(text, "crashdumps"), "*.zip")
@@ -402,12 +406,12 @@ internal static class SupportLogCollector
 					select f).ToList();
 				if (withDumps)
 				{
-					foreach (FileInfo item14 in list3.Take(3))
+					foreach (FileInfo item15 in list3.Take(3))
 					{
-						Grab(job, item14.FullName, "majestic-crashdumps", 0, 0, 5120);
+						Grab(job, item15.FullName, "majestic-crashdumps", 0, 0, 5120);
 					}
 				}
-				item5 = MajesticLocator.ReadGamePath();
+				item5 = MajesticLocator.ReadGamePath(out source);
 			}
 			string text4 = FindRage();
 			string item6 = null;
@@ -430,33 +434,33 @@ internal static class SupportLogCollector
 				string[] array2 = new string[2] { "*.log", "*.txt" };
 				foreach (string pattern in array2)
 				{
-					foreach (string item15 in Files(text4, pattern))
+					foreach (string item16 in Files(text4, pattern))
 					{
-						Grab(job, item15, "ragemp", 8192);
+						Grab(job, item16, "ragemp", 8192);
 					}
-					foreach (string item16 in Files(Path.Combine(text4, "clientdata"), pattern))
+					foreach (string item17 in Files(Path.Combine(text4, "clientdata"), pattern))
 					{
-						Grab(job, item16, "ragemp\\clientdata", 8192);
+						Grab(job, item17, "ragemp\\clientdata", 8192);
 					}
 				}
 				if (withDumps)
 				{
-					foreach (FileInfo item17 in (from p in Files(Path.Combine(text4, "crashdumps"), "*")
+					foreach (FileInfo item18 in (from p in Files(Path.Combine(text4, "crashdumps"), "*")
 						select new FileInfo(p) into f
 						orderby f.LastWriteTimeUtc descending
 						select f).Take(2))
 					{
-						Grab(job, item17.FullName, "ragemp\\crashdumps", 0, 0, 5120);
+						Grab(job, item18.FullName, "ragemp\\crashdumps", 0, 0, 5120);
 					}
 				}
 				try
 				{
-					foreach (string item18 in Dirs(Path.Combine(text4, "client_resources"), "*"))
+					foreach (string item19 in Dirs(Path.Combine(text4, "client_resources"), "*"))
 					{
-						foreach (string item19 in Dirs(Path.Combine(item18, "dlcpacks"), "*"))
+						foreach (string item20 in Dirs(Path.Combine(item19, "dlcpacks"), "*"))
 						{
-							FileInfo fileInfo = new FileInfo(Path.Combine(item19, "dlc.rpf"));
-							list5.Add($"{Path.GetFileName(item18)}\\{Path.GetFileName(item19)}  {(fileInfo.Exists ? fileInfo.Length : 0):N0} б  {Directory.GetLastWriteTime(item19):dd.MM.yyyy}");
+							FileInfo fileInfo = new FileInfo(Path.Combine(item20, "dlc.rpf"));
+							list5.Add($"{Path.GetFileName(item19)}\\{Path.GetFileName(item20)}  {(fileInfo.Exists ? fileInfo.Length : 0):N0} б  {Directory.GetLastWriteTime(item20):dd.MM.yyyy}");
 						}
 					}
 					if (list5.Count > 0)
@@ -488,7 +492,7 @@ internal static class SupportLogCollector
 			(string, string)[] array3 = new (string, string)[3]
 			{
 				(gtaFromLauncher, "Miami"),
-				(item5, "majestic.json"),
+				(item5, source),
 				(item6, "config.xml RAGE MP")
 			};
 			HashSet<string> hashSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -549,9 +553,9 @@ internal static class SupportLogCollector
 				}
 				List<string> list6 = Foreign(text6);
 				list.Add("  постороннее в папке игры: " + ((list6.Count > 0) ? string.Join(", ", list6) : "нет"));
-				foreach (string item20 in DlcSoundHosts(text6))
+				foreach (string item21 in DlcSoundHosts(text6))
 				{
-					list.Add("  звук набора в DLC: " + item20);
+					list.Add("  звук набора в DLC: " + item21);
 				}
 				AppendHotSwapImage(job, list, text6, cleanUpdateRpf, scans, hashSet2, onStage);
 			}
@@ -566,6 +570,7 @@ internal static class SupportLogCollector
 				List<string> list7 = (Directory.Exists(text12) ? Directory.EnumerateFileSystemEntries(text12).Select(Path.GetFileName).ToList() : new List<string>());
 				list.Add("Majestic mods\\graphics: " + ((list7.Count > 0) ? string.Join(", ", list7) : "пусто"));
 				list.AddRange(MajesticGraphicsSummary(list2, text12));
+				list.Add(MajesticSessionModsLine(Path.Combine(text, "logs")));
 			}
 			list.Add("RAGE MP: " + (text4 ?? "не найден") + ((list5.Count > 0) ? $"   паков серверов: {list5.Count} (ragemp\\server_dlcpacks.txt)" : ""));
 			list.Add("Антивирусы: " + WmiAll("AntiVirusProduct", (ManagementBaseObject o) =>
@@ -608,9 +613,9 @@ internal static class SupportLogCollector
 			{
 				list.Add("");
 				list.Add("=== КРАШДАМПЫ MAJESTIC (в архиве три последних, здесь последние 10) ===");
-				foreach (FileInfo item21 in list3.Take(10))
+				foreach (FileInfo item22 in list3.Take(10))
 				{
-					list.Add($"  {item21.Name}  {item21.Length / 1024:N0} KB  {item21.LastWriteTime:dd.MM.yyyy HH:mm}");
+					list.Add($"  {item22.Name}  {item22.Length / 1024:N0} KB  {item22.LastWriteTime:dd.MM.yyyy HH:mm}");
 				}
 			}
 			if (text2 != null)
@@ -860,6 +865,21 @@ internal static class SupportLogCollector
 		{
 			yield return $"  ВНИМАНИЕ: ReShade.log от {fileInfo.LastWriteTime:dd.MM HH:mm} старше последнего запуска - " + "в нём прошлый сеанс, в последнем ReShade не загружался";
 		}
+	}
+
+	private static string MajesticSessionModsLine(string logsDir)
+	{
+		IReadOnlyList<MajesticPack> readOnlyList = MajesticPacks.Detect(logsDir);
+		if (readOnlyList.Count == 0)
+		{
+			return "  Majestic, последний заход: модов из каталога и паков из настроек нет";
+		}
+		List<string> list = (from g in readOnlyList.Where((MajesticPack p) => p.Catalog).GroupBy((MajesticPack p) => p.Name, StringComparer.OrdinalIgnoreCase)
+			select MajesticPacks.Label(g.First()) + " [" + string.Join(", ", g.Select((MajesticPack p) => p.Kind)) + "]").ToList();
+		List<string> list2 = (from p in readOnlyList
+			where !p.Catalog
+			select p.Name).ToList();
+		return "  Majestic, последний заход: моды из каталога Majestic - " + ((list.Count > 0) ? string.Join("; ", list) : "нет") + "; паки из настроек - " + ((list2.Count > 0) ? string.Join(", ", list2) : "нет");
 	}
 
 	private static void Grab(Job job, string src, string sub, int maxKb, int maxAgeDays = 0, int skipOverKb = 0)

@@ -582,6 +582,8 @@
   "warn.openIvMods": "Achtung: OpenIV.asi ist installiert, und das Spiel lädt {files} aus dem Ordner mods statt aus den Dateien, die der Launcher bearbeitet. Die Änderungen sind im Spiel womöglich nicht zu sehen: benenne den Ordner mods im Spielordner um (zum Beispiel in mods_old).",
   "warn.openIvMods.update": "update.rpf (Build, Fadenkreuz, Minimap)",
   "warn.openIvMods.guns": "Waffen (patchday18ng)",
+  "warn.majesticMapMod": "Achtung: In der letzten Sitzung hat Majestic die Mod {name} aus dem Majestic-Modkatalog geladen, daher zeigt das Pausenmenü deren Karte statt dieser. Entferne die Mod oder schalte sie im Majestic-Launcher im Modkatalog aus und verbinde dich neu.",
+  "warn.majesticMapPack": "Achtung: In der letzten Sitzung hat Majestic seine eigene Pausenkarte aus den Einstellungen geladen (Paket {owner}), daher zeigt das Pausenmenü diese statt dieser Karte. Schalte das Paket in den Majestic-Einstellungen aus und verbinde dich neu.",
   "warn.openIvMods.backpacks": "Rucksäcke (patchday11ng)",
   "warn.openIvMods.sounds": "Sounds ({names})",
   "error.indicesNotMultipleOf3": "Indizes sind kein Vielfaches von 3",
@@ -2547,7 +2549,8 @@
   "error.hotSwapUpdatePairMissing": "Der Rockstar-Modus ist nicht an: update2.rpf mit den Orten kommt ins Abbild, update.rpf mit den Verweisen darauf ({count}) aber nicht - der Launcher hat keine saubere Kopie davon. Ohne das Paar startet das Spiel zwischen den Sitzungen nicht. Beende Miami komplett (auch im Tray), öffne es neu, warte auf „Sauberes GTA ist bereit“ und versuch es noch einmal.",
   "error.hotswap.soundPackOutsideMode": "Der Rockstar-Modus kann das Soundpaket {packs} nicht schützen: Sein Sound {files} ist direkt ins Spielarchiv {archives} geschrieben, und der Launcher hat keine saubere Kopie dieses Archivs (das Paket wurde mit einer älteren Launcher-Version installiert oder die Kopie ließ sich nicht anlegen). Damit der Modus das ganze Paket schützt: Nimm es unter „Sounds“ raus, prüf die Dateiintegrität im Rockstar Games Launcher und installier das Paket erneut - der Launcher legt dann eine Kopie des Archivs an. Oder installier das Paket ohne diese Waffe: Nimm das Paket raus, entferne in seiner Karte unter „Sounds pro Waffe“ das Häkchen bei der Waffe aus {archives} und drück „Installieren“. Dann schalte den Modus ein.",
   "error.hotswap.reduxMissingInGame": "Der Build „{redux}“ ist weg: Er ist nicht mehr in der update.rpf, obwohl der Launcher ihn als installiert kennt - wahrscheinlich hat Rockstar Launcher die Originaldatei zurückgeholt. Der Modus wurde nicht eingeschaltet, damit das Spiel nicht ohne Build eingefroren wird. Schließ Rockstar Launcher (auch im Tray), installier den Build neu und schalte den Modus gleich danach ein. Brauchst du ihn nicht mehr, drück Downloads - Alles zurücksetzen.",
-  "error.hotswap.gunSoundsOutsideMode": "Der Rockstar-Modus kann deine Waffensounds nicht schützen: Ein Teil davon ist direkt in Spielarchive geschrieben ({archives}), die der Modus nicht versteckt. Rockstar Launcher sieht sie als verändert und lädt sie neu herunter, dann sind die Sounds dieser Waffen weg. Entferne sie zuerst („Waffensounds entfernen“), dann schalte den Modus ein.",
+  "error.hotswap.gunSoundsOutsideMode": "Der Rockstar-Modus kann die Sounds dieser Waffen nicht schützen: {guns}. Sie sind direkt in Spielarchive geschrieben ({archives}), die der Modus nicht versteckt: Rockstar Launcher sieht sie als verändert und lädt sie neu herunter, dann sind die Sounds weg. Entferne diese Waffen in „Waffensounds“ und installiere die Sounds erneut, dann schalte den Modus ein - die Sounds der übrigen Waffen hält er.",
+  "error.hotswap.gunSoundsNoArchiveCopy": "Der Rockstar-Modus kann die Sounds dieser Waffen noch nicht schützen: {guns}. Sie sind direkt in Spielarchive geschrieben ({archives}), und der Launcher hat keine saubere Kopie dieser Archive: Die Sounds wurden installiert, bevor er sie angelegt hat, oder das Archiv hat sich seitdem geändert. Rockstar Launcher sieht die Archive als verändert und lädt sie neu herunter, dann sind die Sounds weg. Damit der Modus auch sie hält: Klicke „Waffensounds entfernen“, schalte den Modus ein und starte das Spiel einmal über den Rockstar Games Launcher - er stellt seine Archive wieder her. Dann schalte den Modus aus, installiere die Sounds erneut (der Launcher kopiert die Archive) und schalte den Modus ein. Oder entferne diese Waffen in „Waffensounds“ und installiere die Sounds ohne sie.",
   "error.logReadFailed": "Das Log ließ sich nicht lesen: {message}",
   "error.downloadLogReadFailed": "Das Protokoll ließ sich nicht lesen: {message}",
   "minimap.fontStock": "Standard (wie im Spiel)",
@@ -3529,5 +3532,10 @@
   "fxWorkshop.plan.hitClass.rubber": "Gummigeschosse",
   "fxWorkshop.plan.hitClass.explosion": "Explosionen und Feuer",
   "fxWorkshop.plan.hitClass.stungun": "Elektroschocker und Laser",
-  "fxWorkshop.plan.hitClass.special": "Spezialwaffen"
+  "fxWorkshop.plan.hitClass.special": "Spezialwaffen",
+  "error.overlayAdd.inRedux": "Dein Redux hat diese bereits - unsere kämen als zweite Schicht darüber. Um unsere zu nutzen, entferne zuerst die des Redux: der Rest des Redux bleibt unverändert.",
+  "error.overlayAdd.foreign": "Im Spiel sind bereits fremde vorhanden (vom Server oder einem anderen Mod eingebaut) - unsere kämen als zweite Schicht darüber. Entferne zuerst die fremden.",
+  "progress.display.foreignStripMatka": "Fremde Matka-Zonen entfernen",
+  "progress.display.reduxStripMatka": "Matka-Zonen des Redux entfernen",
+  "mapCreator.warn.waterRemovedMinimap": "Wasser auch von der Minikarte entfernt: Bei dieser Basis zeichnet die große Karte das Meer aus derselben Karte. Die Minikarte zeigt an Stelle des Meeres Datenmüll - schalte das Wasser wieder ein, um das zu vermeiden"
 }

@@ -322,6 +322,11 @@ public sealed class RollbackReturnStash
 			foreach (ReturnEntry item in list2)
 			{
 				string text2 = Path.Combine(area.StorageDir, item.Rel);
+				if (ExcludedNow(item))
+				{
+					TryDelete(text2);
+					continue;
+				}
 				dictionary3.TryGetValue(item.Rel, out var value2);
 				ReturnFp returnFp = ((value2 == null) ? null : Fp(value2, (item.Stash == "link") ? IdOf(value2.FullName) : null));
 				bool flag2 = returnFp != null && returnFp.Size == item.Pre.Size && returnFp.Mtime == item.Pre.Mtime;
@@ -411,6 +416,10 @@ public sealed class RollbackReturnStash
 		List<ReturnConflict> list = new List<ReturnConflict>();
 		foreach (ReturnEntry e in m.Entries)
 		{
+			if (ExcludedNow(e))
+			{
+				continue;
+			}
 			ReturnAreaInfo returnAreaInfo = m.Areas.First((ReturnAreaInfo a) => a.Id == e.Area);
 			string path = Path.Combine(returnAreaInfo.SourceRoot, e.Rel);
 			string text = Path.Combine(returnAreaInfo.StorageDir, e.Rel);
@@ -447,15 +456,18 @@ public sealed class RollbackReturnStash
 		}
 		foreach (ReturnEntry e2 in m.Added)
 		{
-			string path2 = Path.Combine(m.Areas.First((ReturnAreaInfo a) => a.Id == e2.Area).SourceRoot, e2.Rel);
-			if (File.Exists(path2) && !Matches(path2, e2.Post))
+			if (!ExcludedNow(e2))
 			{
-				list.Add(new ReturnConflict
+				string path2 = Path.Combine(m.Areas.First((ReturnAreaInfo a) => a.Id == e2.Area).SourceRoot, e2.Rel);
+				if (File.Exists(path2) && !Matches(path2, e2.Post))
 				{
-					Area = e2.Area,
-					Rel = e2.Rel,
-					Why = "changed"
-				});
+					list.Add(new ReturnConflict
+					{
+						Area = e2.Area,
+						Rel = e2.Rel,
+						Why = "changed"
+					});
+				}
 			}
 		}
 		return list;
@@ -505,6 +517,10 @@ public sealed class RollbackReturnStash
 			}
 			foreach (ReturnEntry e in returnManifest.Entries.OrderByDescending((ReturnEntry returnEntry) => returnEntry.Pre?.Size ?? 0))
 			{
+				if (ExcludedNow(e))
+				{
+					continue;
+				}
 				ReturnAreaInfo returnAreaInfo = returnManifest.Areas.First((ReturnAreaInfo a) => a.Id == e.Area);
 				string text = Path.Combine(returnAreaInfo.SourceRoot, e.Rel);
 				string text2 = Path.Combine(returnAreaInfo.StorageDir, e.Rel);
@@ -539,14 +555,17 @@ public sealed class RollbackReturnStash
 			}
 			foreach (ReturnEntry e2 in returnManifest.Added)
 			{
-				string text4 = Path.Combine(returnManifest.Areas.First((ReturnAreaInfo a) => a.Id == e2.Area).SourceRoot, e2.Rel);
-				if (File.Exists(text4))
+				if (!ExcludedNow(e2))
 				{
-					string text5 = text4 + ".mgreturn-old";
-					TryDelete(text5);
-					MoveWithRetry(text4, text5);
-					list2.Add((text4, null, text5));
-					num4++;
+					string text4 = Path.Combine(returnManifest.Areas.First((ReturnAreaInfo a) => a.Id == e2.Area).SourceRoot, e2.Rel);
+					if (File.Exists(text4))
+					{
+						string text5 = text4 + ".mgreturn-old";
+						TryDelete(text5);
+						MoveWithRetry(text4, text5);
+						list2.Add((text4, null, text5));
+						num4++;
+					}
 				}
 			}
 		}
@@ -660,6 +679,19 @@ public sealed class RollbackReturnStash
 			_filters[area.Id] = area;
 		}
 		return this;
+	}
+
+	private bool ExcludedNow(ReturnEntry e)
+	{
+		try
+		{
+			ReturnArea value;
+			return _filters.TryGetValue(e.Area, out value) && (value.Exclude?.Invoke(e.Rel) ?? false);
+		}
+		catch
+		{
+			return false;
+		}
 	}
 
 	private bool IsFpOnly(ReturnAreaInfo info, string rel)

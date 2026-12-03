@@ -17,6 +17,6 @@ public static class MajesticCrosshairPack
 
 	private static string? Pick(IReadOnlyList<MajesticPack> packs)
 	{
-		return packs.FirstOrDefault((MajesticPack p) => p.Kind == "crosshair")?.Name;
+		return packs.FirstOrDefault((MajesticPack p) => p.Kind == "crosshair" && !p.Catalog)?.Name;
 	}
 }

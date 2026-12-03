@@ -1756,6 +1756,23 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 	}
 
+	private sealed class PreviewFlagRow
+	{
+		public string Prefix { get; set; } = string.Empty;
+
+		public string? Reason { get; set; }
+
+		public string? ModKind { get; set; }
+
+		public string? ModId { get; set; }
+
+		public string? ModName { get; set; }
+
+		public string? CreatedBy { get; set; }
+
+		public DateTime? CreatedAt { get; set; }
+	}
+
 	internal readonly record struct LiveStandaloneParts(bool Arena, bool Tracers, bool Bloodfx);
 
 	private sealed class ShipsIndexRow
@@ -3249,6 +3266,12 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private static readonly object _prebuildListGate;
 
+	private static readonly Regex PreviewPrefixR2Rx;
+
+	private static readonly Regex PreviewPrefixHostRx;
+
+	private static readonly Regex PreviewPrefixStorageRx;
+
 	private static readonly string RecShellSid;
 
 	internal const string VanillaBaseId = "@clean";
@@ -3306,6 +3329,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	private static readonly string[] ReturnBaseSkipFiles;
 
 	private static readonly string[] ReturnCacheDirs;
+
+	private static readonly string[] ReturnBackupSkipDirs;
 
 	private static readonly JsonSerializerOptions ScheduleJson;
 
@@ -4457,7 +4482,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			AmbientMixState state = AmbientMixService.ReadState(AmbientMixStateDir);
 			Dictionary<string, int> saved = new Dictionary<string, int>(state.Levels);
 			string text = await GetGtaPathAsync();
-			string updateRpf = (string.IsNullOrWhiteSpace(text) ? null : Path.Combine(text, "update", "update.rpf"));
+			string updateRpf = (string.IsNullOrWhiteSpace(text) ? null : UpdateRpfWithMods(text));
 			if (updateRpf == null || !File.Exists(updateRpf))
 			{
 				return new AmbientMixStatusDto(GtaFound: false, Readable: false, Array.Empty<AmbientChannelDto>(), saved, PlayServer.Current, null);
@@ -16386,10 +16411,10 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 		if (timecycle)
 		{
-			var (files, text) = await Task.Run(() => BuildStockTimecycleFiles(gtaRoot, updateRpf, cleanRpf, overRedux: true));
+			var (files, delete, text) = await Task.Run(() => BuildStockTimecycleFiles(gtaRoot, updateRpf, cleanRpf, overRedux: true));
 			if (text == null)
 			{
-				if (!(await Task.Run(() => PatchCustomizationSupport.ReplaceFilesInLiveArchive(updateRpf, files, out int _, out List<string> _))))
+				if (!(await Task.Run(() => WriteStockTimecycleFiles(updateRpf, files, delete, out var _))))
 				{
 					SessionLog.Warn("stock-parts", "таймцикл: перешифровка не удалась");
 				}
@@ -16439,14 +16464,15 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		return true;
 	}
 
-	private static (List<KeyValuePair<string, byte[]>> Files, string? Error) BuildStockTimecycleFiles(string gtaRoot, string updateRpf, string cleanRpf, bool overRedux, IReadOnlyDictionary<string, string>? killBlocks = null)
+	private static (List<KeyValuePair<string, byte[]>> Files, List<string> Delete, string? Error) BuildStockTimecycleFiles(string gtaRoot, string updateRpf, string cleanRpf, bool overRedux, IReadOnlyDictionary<string, string>? killBlocks = null)
 	{
 		List<string> list = PatchCustomizationSupport.EnumerateInternalPaths(gtaRoot, (string _) => true).Where(IsTimecycleStockPath).Distinct(StringComparer.OrdinalIgnoreCase)
 			.ToList();
 		if (list.Count == 0)
 		{
-			return (Files: new List<KeyValuePair<string, byte[]>>(), Error: Loc.T("error.timecycle.noLiveFiles"));
+			return (Files: new List<KeyValuePair<string, byte[]>>(), Delete: new List<string>(), Error: Loc.T("error.timecycle.noLiveFiles"));
 		}
+		Dictionary<string, byte[]> cleanFiles = PatchCustomizationSupport.ExtractManyFromArchive(cleanRpf, list);
 		string commonRpf = Path.Combine(gtaRoot, "common.rpf");
 		Dictionary<string, string> dictionary = null;
 		if (overRedux)
@@ -16462,9 +16488,19 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			}
 			dictionary = KillFxModifiers.WithoutKill(TimecycleModsMerger.CollectModifierBlocks(list2));
 		}
+		TimecycleStockRestore.Plan plan = TimecycleStockRestore.Decide(list, cleanFiles.Keys, OtherTweaksService.OurFiles(OtherTweaksStateDir, OtherTweaksService.TweakArchive.Update), (string p) => StockBytes(p) != null, overRedux);
+		foreach (var (value, value2) in plan.KeptOwned)
+		{
+			SessionLog.Info("timecycle", $"сток: {value} нет в чистом update.rpf, но его пишет правка «{value2}» - оставлен");
+		}
+		HashSet<string> hashSet = new HashSet<string>(plan.Delete, StringComparer.OrdinalIgnoreCase);
 		List<KeyValuePair<string, byte[]>> list3 = new List<KeyValuePair<string, byte[]>>();
 		foreach (string item in list)
 		{
+			if (hashSet.Contains(item))
+			{
+				continue;
+			}
 			if (dictionary != null && TimecycleModsMerger.IsModsFile(Path.GetFileName(item.Replace('/', '\\'))))
 			{
 				byte[] array2 = PatchCustomizationSupport.TryExtractLiveFileBytes(updateRpf, item);
@@ -16490,29 +16526,42 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				list3.Add(new KeyValuePair<string, byte[]>(item, array3));
 			}
 		}
-		if (list3.Count == 0)
+		if (list3.Count == 0 && plan.Delete.Count == 0)
 		{
-			return (Files: list3, Error: Loc.T("error.timecycle.noVanillaFiles"));
+			return (Files: list3, Delete: plan.Delete, Error: Loc.T("error.timecycle.noVanillaFiles"));
 		}
-		return (Files: list3, Error: null);
+		return (Files: list3, Delete: plan.Delete, Error: null);
 		byte[]? StockBytes(string p)
 		{
-			byte[] bytesFromArchiveExactPath = PatchCustomizationSupport.GetBytesFromArchiveExactPath(cleanRpf, p);
-			if (bytesFromArchiveExactPath == null && File.Exists(commonRpf))
+			byte[] array4 = (cleanFiles.TryGetValue(p, out byte[] value3) ? value3 : PatchCustomizationSupport.GetBytesFromArchiveExactPath(cleanRpf, p));
+			if (array4 == null && File.Exists(commonRpf))
 			{
 				string internalPath = (p.StartsWith("common/", StringComparison.OrdinalIgnoreCase) ? p.Substring("common/".Length) : p);
-				bytesFromArchiveExactPath = PatchCustomizationSupport.GetBytesFromArchiveExactPath(commonRpf, internalPath);
+				array4 = PatchCustomizationSupport.GetBytesFromArchiveExactPath(commonRpf, internalPath);
 			}
-			if (bytesFromArchiveExactPath == null && p.StartsWith("x64/", StringComparison.OrdinalIgnoreCase))
+			if (array4 == null && p.StartsWith("x64/", StringComparison.OrdinalIgnoreCase))
 			{
 				string text2 = Path.Combine(gtaRoot, "x64a.rpf");
 				if (File.Exists(text2))
 				{
-					bytesFromArchiveExactPath = PatchCustomizationSupport.GetBytesFromArchiveExactPath(text2, p.Substring("x64/".Length));
+					array4 = PatchCustomizationSupport.GetBytesFromArchiveExactPath(text2, p.Substring("x64/".Length));
 				}
 			}
-			return bytesFromArchiveExactPath;
+			return array4;
 		}
+	}
+
+	private static bool WriteStockTimecycleFiles(string updateRpf, List<KeyValuePair<string, byte[]>> files, List<string> delete, out int applied)
+	{
+		List<string> skippedPaths;
+		if (delete.Count == 0)
+		{
+			return PatchCustomizationSupport.ReplaceFilesInLiveArchive(updateRpf, files, out applied, out skippedPaths);
+		}
+		bool result = PatchCustomizationSupport.ReplaceAndDeleteInLiveArchive(updateRpf, files, delete, out applied, out List<string> deletedPaths);
+		List<string> list = delete.Except(deletedPaths, StringComparer.OrdinalIgnoreCase).ToList();
+		SessionLog.Info("timecycle", $"сток: удалены добавленные донором ({deletedPaths.Count}): {string.Join(", ", deletedPaths.Select(Path.GetFileName))}" + ((list.Count > 0) ? ("; не удалились: " + string.Join(", ", list)) : ""));
+		return result;
 	}
 
 	private static string DecodeUtf8NoBom(byte[] b)
@@ -17550,6 +17599,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		PrebuildKeepFor = TimeSpan.FromDays(14.0);
 		PrebuildDelay = TimeSpan.FromSeconds(45.0);
 		_prebuildListGate = new object();
+		PreviewPrefixR2Rx = new Regex("^[^/.\\s?#]+/[^/\\s?#]+/[^\\s?#]*$", RegexOptions.CultureInvariant);
+		PreviewPrefixHostRx = new Regex("^[^/\\s?#]*\\.[^/\\s?#]*/[^/\\s?#]+/[^/\\s?#]+/[^\\s?#]*$", RegexOptions.CultureInvariant);
+		PreviewPrefixStorageRx = new Regex("^storage/v1/object/public/[^/\\s?#]+/[^/\\s?#]+/[^\\s?#]*$", RegexOptions.CultureInvariant);
 		RecShellSid = Guid.NewGuid().ToString();
 		KillFxSpecJson = new JsonSerializerOptions
 		{
@@ -17584,6 +17636,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			"improvements", "fx_workshop", "game_fonts", "gunsounds", "minimap_markers", "minimap_logos", "bigmap", "admin", "gps_routes", "notracer",
 			"rukzak", "pergun_tracer", "pergun_core", "gunskins", "gunsmith"
 		};
+		ReturnBackupSkipDirs = new string[4] { "clean", "snapshot", "rollback_return", "update2" };
 		ScheduleJson = new JsonSerializerOptions
 		{
 			PropertyNameCaseInsensitive = true
@@ -20827,10 +20880,10 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	private static void LogGameStateSnapshot(string gtaRoot)
 	{
 		SessionLog.Info("состояние", "игра: " + gtaRoot);
-		string text = MajesticLocator.ReadGamePath();
+		string text = MajesticLocator.ReadGamePath(out string source);
 		if (text != null && !MajesticLocator.SameFolder(text, gtaRoot))
 		{
-			SessionLog.Warn("состояние", "Majestic запускает игру из ДРУГОЙ папки: " + text + " - моды Miami до Majestic не доходят" + (MajesticLocator.IsPlainGtaFolder(text) ? "" : " (своя копия игры Majestic без GTA5.exe в корне, например Russia Online - моды туда не ставим)"));
+			SessionLog.Warn("состояние", $"Majestic запускает игру из ДРУГОЙ папки: {text} ({source}) - моды Miami до Majestic не доходят" + (MajesticLocator.IsPlainGtaFolder(text) ? "" : " (своя копия игры Majestic без GTA5.exe в корне, например Russia Online - моды туда не ставим)"));
 		}
 		string text2 = Path.Combine(gtaRoot, "update", "update.rpf");
 		string text3 = UpdateRpfLimits.Describe(text2);
@@ -20951,24 +21004,46 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	{
 		if (!LooksLikeGtaFolder(path))
 		{
+			SessionLog.Warn("gta-path", "папка игры не сменена: " + path + " - не папка GTA (нет GTA5.exe)");
 			return false;
 		}
 		AdminConfig adminConfig = await _adminConfig.GetAsync();
+		string old = adminConfig.GtaPathOverride;
 		await _adminConfig.SaveAsync(adminConfig with
 		{
 			GtaPathOverride = path
 		});
+		SessionLog.Info("gta-path", $"папка игры: {(string.IsNullOrWhiteSpace(old) ? "(автоопределение)" : old)} -> {path}; " + DescribeMajesticFolderFor(path));
 		return true;
 	}
 
 	public async Task<bool> ClearGtaPathOverrideAsync()
 	{
 		AdminConfig adminConfig = await _adminConfig.GetAsync();
+		string old = adminConfig.GtaPathOverride;
 		await _adminConfig.SaveAsync(adminConfig with
 		{
 			GtaPathOverride = null
 		});
+		SessionLog.Info("gta-path", "папка игры: " + (string.IsNullOrWhiteSpace(old) ? "(автоопределение)" : old) + " -> автоопределение (выбор снят)");
 		return true;
+	}
+
+	private static string DescribeMajesticFolderFor(string path)
+	{
+		try
+		{
+			string text = MajesticLocator.ReadGamePath(out string source);
+			if (text == null)
+			{
+				return "Majestic папку игры не называет";
+			}
+			return MajesticLocator.SameFolder(text, path) ? ("это папка Majestic (" + source + ")") : $"Majestic играет из {text} ({source})";
+		}
+		catch (Exception ex)
+		{
+			return "папка Majestic не прочитана (" + ex.GetType().Name + ")";
+		}
 	}
 
 	private static bool IsRpfSharingViolation(IOException ex)
@@ -21376,7 +21451,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			Manifest = r.R2Urls.Manifest,
 			ComponentMap = r.R2Urls.ComponentMap,
 			ContentInfo = r.R2Urls.ContentInfo
-		}, r.PatchSizeBytes, r.PatchSha256, r.TargetGtaVersion, r.SupportedServers, r.IsVerified, r.Components.ToDictionary((KeyValuePair<string, ReduxComponentInfo> kv) => kv.Key, (KeyValuePair<string, ReduxComponentInfo> kv) => BuildComponentDto(kv.Key, kv.Value, r.R2Urls?.Components)), r.UploadedAt, r.UploadedBy, r.Status, r.ViewerPriority, r.DownloadCount, r.TagNew, r.TagBest, r.ArmorStandaloneInstallHidden, r.ComponentScreenshots ?? new Dictionary<string, string>(), r.ComponentGallery ?? new Dictionary<string, List<string>>(), r.ComponentVariants ?? new Dictionary<string, Dictionary<string, string>>());
+		}, r.PatchSizeBytes, r.PatchSha256, r.TargetGtaVersion, r.SupportedServers, r.IsVerified, r.Components.ToDictionary((KeyValuePair<string, ReduxComponentInfo> kv) => kv.Key, (KeyValuePair<string, ReduxComponentInfo> kv) => BuildComponentDto(kv.Key, kv.Value, r.R2Urls?.Components)), r.UploadedAt, r.UploadedBy, r.Status, r.ViewerPriority, r.DownloadCount, r.TagNew, r.TagBest, r.ArmorStandaloneInstallHidden, r.ComponentScreenshots ?? new Dictionary<string, string>(), r.ComponentGallery ?? new Dictionary<string, List<string>>(), r.ComponentVariants ?? new Dictionary<string, Dictionary<string, string>>(), r.CoverRisk);
 	}
 
 	private static ComponentInfoDto BuildComponentDto(string componentName, ReduxComponentInfo info, IReadOnlyDictionary<string, string> componentUrls)
@@ -21455,7 +21530,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private static ReduxVersionDto ToVersionDto(ReduxVersion v)
 	{
-		return new ReduxVersionDto(v.Id, v.ReduxId, v.Slot, v.Label, v.PatchUrl, v.PatchSizeBytes, v.PatchSha256, v.TargetGtaVersion, v.Components.ToDictionary((KeyValuePair<string, ReduxComponentInfo> kv) => kv.Key, (KeyValuePair<string, ReduxComponentInfo> kv) => BuildComponentDto(kv.Key, kv.Value, v.ComponentUrls)), new Dictionary<string, string>(v.ComponentUrls), v.ManifestUrl, v.ComponentMapUrl, v.ContentInfoUrl, v.CreatedAt, v.UpdatedAt, v.SourceSha256, v.Ships);
+		return new ReduxVersionDto(v.Id, v.ReduxId, v.Slot, v.Label, v.PatchUrl, v.PatchSizeBytes, v.PatchSha256, v.TargetGtaVersion, v.Components.ToDictionary((KeyValuePair<string, ReduxComponentInfo> kv) => kv.Key, (KeyValuePair<string, ReduxComponentInfo> kv) => BuildComponentDto(kv.Key, kv.Value, v.ComponentUrls)), new Dictionary<string, string>(v.ComponentUrls), v.ManifestUrl, v.ComponentMapUrl, v.ContentInfoUrl, v.CreatedAt, v.UpdatedAt, v.SourceSha256, v.Ships, v.CoverRisk);
 	}
 
 	private static ReduxVersion FromVersionDto(ReduxVersionDto d)
@@ -21482,7 +21557,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			ManifestUrl = d.ManifestUrl,
 			ComponentMapUrl = d.ComponentMapUrl,
 			ContentInfoUrl = d.ContentInfoUrl,
-			Ships = d.Ships
+			Ships = d.Ships,
+			CoverRisk = d.CoverRisk
 		};
 	}
 
@@ -26929,6 +27005,38 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 	}
 
+	private static string WithMajesticBigMapNote(string detail)
+	{
+		try
+		{
+			List<MajesticPack> list = (from p in MajesticPacks.Detect()
+				where p.Kind == "bigmap"
+				select p).ToList();
+			if (list.Count == 0)
+			{
+				return detail;
+			}
+			List<MajesticPack> list2 = list.Where((MajesticPack p) => p.Catalog).ToList();
+			List<MajesticPack> list3 = list.Where((MajesticPack p) => !p.Catalog).ToList();
+			List<string> list4 = new List<string>();
+			if (list2.Count > 0)
+			{
+				list4.Add(Loc.T("warn.majesticMapMod", ("name", string.Join(", ", list2.Select(MajesticPacks.Label)))));
+			}
+			if (list3.Count > 0)
+			{
+				list4.Add(Loc.T("warn.majesticMapPack", ("owner", string.Join(", ", list3.Select(MajesticPacks.Label).Distinct()))));
+			}
+			string text = string.Join(" ", list4);
+			SessionLog.Warn("majestic", "bigmap: " + string.Join(", ", list.Select((MajesticPack p) => p.Name)) + " - " + text);
+			return string.IsNullOrWhiteSpace(detail) ? text : (detail.TrimEnd().TrimEnd('.') + ". " + text);
+		}
+		catch
+		{
+			return detail;
+		}
+	}
+
 	private static bool IsRel(string rel, string want)
 	{
 		return string.Equals(rel, want, StringComparison.OrdinalIgnoreCase);
@@ -32150,13 +32258,13 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				EmitInstallProgress("timecycle-restore-vanilla", pretty, "injecting", 40, null, Loc.T("progress.timecycle.restoringLong"));
 				(bool ok, int applied, string msg, List<string> paths) result = await Task.Run(() =>
 				{
-					var (list, text2) = BuildStockTimecycleFiles(gtaRoot, updateRpf, cleanRpf, overRedux, killBlocks);
+					var (list, list2, text2) = BuildStockTimecycleFiles(gtaRoot, updateRpf, cleanRpf, overRedux, killBlocks);
 					if (text2 != null)
 					{
 						return (ok: false, applied: 0, msg: text2, paths: new List<string>());
 					}
-					bool flag = PatchCustomizationSupport.ReplaceFilesInLiveArchive(updateRpf, list, out int appliedCount, out List<string> _);
-					return (ok: flag, applied: appliedCount, msg: flag ? "" : Loc.T("error.reencryptFailed"), paths: list.Select((KeyValuePair<string, byte[]> r) => r.Key).ToList());
+					bool flag = WriteStockTimecycleFiles(updateRpf, list, list2, out var applied);
+					return (ok: flag, applied: applied, msg: flag ? "" : Loc.T("error.reencryptFailed"), paths: list.Select((KeyValuePair<string, byte[]> r) => r.Key).Concat(list2).ToList());
 				});
 				if (!result.ok)
 				{
@@ -35453,6 +35561,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						dropped = dropped2;
 						lost = lost2;
 						HealUpdate2RefsAfterUnfreeze(gtaRoot, dropped2.Concat(lost2), "Rebuild");
+						AdoptRockstarPatch2024AfterUnfreeze(gtaRoot, dropped2, "Rebuild");
 					});
 				}
 				else
@@ -35850,7 +35959,17 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						List<OtherTweaksService.Tweak> list2;
 						try
 						{
-							list2 = OtherTweaksService.OursIn(OtherTweaksStateDir, OtherTweaksService.TweakArchive.Update2);
+							string u2Live = OtherTweaksService.ArchivePath(gtaRoot, OtherTweaksService.TweakArchive.Update2);
+							OtherTweaksService.OursCheck oursCheck = await Task.Run(() => OtherTweaksService.VerifyOursIn(u2Live, OtherTweaksService.TweakArchive.Update2, OtherTweaksStateDir));
+							list2 = oursCheck.Ours;
+							if (oursCheck.Forgotten.Count > 0)
+							{
+								HotSwapLog.Write("мост", "SetEnabled(true): из журнала «Прочего» сняты правки, которых в update2.rpf нет (запись устарела): " + string.Join(", ", oursCheck.Forgotten.Select((OtherTweaksService.Tweak t) => t.Id)));
+							}
+							if (oursCheck.Unread != null)
+							{
+								HotSwapLog.Write("мост", "SetEnabled(true): update2.rpf не прочитан (" + oursCheck.Unread + ") - правки «Прочего» в нём по журналу: " + string.Join(", ", list2.Select((OtherTweaksService.Tweak t) => t.Id)));
+							}
 						}
 						catch (Exception ex2)
 						{
@@ -36083,6 +36202,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						droppedOff = dropped;
 						HealUpdate2RefsAfterUnfreeze(frozenRoot, dropped.Concat(lost), "SetEnabled(false)");
 						RefreshUpdate2CopyAfterUnfreeze(frozenRoot, replacedBefore, dropped.Concat(lost), "SetEnabled(false)");
+						AdoptRockstarPatch2024AfterUnfreeze(frozenRoot, dropped, "SetEnabled(false)");
 					});
 				}
 				HotSwapModeStore.Write(new HotSwapMode
@@ -40552,7 +40672,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				{
 				}
 				Task.Run(() => BigMapRepo.IncrementDownloadsAsync(row.Id));
-				EmitInstallProgress("bigmap", pretty, "done", 100, null, Loc.T("progress.map.installed"));
+				EmitInstallProgress("bigmap", pretty, "done", 100, null, WithMajesticBigMapNote(Loc.T("progress.map.installed")));
 				return new InjectResultDto(Success: true, null, null);
 			}
 			catch (Exception ex2)
@@ -41324,7 +41444,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				catch (Exception)
 				{
 				}
-				EmitInstallProgress("bigmap", pretty, "done", 100, null, Loc.T("progress.map.installed"));
+				EmitInstallProgress("bigmap", pretty, "done", 100, null, WithMajesticBigMapNote(Loc.T("progress.map.installed")));
 				List<string> list = new List<string>();
 				string limitWarning = res.LimitWarning;
 				if (limitWarning != null)
@@ -42654,7 +42774,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	public Task<IReadOnlyList<MajesticPackDto>> MajesticPacksAsync()
 	{
 		return Task.Run((Func<IReadOnlyList<MajesticPackDto>>)(() => (from p in MajesticPacks.Detect()
-			select new MajesticPackDto(p.Name, p.Kind, p.Owner)).ToList()));
+			select new MajesticPackDto(p.Name, p.Kind, p.Owner, p.Catalog)).ToList()));
 	}
 
 	public Task<InjectResultDto> ReduxApplyReticleAsync(string source, string id)
@@ -45841,6 +45961,21 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 	}
 
+	private static string UpdateRpfWithMods(string gtaRoot)
+	{
+		string result = Path.Combine(gtaRoot, "update\\update.rpf");
+		if (!IsHotSwapFrozenFor(gtaRoot, "update\\update.rpf"))
+		{
+			return result;
+		}
+		string text = HotSwapPaths.ModdedPath(gtaRoot, "update\\update.rpf");
+		if (!File.Exists(text))
+		{
+			return result;
+		}
+		return text;
+	}
+
 	public async Task<bool> ReconcileInstallStateAsync()
 	{
 		bool anyDrift = false;
@@ -47650,7 +47785,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private static CustomGtaSettingDto ToDto(CustomGtaSettingsStore.Item i)
 	{
-		return new CustomGtaSettingDto(i.Id, i.Name, i.CreatedAt.ToString("s"), i.UpdatedAt.ToString("s"), ToDto(i.Model));
+		return new CustomGtaSettingDto(i.Id, i.Name, i.CreatedAt.ToString("s"), i.UpdatedAt.ToString("s"), ToDto(i.Model), i.ScreenChosen);
 	}
 
 	public Task<GtaSettingsModelDto> GtaSettingsDefaultsAsync()
@@ -47680,9 +47815,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		return Task.Run(() => _customGtaSettings.List().Select(ToDto).ToList());
 	}
 
-	public Task<CustomGtaSettingDto> GtaCustomSettingSaveAsync(string? id, string name, GtaSettingsModelDto model)
+	public Task<CustomGtaSettingDto> GtaCustomSettingSaveAsync(string? id, string name, GtaSettingsModelDto model, bool? screenChosen = null)
 	{
-		return Task.Run(() => ToDto(_customGtaSettings.Save(id, name, ToCore(model))));
+		return Task.Run(() => ToDto(_customGtaSettings.Save(id, name, ToCore(model), screenChosen)));
 	}
 
 	public Task<CustomGtaSettingDto> GtaCustomSettingDuplicateAsync(string id, string copyName)
@@ -47707,18 +47842,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			{
 				return new GtaPresetApplyResultDto(Success: false, Loc.T("error.customGtaSettingNotFound"), string.Empty, null, GameWasRunning: false);
 			}
-			string settingsPath = GtaSettingsApplier.GetSettingsPath();
-			XDocument xDocument;
-			try
-			{
-				xDocument = (File.Exists(settingsPath) ? GtaSettingsXml.Load(settingsPath) : XDocument.Parse(item.Model.ToXml()));
-			}
-			catch
-			{
-				xDocument = XDocument.Parse(item.Model.ToXml());
-			}
-			item.Model.ApplyTo(xDocument);
-			GtaSettingsApplier.ApplyResult applyResult = await new GtaSettingsApplier().ApplyAsync(xDocument.ToString(), CustomGtaSettingsStore.MarkId(item.Id));
+			GtaSettingsApplier.ApplyResult applyResult = await new GtaSettingsApplier().ApplyCustomSettingAsync(item);
 			return new GtaPresetApplyResultDto(applyResult.Success, applyResult.ErrorMessage, applyResult.TargetPath, applyResult.BackupPath, applyResult.GameWasRunning);
 		});
 	}
@@ -47754,32 +47878,12 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	{
 		return Task.Run(async () =>
 		{
-			string settingsPath = GtaSettingsApplier.GetSettingsPath();
-			GtaSettingsModel gtaSettingsModel = ToCore(model);
-			string text = gtaSettingsModel.Problem();
-			if (text != null)
+			GtaSettingsModel model2 = ToCore(model);
+			GtaSettingsApplier.ApplyResult applyResult = await new GtaSettingsApplier().ApplyModelAsync(model2, null, modelScreen: false);
+			if (!applyResult.Success)
 			{
-				SessionLog.Warn("gta-settings", "модель настроек отклонена: " + text);
-				return new GtaPresetApplyResultDto(Success: false, text, settingsPath, null, GameWasRunning: false);
+				SessionLog.Warn("gta-settings", "модель настроек не записана: " + applyResult.ErrorMessage);
 			}
-			XDocument xDocument;
-			if (File.Exists(settingsPath))
-			{
-				try
-				{
-					xDocument = GtaSettingsXml.Load(settingsPath);
-				}
-				catch
-				{
-					xDocument = XDocument.Parse(gtaSettingsModel.ToXml());
-				}
-			}
-			else
-			{
-				xDocument = XDocument.Parse(gtaSettingsModel.ToXml());
-			}
-			gtaSettingsModel.ApplyTo(xDocument);
-			GtaSettingsApplier.ApplyResult applyResult = await new GtaSettingsApplier().ApplyAsync(xDocument.ToString());
 			return new GtaPresetApplyResultDto(applyResult.Success, applyResult.ErrorMessage, applyResult.TargetPath, applyResult.BackupPath, applyResult.GameWasRunning);
 		});
 	}
@@ -56263,7 +56367,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					return Fail(Loc.T("error.fx.nothingChanged"));
 				}
 				EmitInstallProgress(progressKey, prettyName, "injecting", 52, null, Loc.T("installEngine.checkingPackage"));
-				InstallRefusal installRefusal = PackageTrust.Check(PackageTrust.Fx, replacements.Select((KeyValuePair<string, byte[]> r) => new PackageEntry(r.Key, r.Value.LongLength)));
+				InstallRefusal installRefusal = PackageTrust.Check(PackageTrust.FxWithOverlayCores(LiveFxWorkspace.OverlayCoresKeepingFiles(st, replacements)), replacements.Select((KeyValuePair<string, byte[]> r) => new PackageEntry(r.Key, r.Value.LongLength)));
 				if ((object)installRefusal == null)
 				{
 					installRefusal = await Task.Run(() => ArchivePreflight.CheckTargetRpf(updateRpf, replacements.Select((KeyValuePair<string, byte[]> r) => new ArchiveOperation(r.Key, EntryAction.Upsert))));
@@ -76435,6 +76539,43 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 	}
 
+	private static void AdoptRockstarPatch2024AfterUnfreeze(string gtaRoot, IEnumerable<string> notReturned, string area)
+	{
+		BackpackDlcService.NestedPack pack = BackpackDlcService.NestedPack.Patch2024;
+		try
+		{
+			if (!notReturned.Any((string r) => string.Equals(HotSwapPaths.NormalizeRel(r ?? ""), HotSwapPaths.NormalizeRel(pack.RelativePath), StringComparison.OrdinalIgnoreCase)))
+			{
+				return;
+			}
+			string text = pack.Path(gtaRoot);
+			if (!File.Exists(text))
+			{
+				return;
+			}
+			List<(string, long)> list = BackpackDlcService.AdoptLiveAsBackups(text, new string[2]
+			{
+				ClothingLateBackupPath(),
+				AnimBackupPath()
+			}, OurNestedRpfNames, out string refused);
+			if (refused != null)
+			{
+				HotSwapLog.Write("мост", area + ": patch2024_01 переписан не нами, но " + refused + " - копии оригинала не трогаю");
+				return;
+			}
+			long length = new FileInfo(text).Length;
+			foreach (var (value, value2) in list)
+			{
+				HotSwapLog.Write("мост", $"{area}: patch2024_01 переписан не нами - копия оригинала {value} снята заново с файла игры ({value2:N0} -> {length:N0} Б)");
+				SessionLog.Warn("hotswap", $"сохранённый оригинал patch2024_01 не совпадал с файлом Rockstar и заменён им ({value2:N0} -> {length:N0} Б)");
+			}
+		}
+		catch (Exception ex)
+		{
+			HotSwapLog.Write("мост", area + ": копии оригинала patch2024_01 не перебраны", ex);
+		}
+	}
+
 	internal async Task ReapplyAnimationsIfAnyAsync()
 	{
 		try
@@ -78244,6 +78385,111 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			return !item;
 		}
 		return false;
+	}
+
+	internal static bool IsValidPreviewPrefix(string? p)
+	{
+		if (!string.IsNullOrEmpty(p))
+		{
+			int length = p.Length;
+			if (length >= 4 && length <= 512)
+			{
+				bool num;
+				if (!p.StartsWith("storage/", StringComparison.Ordinal))
+				{
+					if (PreviewPrefixR2Rx.IsMatch(p))
+					{
+						goto IL_0053;
+					}
+					num = PreviewPrefixHostRx.IsMatch(p);
+				}
+				else
+				{
+					num = PreviewPrefixStorageRx.IsMatch(p);
+				}
+				if (num)
+				{
+					goto IL_0053;
+				}
+			}
+		}
+		goto IL_0071;
+		IL_0071:
+		return false;
+		IL_0053:
+		if (!p.StartsWith("http:", StringComparison.OrdinalIgnoreCase))
+		{
+			return !p.StartsWith("https:", StringComparison.OrdinalIgnoreCase);
+		}
+		goto IL_0071;
+	}
+
+	public async Task<List<string>> PreviewFlagsAsync()
+	{
+		try
+		{
+			List<string> list = (await _supabase.SelectAsync<PreviewFlagRow>("preview_flags", "select=prefix&order=prefix.asc")).Select((PreviewFlagRow r) => r.Prefix).Where(IsValidPreviewPrefix).Distinct(StringComparer.Ordinal)
+				.ToList();
+			SessionLog.Info("preview.flags", $"loaded {list.Count}");
+			return list;
+		}
+		catch (Exception ex)
+		{
+			SessionLog.Warn("preview.flags", "load FAIL: " + ex.GetType().Name + ": " + ex.Message);
+			throw;
+		}
+	}
+
+	public async Task<List<PreviewFlagDto>> AdminPreviewFlagsListAsync()
+	{
+		return (from r in await _supabase.SelectAsync<PreviewFlagRow>("preview_flags", "select=*&order=created_at.desc,prefix.asc")
+			where IsValidPreviewPrefix(r.Prefix)
+			select new PreviewFlagDto(r.Prefix, r.Reason ?? string.Empty, r.ModKind, r.ModId, r.ModName, r.CreatedBy, r.CreatedAt)).ToList();
+	}
+
+	public async Task AdminPreviewFlagSetAsync(PreviewFlagDto flag)
+	{
+		string prefix = (flag.Prefix ?? string.Empty).Trim();
+		if (!IsValidPreviewPrefix(prefix))
+		{
+			throw new ArgumentException("bad preview prefix: " + prefix);
+		}
+		SupabaseClient supabase = _supabase;
+		var row = new
+		{
+			prefix = prefix,
+			reason = (Clip(flag.Reason, 300) ?? string.Empty),
+			mod_kind = Clip(flag.ModKind, 40),
+			mod_id = Clip(flag.ModId, 200),
+			mod_name = Clip(flag.ModName, 200),
+			created_by = Clip(flag.CreatedBy, 100)
+		};
+		await supabase.UpsertWithServiceRoleAsync("preview_flags", row, await AdminServiceKeyAsync());
+		SessionLog.Info("preview.flags", "set " + prefix);
+		static string? Clip(string? s, int max)
+		{
+			if (!string.IsNullOrWhiteSpace(s))
+			{
+				if (s.Trim().Length <= max)
+				{
+					return s.Trim();
+				}
+				return s.Trim().Substring(0, max);
+			}
+			return null;
+		}
+	}
+
+	public async Task AdminPreviewFlagDeleteAsync(string prefix)
+	{
+		if (!IsValidPreviewPrefix(prefix))
+		{
+			throw new ArgumentException("bad preview prefix: " + prefix);
+		}
+		SupabaseClient supabase = _supabase;
+		string query = "prefix=eq." + Uri.EscapeDataString(prefix);
+		await supabase.DeleteWithServiceRoleAsync("preview_flags", query, await AdminServiceKeyAsync());
+		SessionLog.Info("preview.flags", "delete " + prefix);
 	}
 
 	private static JsonElement RecError(string code)
@@ -80145,11 +80391,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			CopyBelowBytes = 262144L,
 			FallbackCopy = true,
 			ForceCopy = ReturnJournalLike,
-			Exclude = (string rel) =>
-			{
-				string text = FirstSeg(rel);
-				return text.Equals("clean", StringComparison.OrdinalIgnoreCase) || text.Equals("snapshot", StringComparison.OrdinalIgnoreCase) || text.Equals("rollback_return", StringComparison.OrdinalIgnoreCase) || rel.Equals("manifest.json", StringComparison.OrdinalIgnoreCase) || ReturnVolatile(rel);
-			}
+			Exclude = (string rel) => ReturnBackupSkipDirs.Contains(FirstSeg(rel), StringComparer.OrdinalIgnoreCase) || rel.Equals("manifest.json", StringComparison.OrdinalIgnoreCase) || ReturnVolatile(rel)
 		});
 		return list;
 		static bool GameTemp(string rel)
@@ -80159,6 +80401,40 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				return rel.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase);
 			}
 			return true;
+		}
+	}
+
+	private static void ForgetUpdate2TweaksGoneAfterReturn(string? gtaRoot)
+	{
+		if (string.IsNullOrWhiteSpace(gtaRoot))
+		{
+			return;
+		}
+		try
+		{
+			string text = OtherTweaksService.ArchivePath(gtaRoot, OtherTweaksService.TweakArchive.Update2);
+			if (!File.Exists(text))
+			{
+				return;
+			}
+			if (GameFileSwapper.ReadSet(gtaRoot).Any((string r) => string.Equals(HotSwapPaths.NormalizeRel(r ?? ""), "update\\update2.rpf", StringComparison.OrdinalIgnoreCase)))
+			{
+				SessionLog.Info("rollback-return", "«Вернуть»: update2.rpf держит режим Rockstar - журнал «Прочего» с ним не сверяю");
+				return;
+			}
+			OtherTweaksService.OursCheck oursCheck = OtherTweaksService.VerifyOursIn(text, OtherTweaksService.TweakArchive.Update2, OtherTweaksStateDir);
+			if (oursCheck.Forgotten.Count > 0)
+			{
+				SessionLog.Info("rollback-return", "«Вернуть»: из журнала «Прочего» сняты правки, которых в update2.rpf нет: " + string.Join(", ", oursCheck.Forgotten.Select((OtherTweaksService.Tweak t) => t.Id)));
+			}
+			if (oursCheck.Unread != null)
+			{
+				SessionLog.Warn("rollback-return", "«Вернуть»: update2.rpf не прочитан (" + oursCheck.Unread + ") - журнал «Прочего» не сверен");
+			}
+		}
+		catch (Exception ex)
+		{
+			SessionLog.Warn("rollback-return", $"«Вернуть»: журнал «Прочего» не сверен ({ex.GetType().Name}: {ex.Message})");
 		}
 	}
 
@@ -80771,6 +81047,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						EmitInstallProgress("rollback:return", opName, "injecting", Math.Clamp(2 + pct * 96 / 100, 2, 98), null, Loc.T("progress.rollbackReturn.applying"));
 					}));
 					SessionLog.Info("rollback-return", $"«Вернуть» «{m.Kind}»: возвращено файлов {returnApplyResult.Restored}, убрано {returnApplyResult.Removed}");
+					ForgetUpdate2TweaksGoneAfterReturn(gtaRoot);
 				}
 				try
 				{
@@ -81025,7 +81302,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			SkyEditorState st = SkyEditorService.ReadState(SkyEditorStateDir);
 			string json = st.Settings.ToJson();
 			string gtaRoot = await GetGtaPathAsync();
-			string updateRpf = (string.IsNullOrWhiteSpace(gtaRoot) ? null : Path.Combine(gtaRoot, "update", "update.rpf"));
+			string updateRpf = (string.IsNullOrWhiteSpace(gtaRoot) ? null : UpdateRpfWithMods(gtaRoot));
 			if (updateRpf == null || !File.Exists(updateRpf))
 			{
 				return new SkyEditorStatusDto(GtaFound: false, json, "original", null, Objects: false);
@@ -81058,7 +81335,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			{
 				return await TimecycleVanillaPackAsync();
 			}
-			string updateRpf = Path.Combine(gtaRoot, "update", "update.rpf");
+			string updateRpf = UpdateRpfWithMods(gtaRoot);
 			SkyEditorState st = SkyEditorService.ReadState(SkyEditorStateDir);
 			string dir = Path.Combine(Path.GetTempPath(), "mg_sky_editor_base_" + Guid.NewGuid().ToString("N"));
 			try

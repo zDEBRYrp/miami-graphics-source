@@ -24,6 +24,8 @@ public static class LiveFxWorkspace
 		public int Cores { get; set; }
 
 		public HashSet<string> Restored { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+		public HashSet<string> OverlayCores { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 	}
 
 	public static readonly string[] CorePaths = new string[3] { "x64/patch/data/effects/ptfx.rpf/core.ypt", "x64/patch/data/effects/ptfx_hi.rpf/core.ypt", "x64/patch/data/effects/ptfx_lo.rpf/core.ypt" };
@@ -88,6 +90,7 @@ public static class LiveFxWorkspace
 					if (array4 != null && array4.Length > 0)
 					{
 						Put(staged, item2, array4);
+						staged.OverlayCores.Add(Norm(item2));
 						staged.Cores++;
 						Console.WriteLine($"[LiveFx] оверлей с ядром: {item2} ({array4.Length} b)");
 					}
@@ -172,6 +175,61 @@ public static class LiveFxWorkspace
 			}
 		}
 		return list;
+	}
+
+	public static HashSet<string> OverlayCoresKeepingFiles(Staged st, IEnumerable<KeyValuePair<string, byte[]>> files)
+	{
+		HashSet<string> hashSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+		foreach (var (p, archive) in files)
+		{
+			string text2 = Norm(p);
+			if (st.OverlayCores.Contains(text2) && st.Original.TryGetValue(text2, out byte[] value))
+			{
+				string fileName = Path.GetFileName(text2);
+				HashSet<string> hashSet2 = FileNames(value, fileName);
+				HashSet<string> hashSet3 = FileNames(archive, fileName);
+				if (hashSet2 != null && hashSet3 != null && hashSet2.SetEquals(hashSet3) && hashSet3.Contains("core.ypt"))
+				{
+					hashSet.Add(text2);
+				}
+			}
+		}
+		return hashSet;
+	}
+
+	private static HashSet<string>? FileNames(byte[] archive, string name)
+	{
+		if (archive.Length < 16)
+		{
+			return null;
+		}
+		try
+		{
+			HashSet<string> set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			using (MemoryStream stream = new MemoryStream(archive, writable: false))
+			{
+				using IArchive archive2 = RageArchiveWrapper7.Open(stream, name, leaveOpen: true);
+				Walk(archive2.Root, "");
+				return set;
+			}
+			void Walk(IArchiveDirectory dir, string prefix)
+			{
+				IArchiveFile[] files = dir.GetFiles();
+				foreach (IArchiveFile archiveFile in files)
+				{
+					set.Add((prefix + archiveFile.Name).ToLowerInvariant());
+				}
+				IArchiveDirectory[] directories = dir.GetDirectories();
+				foreach (IArchiveDirectory archiveDirectory in directories)
+				{
+					Walk(archiveDirectory, prefix + archiveDirectory.Name + "/");
+				}
+			}
+		}
+		catch
+		{
+			return null;
+		}
 	}
 
 	public static string Sha(byte[] bytes)
