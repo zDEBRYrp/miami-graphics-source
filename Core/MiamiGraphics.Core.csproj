@@ -134,9 +134,7 @@
     <Reference Include="SharpDX.Mathematics">
       <HintPath>../dependencies/SharpDX.Mathematics.dll</HintPath>
     </Reference>
-    <Reference Include="System.Drawing.Common">
-      <HintPath>C:\Program Files\dotnet\packs\Microsoft.WindowsDesktop.App.Ref\8.0.31\ref\net8.0\System.Drawing.Common.dll</HintPath>
-    </Reference>
+
     <Reference Include="SharpGLTF.Toolkit">
       <HintPath>../dependencies/SharpGLTF.Toolkit.dll</HintPath>
     </Reference>

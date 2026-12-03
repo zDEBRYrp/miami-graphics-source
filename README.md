@@ -6,7 +6,7 @@
 
 ## Сборка
 
-Нужны Windows и .NET SDK с поддержкой .NET 8. Зависимости лежат в `dependencies`. Для `System.Drawing.Common` в проекте Core указан путь к Windows Desktop reference pack 8.0.31. Если у тебя другая версия, поправь этот путь в `Core/MiamiGraphics.Core.csproj`.
+Нужны Windows и .NET SDK с поддержкой .NET 8. Зависимости лежат в `dependencies`. Для сборки Shell нужен .NET SDK 10 и Windows Desktop SDK для .NET 8.
 
 ```powershell
 dotnet build "Shell/Miami Graphics.csproj" -c Release
