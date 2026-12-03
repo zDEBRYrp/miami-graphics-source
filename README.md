@@ -12,3 +12,5 @@
 dotnet build "Shell/Miami Graphics.csproj" -c Release
 dotnet build "MiamiCore/MiamiCore.csproj" -c Release
 ```
+
+Если не хочется скачивать готовый билд, можно попросить LLM-агента собрать программу из исходников этого репозитория.

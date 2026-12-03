@@ -3918,10 +3918,6 @@ internal sealed class WebViewBridgeHost
 				{
 					text = AppBridge.LastProblemDownloadUrl;
 				}
-				if (!NetworkDoctorQuota.TryTake(out NetworkDoctorQuota.Status _))
-				{
-					throw new InvalidOperationException("NETDOC_LIMIT");
-				}
 				return await NetworkDoctor.RunAsync(text);
 			},
 			["networkDoctorQuota"] = (JsonElement? _) => Task.FromResult((object)NetworkDoctorQuota.Get()),
