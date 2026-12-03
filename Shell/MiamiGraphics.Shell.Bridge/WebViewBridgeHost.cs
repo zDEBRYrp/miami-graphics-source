@@ -4032,15 +4032,23 @@ internal sealed class WebViewBridgeHost
 
 	private async void OnWebMessageReceived(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
 	{
+		if (!IsTrustedSource(e.Source))
+		{
+			LogUntrustedSource(e.Source);
+			return;
+		}
+		string raw;
+		try { raw = e.TryGetWebMessageAsString(); }
+		catch (Exception ex) { Send(new BridgeResponse(string.Empty, Ok: false, null, ex.Message)); return; }
+		await DispatchTrustedMessageAsync(raw);
+	}
+
+	// Call only after the transport has authenticated the sender.
+	internal async Task DispatchTrustedMessageAsync(string raw)
+	{
 		string id = null;
 		try
 		{
-			if (!IsTrustedSource(e.Source))
-			{
-				LogUntrustedSource(e.Source);
-				return;
-			}
-			string raw = e.TryGetWebMessageAsString();
 			BridgeRequest request = JsonSerializer.Deserialize<BridgeRequest>(raw, JsonOptions);
 			if ((object)request == null)
 			{
