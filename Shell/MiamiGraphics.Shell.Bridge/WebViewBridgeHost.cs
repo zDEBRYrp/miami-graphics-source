@@ -234,6 +234,8 @@ internal sealed class WebViewBridgeHost
 		}
 	}
 
+	internal event Action<string>? AdditionalEvent;
+
 	private void EmitEvent(string eventName, object? payload)
 	{
 		string json = JsonSerializer.Serialize(new
@@ -243,6 +245,14 @@ internal sealed class WebViewBridgeHost
 			data = payload
 		}, JsonOptions);
 		PostJsonOnUiThread(json);
+		var listeners = AdditionalEvent;
+		if (listeners != null)
+		{
+			foreach (Action<string> listener in listeners.GetInvocationList())
+			{
+				try { listener(json); } catch { }
+			}
+		}
 	}
 
 	private void PostJsonOnUiThread(string json)
