@@ -1,10 +1,13 @@
 (() => {
   // In the desktop app the native WebView bridge is already present.
   if (window.chrome && window.chrome.webview) return;
+  if (location.protocol !== 'http:' || location.hostname !== '127.0.0.1') return;
   const match = /^#session=([0-9a-f]{64})$/i.exec(location.hash);
-  if (!match || location.protocol !== 'http:' || location.hostname !== '127.0.0.1') return;
-  const secret = match[1];
-  history.replaceState(null, '', location.pathname + location.search);
+  // Retain the per-run secret in this tab only, so a normal refresh reconnects.
+  const secret = match ? match[1] : sessionStorage.getItem('mg.web.session');
+  if (!secret || !/^[0-9a-f]{64}$/i.test(secret)) return;
+  sessionStorage.setItem('mg.web.session', secret);
+  if (match) history.replaceState(null, '', location.pathname + location.search);
   const nativeFetch = window.fetch.bind(window);
   window.fetch = (input, options) => {
     const url = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input);

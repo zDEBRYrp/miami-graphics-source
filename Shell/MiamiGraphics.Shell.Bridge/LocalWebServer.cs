@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Net;
-using System.Net.Sockets;
 using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
@@ -27,10 +26,9 @@ internal sealed class LocalWebServer : IDisposable
         _bridge = bridge ?? throw new ArgumentNullException(nameof(bridge));
         _uiRoot = Path.GetFullPath(uiRoot).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
         if (!File.Exists(Path.Combine(_uiRoot, "index.html"))) throw new DirectoryNotFoundException("Web UI is missing");
-        using var picker = new TcpListener(IPAddress.Loopback, 0);
-        picker.Start();
-        int port = ((IPEndPoint)picker.LocalEndpoint).Port;
-        picker.Stop();
+        // Browser storage is scoped to the origin, including its port. A stable
+        // loopback port keeps drafts available after the companion is restarted.
+        const int port = 49167;
         _session = new LocalWebSession(port);
         _listener.Prefixes.Add($"http://127.0.0.1:{port}/");
     }
