@@ -139,6 +139,8 @@ public partial class MainWindow : Window, IComponentConnector
 
 	private WebViewBridgeHost? _bridgeHost;
 
+	private LocalWebServer? _localWebServer;
+
 	private GunsmithApiInterceptor? _gunsmithApi;
 
 	private DispatcherTimer? _splashFallback;
@@ -279,6 +281,7 @@ public partial class MainWindow : Window, IComponentConnector
 		};
 		Closed += (object? _, EventArgs _) =>
 		{
+			_localWebServer?.Dispose();
 			_bgTimer?.Stop();
 		};
 	}
@@ -1397,6 +1400,21 @@ public partial class MainWindow : Window, IComponentConnector
 		bridge.AttachAssetCache(_assetCache);
 		_appBridge = bridge;
 		_bridgeHost = new WebViewBridgeHost(WebView.CoreWebView2, bridge);
+		if (Environment.GetCommandLineArgs().Any(arg => string.Equals(arg, "--web", StringComparison.OrdinalIgnoreCase)))
+		{
+			try
+			{
+				_localWebServer = new LocalWebServer(_bridgeHost, Path.Combine(AppContext.BaseDirectory, "ui"));
+				_localWebServer.Start();
+				Process.Start(new ProcessStartInfo { FileName = _localWebServer.Url, UseShellExecute = true });
+			}
+			catch (Exception ex)
+			{
+				_localWebServer?.Dispose();
+				_localWebServer = null;
+				MessageBox.Show("Не удалось открыть веб-версию: " + ex.Message, "Miami Graphics", MessageBoxButton.OK, MessageBoxImage.Warning);
+			}
+		}
 		WebView.CoreWebView2.WebMessageReceived += OnWebMessageReceived;
 		try
 		{

@@ -748,7 +748,7 @@ public class App : Application
 				FileName = text,
 				Verb = "runas",
 				UseShellExecute = true,
-				Arguments = "--elevated-reentry",
+				Arguments = Environment.GetCommandLineArgs().Any(a => string.Equals(a, "--web", StringComparison.OrdinalIgnoreCase)) ? "--elevated-reentry --web" : "--elevated-reentry",
 				WorkingDirectory = (Path.GetDirectoryName(text) ?? string.Empty)
 			});
 			return true;
