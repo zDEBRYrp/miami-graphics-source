@@ -234,6 +234,13 @@ internal sealed class WebViewBridgeHost
 		}
 	}
 
+	internal async Task<string> ReadDesktopHistoryAsync()
+	{
+		var dispatcher = Application.Current.Dispatcher;
+		Task<string> operation = await dispatcher.InvokeAsync(() => _webView.ExecuteScriptAsync("localStorage.getItem('mg.redux.installHistory.v1')"));
+		return await operation.ConfigureAwait(false);
+	}
+
 	internal event Action<string>? AdditionalEvent;
 
 	private void EmitEvent(string eventName, object? payload)

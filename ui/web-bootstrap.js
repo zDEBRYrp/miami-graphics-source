@@ -22,6 +22,18 @@
     headers.set('X-Miami-Session', secret);
     return nativeFetch(`/bridge-assets/bigmap3d/${url.slice(prefix.length)}`, { ...options, headers });
   };
+  nativeFetch('/bridge-history', { headers: { 'X-Miami-Session': secret } })
+    .then(response => { if (!response.ok) throw new Error('history unavailable'); return response.json(); })
+    .then(raw => {
+      const desktop = typeof raw === 'string' ? JSON.parse(raw) : [];
+      const key = 'mg.redux.installHistory.v1';
+      const browser = JSON.parse(localStorage.getItem(key) || '[]');
+      if (!Array.isArray(desktop) || !Array.isArray(browser)) return;
+      const seen = new Set();
+      const merged = [...browser, ...desktop].filter(item => item && typeof item === 'object' && typeof item.id === 'string' && !seen.has(item.id) && seen.add(item.id));
+      merged.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+      if (merged.length) { localStorage.setItem(key, JSON.stringify(merged.slice(0, 60))); window.dispatchEvent(new Event('mg-redux-history')); }
+    }).catch(error => console.warn('[web] history import failed', error));
   const listeners = new Set();
   const pending = [];
   const socket = new WebSocket(`ws://${location.host}/bridge`, `miami-${secret}`);

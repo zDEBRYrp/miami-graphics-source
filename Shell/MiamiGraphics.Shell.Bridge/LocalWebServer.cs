@@ -61,6 +61,17 @@ internal sealed class LocalWebServer : IDisposable
                 await RunSocketAsync(socket).ConfigureAwait(false);
                 return;
             }
+            if (request.HttpMethod == "GET" && request.Url?.AbsolutePath == "/bridge-history")
+            {
+                if (!_session.IsAuthorized(request.RemoteEndPoint.Address, request.Headers["Origin"] ?? $"http://127.0.0.1:{_session.Port}", request.Headers["X-Miami-Session"])) { context.Response.StatusCode = 403; context.Response.Close(); return; }
+                string history = await _bridge.ReadDesktopHistoryAsync().ConfigureAwait(false);
+                byte[] result = Encoding.UTF8.GetBytes(history);
+                context.Response.ContentType = "application/json; charset=utf-8";
+                context.Response.Headers["Cache-Control"] = "no-store";
+                context.Response.ContentLength64 = result.Length;
+                await context.Response.OutputStream.WriteAsync(result, 0, result.Length, _stop.Token).ConfigureAwait(false);
+                context.Response.Close(); return;
+            }
             if (request.HttpMethod == "POST" && request.Url?.AbsolutePath == "/bridge-upload")
             {
                 if (!_session.IsAuthorized(request.RemoteEndPoint.Address, request.Headers["Origin"], request.Headers["X-Miami-Session"])) { context.Response.StatusCode = 403; context.Response.Close(); return; }
