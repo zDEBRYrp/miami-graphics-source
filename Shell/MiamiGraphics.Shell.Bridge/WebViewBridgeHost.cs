@@ -4044,7 +4044,7 @@ internal sealed class WebViewBridgeHost
 	}
 
 	// Call only after the transport has authenticated the sender.
-	internal async Task DispatchTrustedMessageAsync(string raw)
+	internal async Task DispatchTrustedMessageAsync(string raw, Action<string>? reply = null)
 	{
 		string id = null;
 		try
@@ -4079,18 +4079,18 @@ internal sealed class WebViewBridgeHost
 						{
 							GameChangeJournal.Record(request.Command, GameChangeJournal.LabelFromPayload(request.Payload));
 						}
-						Send(new BridgeResponse(id, Ok: true, data, null), request.Command, raw.Length, startedAt);
+						Send(new BridgeResponse(id, Ok: true, data, null), request.Command, raw.Length, startedAt, reply);
 					}
 				}
 			}
 		}
 		catch (Exception ex)
 		{
-			Send(new BridgeResponse(id ?? string.Empty, Ok: false, null, ex.Message), null, 0, 0L);
+			Send(new BridgeResponse(id ?? string.Empty, Ok: false, null, ex.Message), null, 0, 0L, reply);
 		}
 	}
 
-	private void Send(BridgeResponse response, string? command = null, int requestChars = 0, long startedAt = 0L)
+	private void Send(BridgeResponse response, string? command = null, int requestChars = 0, long startedAt = 0L, Action<string>? reply = null)
 	{
 		long timestamp = Stopwatch.GetTimestamp();
 		string text = JsonSerializer.Serialize(response, JsonOptions);
@@ -4098,7 +4098,8 @@ internal sealed class WebViewBridgeHost
 		{
 			BridgeStats.Record(command, requestChars, text.Length, startedAt, timestamp);
 		}
-		PostJsonOnUiThread(text);
+		if (reply != null) reply(text);
+		else PostJsonOnUiThread(text);
 	}
 
 	private static string LogClip(string? s)
