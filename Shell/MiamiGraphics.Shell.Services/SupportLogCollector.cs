@@ -120,8 +120,7 @@ internal static class SupportLogCollector
 			RpfScan rpfScan2;
 			if (tuple.Item1 != null)
 			{
-				rpfScan2 = rpfScan._003CClone_003E_0024();
-				(rpfScan2.TreeLines, rpfScan2.TreeSummary) = tuple;
+				rpfScan2 = rpfScan with { TreeLines = tuple.Item1, TreeSummary = tuple.Item2 };
 			}
 			else
 			{

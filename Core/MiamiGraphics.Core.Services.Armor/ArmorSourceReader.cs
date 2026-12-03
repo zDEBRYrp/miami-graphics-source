@@ -248,12 +248,7 @@ public static class ArmorSourceReader
 					Origin = vanillaVestFiles.YddSource,
 					Letters = vanillaVestFiles.Letters.Select(((string Letter, string YtdName, byte[] Ytd, string Source) l, int i) =>
 					{
-						ArmorSourceLetter armorSourceLetter = new ArmorSourceLetter
-						{
-							Index = i
-						};
-						(armorSourceLetter.Letter, armorSourceLetter.YtdName, armorSourceLetter.Ytd, armorSourceLetter.Origin) = l;
-						return armorSourceLetter;
+						return new ArmorSourceLetter { Index = i, Letter = l.Letter, YtdName = l.YtdName, Ytd = l.Ytd, Origin = l.Source };
 					}).ToList()
 				};
 			}

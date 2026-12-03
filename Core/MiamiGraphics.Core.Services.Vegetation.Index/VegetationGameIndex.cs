@@ -428,14 +428,13 @@ public sealed class VegetationGameIndex
 					Layer = (VegLayer)item.GetProperty("l").GetInt32(),
 					Origin = (item.TryGetProperty("o", out var value) ? (value.GetString() ?? "") : ""),
 					Rank = item.GetProperty("r").GetInt64(),
-					At = item.GetProperty("at").GetInt64()
+					At = item.GetProperty("at").GetInt64(),
+					Size = item.GetProperty("sz").GetInt64(),
+					Resource = item.TryGetProperty("sf", out _),
+					SystemFlags = item.TryGetProperty("sf", out var value3) ? value3.GetUInt32() : 0u,
+					GraphicsFlags = item.TryGetProperty("gf", out var value4) ? value4.GetUInt32() : 0u,
+					ArchiveStamp = item.GetProperty("st").GetString() ?? ""
 				};
-				JsonElement value2 = item.GetProperty("sz");
-				vegSource.Size = value2.GetInt64();
-				vegSource.Resource = item.TryGetProperty("sf", out value2);
-				vegSource.SystemFlags = (item.TryGetProperty("sf", out var value3) ? value3.GetUInt32() : 0u);
-				vegSource.GraphicsFlags = (item.TryGetProperty("gf", out var value4) ? value4.GetUInt32() : 0u);
-				vegSource.ArchiveStamp = item.GetProperty("st").GetString() ?? "";
 				VegSource vegSource2 = vegSource;
 				if (item.TryGetProperty("id", out var value5))
 				{

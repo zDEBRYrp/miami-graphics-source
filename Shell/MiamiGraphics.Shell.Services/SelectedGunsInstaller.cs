@@ -2102,7 +2102,7 @@ public sealed class SelectedGunsInstaller : ISelectedGunsInstaller
 
 	private static void _markUnused()
 	{
-		new Func<string, string>(ComputeFileSha256);
+		_ = new Func<string, string>(ComputeFileSha256);
 	}
 
 	private async Task<bool> TrySeedTemplateFromR2Async(string destPath, CancellationToken ct)

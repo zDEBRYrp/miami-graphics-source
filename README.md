@@ -12,5 +12,3 @@
 dotnet build "Shell/Miami Graphics.csproj" -c Release
 dotnet build "MiamiCore/MiamiCore.csproj" -c Release
 ```
-
-Сборка проходит, но предупреждений пока много. Лаунчер открылся и нашёл GTA, установку и откат модов после восстановления я ещё не проверял. Используй тестовую копию игры, если будешь что-то ставить.

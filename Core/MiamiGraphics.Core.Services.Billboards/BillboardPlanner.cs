@@ -235,12 +235,12 @@ public static class BillboardPlanner
 				List<BbPlanItem> items = bySheet[item7];
 				if (!bbSheet.Big)
 				{
-					Add(FileOf(bbSheet.File, bbSheet.File, bbSheet.At, null), bbSheet, hd: false, items);
+					Add(FileOf(bbSheet.File, bbSheet.File, bbSheet.At, null), bbSheet, false, items);
 				}
 				BbHd hd = bbSheet.Hd;
 				if ((object)hd != null && !hd.Big)
 				{
-					Add(FileOf(hd.File, hd.File, hd.At, null), bbSheet, hd: true, items);
+					Add(FileOf(hd.File, hd.File, hd.At, null), bbSheet, true, items);
 				}
 			}
 		}
@@ -267,7 +267,7 @@ public static class BillboardPlanner
 					BbSheet bbSheet2 = inv.Sheet(item9);
 					if ((object)bbSheet2 != null)
 					{
-						Add(bbPlannedFile, bbSheet2, hd: false, dictionary3[item9]);
+						Add(bbPlannedFile, bbSheet2, false, dictionary3[item9]);
 					}
 				}
 			}

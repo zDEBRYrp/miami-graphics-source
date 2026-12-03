@@ -334,7 +334,6 @@ public static class MappingBoards
 		uint diffuseH = JenkHash.GenHash("diffusesampler");
 		ShaderFX[] shaders = d.ShaderGroup?.Shaders?.data_items ?? Array.Empty<ShaderFX>();
 		DrawableModel[] source = d.DrawableModels?.High ?? Array.Empty<DrawableModel>();
-		_003C_003Ec__DisplayClass9_0 CS_0024_003C_003E8__locals7 = default;
 		foreach (DrawableGeometry item in source.SelectMany((DrawableModel m) => m.Geometries ?? Array.Empty<DrawableGeometry>()))
 		{
 			ShaderParametersBlock shaderParametersBlock = ((item.ShaderID >= shaders.Length) ? null : shaders[item.ShaderID]?.ParametersList);
@@ -346,23 +345,22 @@ public static class MappingBoards
 					flag = true;
 				}
 			}
-			CS_0024_003C_003E8__locals7.vd = item.VertexData;
-			if (!flag || CS_0024_003C_003E8__locals7.vd == null || item.IndexBuffer?.Indices == null || CS_0024_003C_003E8__locals7.vd.Info.GetComponentType(0) != VertexComponentType.Float3)
+			var vd = item.VertexData;
+			if (!flag || vd == null || item.IndexBuffer?.Indices == null || vd.Info.GetComponentType(0) != VertexComponentType.Float3)
 			{
 				continue;
 			}
 			ushort[] idx = item.IndexBuffer.Indices;
 			for (int t = 0; t + 2 < idx.Length; t += 3)
 			{
-				if (idx[t] < CS_0024_003C_003E8__locals7.vd.VertexCount && idx[t + 1] < CS_0024_003C_003E8__locals7.vd.VertexCount && idx[t + 2] < CS_0024_003C_003E8__locals7.vd.VertexCount)
+				if (idx[t] < vd.VertexCount && idx[t + 1] < vd.VertexCount && idx[t + 2] < vd.VertexCount)
 				{
 					yield return (a: P(idx[t]), b: P(idx[t + 1]), c: P(idx[t + 2]));
 				}
 			}
-			CS_0024_003C_003E8__locals7 = default;
 			global::System.Numerics.Vector3 P(int i)
 			{
-				SharpDX.Vector3 vector = CS_0024_003C_003E8__locals7.vd.GetVector3(i, 0);
+				SharpDX.Vector3 vector = vd.GetVector3(i, 0);
 				return new global::System.Numerics.Vector3(vector.X, vector.Y, vector.Z);
 			}
 		}

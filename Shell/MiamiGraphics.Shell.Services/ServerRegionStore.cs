@@ -84,7 +84,7 @@ public static class ServerRegionStore
 			{
 				return false;
 			}
-			return (JsonSerializer.Deserialize<RegionFile>(File.ReadAllText(ConfigFilePath), Json)?.Auto == true) ?? false;
+			return JsonSerializer.Deserialize<RegionFile>(File.ReadAllText(ConfigFilePath), Json)?.Auto == true;
 		}
 		catch
 		{

@@ -33,7 +33,6 @@ public sealed class VegBuildContext
 	public VegBuildContext(VegLooks looks, VegetationInventory inventory, GreenPack? green)
 	{
 		VegetationInventory inventory2 = inventory;
-		base._002Ector();
 		Looks = looks;
 		Inventory = inventory2;
 		Green = green;

@@ -65,24 +65,10 @@ public static class CrosshairPreviewPipeline
 		Output output = new Output
 		{
 			Card = card,
-			Variants = dictionary
+			Variants = dictionary,
+			Notes = list,
+			Kill = crosshairLayers.KillFx?.Frames?.Count > 0
 		};
-		CrosshairLayers.Kill killFx2 = crosshairLayers.KillFx;
-		int kill;
-		if ((object)killFx2 != null)
-		{
-			List<CrosshairLayers.KillFrame> frames = killFx2.Frames;
-			if (frames != null)
-			{
-				kill = ((frames.Count > 0) ? 1 : 0);
-				goto IL_0294;
-			}
-		}
-		kill = 0;
-		goto IL_0294;
-		IL_0294:
-		output.Kill = (byte)kill != 0;
-		output.Notes = list;
 		return output;
 	}
 }

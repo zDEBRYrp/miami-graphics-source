@@ -52,8 +52,7 @@ public static class MinimapRangeService
 			{
 				vehicleTilt2 = null;
 			}
-			request.VehicleTilt = vehicleTilt2;
-			return request;
+			return request with { VehicleTilt = vehicleTilt2 };
 		}
 
 		private static double Clamp(double k)

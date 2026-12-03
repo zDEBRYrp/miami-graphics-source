@@ -2958,15 +2958,13 @@ public static class MappingMall
 				min = new global::System.Numerics.Vector3(valueOrDefault.bbMin.X, valueOrDefault.bbMin.Y, valueOrDefault.bbMin.Z) - new global::System.Numerics.Vector3(0.1f);
 				max = new global::System.Numerics.Vector3(valueOrDefault.bbMax.X, valueOrDefault.bbMax.Y, valueOrDefault.bbMax.Z) + new global::System.Numerics.Vector3(0.1f);
 			}
+			float? num = cBaseArchetypeDef?.lodDist;
 			Placed placed = new Placed
 			{
-				Name = text3,
-				Min = min,
-				Max = max
+				Name = text3, Min = min, Max = max,
+				LodDist = num.HasValue && num.Value > 0f ? num.Value : ArenaBuilder.ModelLodDist(min, max),
+				Txd = cBaseArchetypeDef?.textureDictionary.Hash ?? 0
 			};
-			float? num = cBaseArchetypeDef?.lodDist;
-			placed.LodDist = ((num.HasValue && num.GetValueOrDefault() > 0f) ? cBaseArchetypeDef.Value.lodDist : ArenaBuilder.ModelLodDist(min, max));
-			placed.Txd = cBaseArchetypeDef?.textureDictionary.Hash ?? 0;
 			Placed placed2 = placed;
 			foreach (ArenaEntity item2 in b.Outside.Where((ArenaEntity arenaEntity2) => arenaEntity2.ArchetypeHash == h))
 			{

@@ -37,7 +37,7 @@ public sealed class ArmorClearService
 		}
 		catch (Exception ex)
 		{
-			Report(null, noArmor: false, ex.GetType().Name + ": " + ex.Message);
+			Report(null, noArmor2: false, ex.GetType().Name + ": " + ex.Message);
 			throw;
 		}
 		void Report(ArmorClearResult? r, bool noArmor2, string? error)

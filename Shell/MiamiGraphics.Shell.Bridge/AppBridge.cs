@@ -4226,13 +4226,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 							UpdateMinimapTweakBaseLiveSha(next);
 							await SvoyCommitDraftAsync(ctx.UpdateRpf, (CustomizationDraftDto d) =>
 							{
-								CustomizationDraftDto customizationDraftDto = d._003CClone_003E_0024();
 								MinimapSettingDto minimap = d.Minimap;
-								customizationDraftDto.Minimap = (((object)minimap != null) ? minimap with
-								{
-									RangeRingsMeters = radii
-								} : new MinimapSettingDto(Enabled: true, "#34D399", "#60A5FA", "16:9", "default", null, null, null, null, radii));
-								return customizationDraftDto;
+								return d with { Minimap = minimap != null ? minimap with { RangeRingsMeters = radii } : new MinimapSettingDto(Enabled: true, "#34D399", "#60A5FA", "16:9", "default", null, null, null, null, radii) };
 							});
 						};
 					},
@@ -16050,7 +16045,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			return new
 			{
 				items = items,
-				missing = (_003C_003Ef__AnonymousType52<IReadOnlyList<string>, DateTime>)missing
+				missing = missing
 			};
 		}));
 	}
@@ -16580,15 +16575,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				result2 = "error";
 			}
 			(long, long, long, long)? legacySanitize = trace.LegacySanitize;
-			ReduxTimingRecord reduxTimingRecord = new ReduxTimingRecord
-			{
-				Sanitizer = (flag ? coreReduxResult.Sanitizer : (legacySanitize.HasValue ? "csharp" : "none")),
-				SanitizeMs = (flag ? coreReduxResult.SanitizeMs : (legacySanitize?.Item1 ?? 0)),
-				SanitizeRemoved = (flag ? coreReduxResult.SanitizeRemoved : (legacySanitize?.Item2 ?? 0)),
-				SanitizeShrunk = (flag ? coreReduxResult.SanitizeShrunk : (legacySanitize?.Item3 ?? 0)),
-				SanitizePacks = (flag ? coreReduxResult.SanitizePacks : (legacySanitize?.Item4 ?? 0)),
-				SanitizeRefused = coreReduxResult?.SanitizeRefused
-			};
+
 			string path;
 			if (!flag)
 			{
@@ -16602,30 +16589,39 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			path = "core";
 			goto IL_01f2;
 			IL_01f2:
-			reduxTimingRecord.Path = path;
-			reduxTimingRecord.Result = result2;
-			reduxTimingRecord.Reason = (flag ? null : coreReduxResult?.ReasonKey);
-			reduxTimingRecord.ReduxId = trace.ReduxId;
-			reduxTimingRecord.ReduxBytes = trace.PatchBytes;
-			reduxTimingRecord.TotalMs = trace.Clock.TotalMs;
-			reduxTimingRecord.WaitMs = trace.Clock.WaitMs;
-			reduxTimingRecord.Stages = trace.Clock.Stages;
-			reduxTimingRecord.Substages = trace.Clock.Substages;
-			reduxTimingRecord.PatchSource = trace.PatchSource;
-			reduxTimingRecord.PatchSet = trace.PatchSet;
-			reduxTimingRecord.CleanReason = trace.CleanReason;
-			reduxTimingRecord.CleanDetail = trace.CleanDetail;
-			reduxTimingRecord.CleanRules = trace.CleanRules;
-			reduxTimingRecord.TracerPath = trace.TracerPath;
-			reduxTimingRecord.TracerReason = trace.TracerReason;
-			reduxTimingRecord.TracerDetail = trace.TracerDetail;
-			reduxTimingRecord.CoreMode = coreReduxResult?.Mode;
-			reduxTimingRecord.CoreMs = coreReduxResult?.CoreMs ?? 0;
-			reduxTimingRecord.CorePhases = coreReduxResult?.Phases ?? Array.Empty<KeyValuePair<string, long>>();
-			reduxTimingRecord.RpfBytesAfter = trace.RpfBytesAfter;
-			reduxTimingRecord.MgVersion = SafeAppVersion();
-			reduxTimingRecord.CoreVersion = coreReduxResult?.CoreVersion ?? "";
-			reduxTimingRecord.Parts = parts ?? Array.Empty<ReduxTimingPart>();
+			ReduxTimingRecord reduxTimingRecord = new ReduxTimingRecord
+			{
+				Sanitizer = (flag ? coreReduxResult.Sanitizer : (legacySanitize.HasValue ? "csharp" : "none")),
+				SanitizeMs = (flag ? coreReduxResult.SanitizeMs : (legacySanitize?.Item1 ?? 0)),
+				SanitizeRemoved = (flag ? coreReduxResult.SanitizeRemoved : (legacySanitize?.Item2 ?? 0)),
+				SanitizeShrunk = (flag ? coreReduxResult.SanitizeShrunk : (legacySanitize?.Item3 ?? 0)),
+				SanitizePacks = (flag ? coreReduxResult.SanitizePacks : (legacySanitize?.Item4 ?? 0)),
+				SanitizeRefused = coreReduxResult?.SanitizeRefused,
+				Path = path,
+				Result = result2,
+				Reason = (flag ? null : coreReduxResult?.ReasonKey),
+				ReduxId = trace.ReduxId,
+				ReduxBytes = trace.PatchBytes,
+				TotalMs = trace.Clock.TotalMs,
+				WaitMs = trace.Clock.WaitMs,
+				Stages = trace.Clock.Stages,
+				Substages = trace.Clock.Substages,
+				PatchSource = trace.PatchSource,
+				PatchSet = trace.PatchSet,
+				CleanReason = trace.CleanReason,
+				CleanDetail = trace.CleanDetail,
+				CleanRules = trace.CleanRules,
+				TracerPath = trace.TracerPath,
+				TracerReason = trace.TracerReason,
+				TracerDetail = trace.TracerDetail,
+				CoreMode = coreReduxResult?.Mode,
+				CoreMs = coreReduxResult?.CoreMs ?? 0,
+				CorePhases = coreReduxResult?.Phases ?? Array.Empty<KeyValuePair<string, long>>(),
+				RpfBytesAfter = trace.RpfBytesAfter,
+				MgVersion = SafeAppVersion(),
+				CoreVersion = coreReduxResult?.CoreVersion ?? "",
+				Parts = parts ?? Array.Empty<ReduxTimingPart>()
+			};
 			ReduxTimingLog.Write(reduxTimingRecord, (string line) =>
 			{
 				SessionLog.Info("core", line);
@@ -21961,9 +21957,6 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				InjectResultDto result;
 				try
 				{
-					int num;
-					_ = num - 12;
-					_ = 2;
 					try
 					{
 						try
@@ -39032,7 +39025,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			{
 				reduxOptOff = d.ReduxOptOff;
 			}
-			customizationDraftDto.ReduxOptOff = reduxOptOff;
+			customizationDraftDto = customizationDraftDto with { ReduxOptOff = reduxOptOff };
 			CustomizationDraftDto customizationDraftDto2 = customizationDraftDto;
 			if (!valueOrDefault.Item1 && !valueOrDefault.Item2)
 			{
@@ -64689,9 +64682,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			orderby x.s.InstalledAt ?? DateTime.MinValue
 			select x).Select(((ArenaPlaceSpec p, ArenaStateFile s) x) =>
 		{
-			MajesticEntry majesticEntry = new MajesticEntry();
-			(majesticEntry.Sp, _) = x;
-			return majesticEntry;
+			return new MajesticEntry { Sp = x.p };
 		}).ToList();
 	}
 
@@ -68082,10 +68073,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				JsonElement valueOrDefault = jsonElement.GetValueOrDefault();
 				if (valueOrDefault.ValueKind == JsonValueKind.Object && valueOrDefault.TryGetProperty("assetsZip", out var _))
 				{
-					MappingWorkDto mappingWorkDto2 = mappingWorkDto._003CClone_003E_0024();
-					MappingWorkDto mappingWorkDto3 = mappingWorkDto2;
-					mappingWorkDto3.Recipe = await InflateAssetsZipAsync(valueOrDefault);
-					mappingWorkDto = mappingWorkDto2;
+					mappingWorkDto = mappingWorkDto with { Recipe = await InflateAssetsZipAsync(valueOrDefault) };
 				}
 			}
 			return mappingWorkDto;
@@ -70275,10 +70263,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						MinimapHudShotDto minimapHudShotDto = JsonSerializer.Deserialize<MinimapHudShotDto>(await File.ReadAllTextAsync(meta), _markerJson);
 						if ((object)minimapHudShotDto != null)
 						{
-							MinimapHudShotDto minimapHudShotDto2 = minimapHudShotDto._003CClone_003E_0024();
-							MinimapHudShotDto minimapHudShotDto3 = minimapHudShotDto2;
-							minimapHudShotDto3.Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(png));
-							dto = minimapHudShotDto2;
+							dto = minimapHudShotDto with { Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(png)) };
 						}
 					}
 					catch (Exception)
@@ -70460,27 +70445,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						MinimapBaseHudDto m = JsonSerializer.Deserialize<MinimapBaseHudDto>(await File.ReadAllTextAsync(meta), _markerJson);
 						if ((object)m?.Small != null)
 						{
-							MinimapBaseHudDto minimapBaseHudDto = m._003CClone_003E_0024();
-							MinimapBaseHudDto minimapBaseHudDto2 = minimapBaseHudDto;
-							MinimapHudShotDto minimapHudShotDto = m.Small._003CClone_003E_0024();
-							MinimapHudShotDto minimapHudShotDto2 = minimapHudShotDto;
-							minimapHudShotDto2.Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(pngS));
-							minimapBaseHudDto2.Small = minimapHudShotDto;
-							MinimapBaseHudDto minimapBaseHudDto3 = minimapBaseHudDto;
-							MinimapHudShotDto big;
-							if ((object)m.Big != null && File.Exists(pngB))
-							{
-								MinimapHudShotDto minimapHudShotDto3 = m.Big._003CClone_003E_0024();
-								MinimapHudShotDto minimapHudShotDto4 = minimapHudShotDto3;
-								minimapHudShotDto4.Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(pngB));
-								big = minimapHudShotDto3;
-							}
-							else
-							{
-								big = null;
-							}
-							minimapBaseHudDto3.Big = big;
-							dto = minimapBaseHudDto;
+							MinimapHudShotDto small = m.Small with { Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(pngS)) };
+							MinimapHudShotDto big = m.Big != null && File.Exists(pngB) ? m.Big with { Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(pngB)) } : null;
+							dto = m with { Small = small, Big = big };
 						}
 					}
 					catch (Exception)
@@ -71034,7 +71001,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 		markersToolState.Copies = list4;
 		markersToolState.WorldCopies = list5;
-		markersToolState.Settings = settings?._003CClone_003E_0024();
+		markersToolState.Settings = settings is null ? null : settings with { };
 		SaveMarkersTool(markersToolState);
 		if (num > 0 && text != null)
 		{
@@ -83279,9 +83246,6 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				InjectResultDto result;
 				try
 				{
-					int num3;
-					_ = num3 - 7;
-					_ = 2;
 					try
 					{
 						InjectResultDto written;

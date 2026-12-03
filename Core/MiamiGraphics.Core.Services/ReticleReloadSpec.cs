@@ -12,31 +12,16 @@ public sealed record ReticleReloadSpec(bool Enabled = false, string? Kind = "rin
 
 	public ReticleReloadSpec Clamped()
 	{
-		ReticleReloadSpec reticleReloadSpec = this with
+		return this with
 		{
-			Kind = ReticleReloadKind.Normalize(Kind)
+			Kind = ReticleReloadKind.Normalize(Kind),
+			Segments = Segments is 4 or 6 or 8 or 12 ? Segments : 0,
+			Size = Math.Clamp(ReticleAnimSpec.Fin(Size), 6.0, 80.0),
+			Thickness = Math.Clamp(ReticleAnimSpec.Fin(Thickness), 1.0, 10.0),
+			TrackOpacity = Math.Clamp(TrackOpacity, 0, 100),
+			OffsetY = Math.Clamp(ReticleAnimSpec.Fin(OffsetY), -80.0, 80.0),
+			OffsetX = Math.Clamp(ReticleAnimSpec.Fin(OffsetX), -80.0, 80.0),
+			Times = Times?.Where(kv => kv.Key.Length > 0 && kv.Key.All(c => char.IsAsciiDigit(c) || c == '-')).ToDictionary(kv => kv.Key, kv => Math.Clamp(kv.Value, 300, 8000))
 		};
-		ReticleReloadSpec reticleReloadSpec2 = reticleReloadSpec;
-		bool flag;
-		switch (Segments)
-		{
-		case 4:
-		case 6:
-		case 8:
-		case 12:
-			flag = true;
-			break;
-		default:
-			flag = false;
-			break;
-		}
-		reticleReloadSpec2.Segments = (flag ? Segments : 0);
-		reticleReloadSpec.Size = Math.Clamp(ReticleAnimSpec.Fin(Size), 6.0, 80.0);
-		reticleReloadSpec.Thickness = Math.Clamp(ReticleAnimSpec.Fin(Thickness), 1.0, 10.0);
-		reticleReloadSpec.TrackOpacity = Math.Clamp(TrackOpacity, 0, 100);
-		reticleReloadSpec.OffsetY = Math.Clamp(ReticleAnimSpec.Fin(OffsetY), -80.0, 80.0);
-		reticleReloadSpec.OffsetX = Math.Clamp(ReticleAnimSpec.Fin(OffsetX), -80.0, 80.0);
-		reticleReloadSpec.Times = Times?.Where((KeyValuePair<string, int> kv) => kv.Key.Length > 0 && kv.Key.All((char c) => char.IsAsciiDigit(c) || c == '-')).ToDictionary((KeyValuePair<string, int> kv) => kv.Key, (KeyValuePair<string, int> kv) => Math.Clamp(kv.Value, 300, 8000));
-		return reticleReloadSpec;
 	}
 }

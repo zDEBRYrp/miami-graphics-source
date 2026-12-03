@@ -1044,10 +1044,7 @@ public static class ArmorWorks
 		{
 			return null;
 		}
-		byte* ptr = stackalloc byte[8];
-		// IL cpblk instruction
-		Unsafe.CopyBlockUnaligned(ptr, ref _003CPrivateImplementationDetails_003E._4C4B6A3BE1314AB86138BEF4314DDE022E600960D8689A2C8F8631802D20DAB6, 8);
-		ReadOnlySpan<byte> other = new Span<byte>(ptr, 8);
+		ReadOnlySpan<byte> other = new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 };
 		if (!png.AsSpan(0, 8).SequenceEqual(other) || png[12] != 73 || png[13] != 72 || png[14] != 68 || png[15] != 82)
 		{
 			return null;
