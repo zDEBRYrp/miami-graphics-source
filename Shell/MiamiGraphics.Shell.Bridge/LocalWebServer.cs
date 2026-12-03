@@ -59,6 +59,21 @@ internal sealed class LocalWebServer : IDisposable
                 await RunSocketAsync(socket).ConfigureAwait(false);
                 return;
             }
+            if (request.HttpMethod == "GET" && request.Url?.AbsolutePath.StartsWith("/bridge-assets/bigmap3d/", StringComparison.Ordinal) == true)
+            {
+                string origin = request.Headers["Origin"] ?? $"http://127.0.0.1:{_session.Port}";
+                if (!_session.IsAuthorized(request.RemoteEndPoint.Address, origin, request.Headers["X-Miami-Session"])) { context.Response.StatusCode = 403; context.Response.Close(); return; }
+                string name = Uri.UnescapeDataString(request.Url.AbsolutePath.Substring("/bridge-assets/bigmap3d/".Length));
+                if (name != Path.GetFileName(name) || !name.EndsWith(".glb", StringComparison.OrdinalIgnoreCase)) { context.Response.StatusCode = 404; context.Response.Close(); return; }
+                string asset = Path.Combine(AppBridge.BigMap3dDir, name);
+                if (!File.Exists(asset)) { context.Response.StatusCode = 404; context.Response.Close(); return; }
+                context.Response.ContentType = "model/gltf-binary";
+                context.Response.Headers["Cache-Control"] = "private, no-store";
+                using var assetStream = File.OpenRead(asset);
+                context.Response.ContentLength64 = assetStream.Length;
+                await assetStream.CopyToAsync(context.Response.OutputStream, 81920, _stop.Token).ConfigureAwait(false);
+                context.Response.Close(); return;
+            }
             if (request.HttpMethod != "GET" && request.HttpMethod != "HEAD") { context.Response.StatusCode = 405; context.Response.Close(); return; }
             string relative = Uri.UnescapeDataString(request.Url?.AbsolutePath ?? "/").TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
             if (relative.Length == 0) relative = "index.html";

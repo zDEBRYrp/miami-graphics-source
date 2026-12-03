@@ -5,6 +5,16 @@
   if (!match || location.protocol !== 'http:' || location.hostname !== '127.0.0.1') return;
   const secret = match[1];
   history.replaceState(null, '', location.pathname + location.search);
+  const nativeFetch = window.fetch.bind(window);
+  window.fetch = (input, options) => {
+    const url = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input);
+    const prefix = 'https://bigmap3d.huntergraphics.local/';
+    if (!url.startsWith(prefix)) return nativeFetch(input, options);
+    const headers = new Headers(input instanceof Request ? input.headers : undefined);
+    if (options && options.headers) new Headers(options.headers).forEach((value, key) => headers.set(key, value));
+    headers.set('X-Miami-Session', secret);
+    return nativeFetch(`/bridge-assets/bigmap3d/${url.slice(prefix.length)}`, { ...options, headers });
+  };
   const listeners = new Set();
   const pending = [];
   const socket = new WebSocket(`ws://${location.host}/bridge`, `miami-${secret}`);
