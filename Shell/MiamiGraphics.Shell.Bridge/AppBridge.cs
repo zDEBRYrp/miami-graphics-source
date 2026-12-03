@@ -2657,6 +2657,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private static readonly SemaphoreSlim _bigMap3dGate;
 
+	private static readonly ConcurrentDictionary<string, (string FileName, DateTime CheckedAtUtc)> _bigMapPreviewHotCache = new(StringComparer.Ordinal);
+
 	private const string CustomBigMapIdPrefix = "custom:";
 
 	private const string UserMapIdPrefix = "user:";
@@ -40672,6 +40674,12 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	public async Task<string?> BigMapPreviewGlbAsync(string id)
 	{
+		if (!string.IsNullOrWhiteSpace(id) && _bigMapPreviewHotCache.TryGetValue(id, out var cached) &&
+			DateTime.UtcNow - cached.CheckedAtUtc < TimeSpan.FromMinutes(2) &&
+			File.Exists(Path.Combine(BigMap3dDir, cached.FileName)))
+		{
+			return "https://bigmap3d.huntergraphics.local/" + cached.FileName;
+		}
 		string pretty = Loc.T("progress.display.map3dModel");
 		await _bigMap3dGate.WaitAsync();
 		try
@@ -40705,6 +40713,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				File.Move(tmp, glbPath, overwrite: true);
 				EmitInstallProgress("bigmap3d", pretty, "done", 100, null, Loc.T("progress.map.model3dReady"));
 			}
+			_bigMapPreviewHotCache[id] = (fileName, DateTime.UtcNow);
 			return "https://bigmap3d.huntergraphics.local/" + fileName;
 		}
 		catch (Exception ex)
