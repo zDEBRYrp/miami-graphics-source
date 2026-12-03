@@ -1309,7 +1309,7 @@ public sealed class SvoyLayerView : IDisposable
 				});
 				continue;
 			}
-			string value = new string(op.Name.Select((char ch) => (!Path.GetInvalidFileNameChars().Contains(ch)) ? ch : '_').ToArray());
+			string value = new string(op.Name.Select((char ch) => (!Enumerable.Contains(Path.GetInvalidFileNameChars(), ch)) ? ch : '_').ToArray());
 			string text = Path.Combine(dir, $"{num++:D4}_{value}");
 			File.WriteAllBytes(text, op.Bytes);
 			list.Add(new Dictionary<string, object>

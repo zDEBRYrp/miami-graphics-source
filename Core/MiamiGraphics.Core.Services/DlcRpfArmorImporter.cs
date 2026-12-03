@@ -570,6 +570,6 @@ public static class DlcRpfArmorImporter
 			return "candidate";
 		}
 		char[] invalid = Path.GetInvalidFileNameChars();
-		return new string(s.Select((char c) => (!invalid.Contains(c) && c != '/' && c != '\\') ? c : '_').ToArray());
+		return new string(s.Select((char c) => (!Enumerable.Contains(invalid, c) && c != '/' && c != '\\') ? c : '_').ToArray());
 	}
 }

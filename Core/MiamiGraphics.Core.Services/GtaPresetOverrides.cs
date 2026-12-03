@@ -277,7 +277,7 @@ public static class GtaPresetOverrides
 			}
 			if (rule.Allowed != null)
 			{
-				if (!rule.Allowed.Contains(result2))
+				if (!Enumerable.Contains(rule.Allowed, result2))
 				{
 					return null;
 				}

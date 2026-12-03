@@ -26,6 +26,8 @@ public static class ClothingCombo
 		public byte[] DiffusePng { get; set; }
 
 		public List<string> Warnings { get; } = new List<string>();
+
+		public List<string> Notes { get; } = new List<string>();
 	}
 
 	private sealed class Cell
@@ -40,16 +42,51 @@ public static class ClothingCombo
 
 		public byte[] Spec;
 
+		public int Full;
+
+		public int Tile;
+
 		public int W;
 
 		public int X0;
 
+		public float Span = 1f;
+
+		public float Scale = 1f;
+
 		public ShaderFX Merged;
+	}
+
+	private sealed class UvPlan
+	{
+		public VertexComponentType Type;
+
+		public Vector2[] Uv;
+
+		public float[] U;
+
+		public float Span;
+
+		public float MinU;
+
+		public float MaxU;
+
+		public int Moved;
 	}
 
 	private const int TexCoord0 = 6;
 
 	private const int Pad = 8;
+
+	private const float UvEps = 0.002f;
+
+	private const float MaxRepeatFull = 4f;
+
+	private const float MaxRepeat = 16f;
+
+	private const int MinTile = 16;
+
+	private const int MaxAtlasW = 8192;
 
 	public static Result Merge(IReadOnlyList<Part> parts, int maxHeight = 1024)
 	{
@@ -65,7 +102,7 @@ public static class ClothingCombo
 			return yddFile;
 		}).ToList();
 		List<Drawable> list2 = list.Select((YddFile y, int index2) => y.Drawables?.FirstOrDefault() ?? throw new InvalidOperationException("в модели «" + parts[index2].Label + "» нет drawable")).ToList();
-		foreach (var (drawable, index) in list2.Select((Drawable d, int item7) => (d: d, i: item7)))
+		foreach (var (drawable, index) in list2.Select((Drawable d, int item9) => (d: d, i: item9)))
 		{
 			if ((drawable.DrawableModels?.High ?? Array.Empty<DrawableModel>()).Length == 0)
 			{
@@ -78,133 +115,174 @@ public static class ClothingCombo
 		}
 		List<(byte[], int, int)> list3 = parts.Select((Part p, int index2) => DecodeDiffuse(p.DiffuseYtd, parts[index2].Label)).ToList();
 		int num = Math.Min(maxHeight, list3.Max(((byte[] Bgra, int W, int H) t) => t.H));
-		List<Cell> list4 = new List<Cell>();
+		List<Cell> cells = new List<Cell>();
 		for (int num2 = 0; num2 < list2.Count; num2++)
 		{
-			List<ShaderFX> list5 = (from drawableGeometry in list2[num2].DrawableModels.High.SelectMany((DrawableModel m) => m.Geometries ?? Array.Empty<DrawableGeometry>())
+			List<ShaderFX> list4 = (from drawableGeometry in list2[num2].DrawableModels.High.SelectMany((DrawableModel m) => m.Geometries ?? Array.Empty<DrawableGeometry>())
 				select drawableGeometry.Shader into s
 				where s != null
 				select s).Distinct().ToList();
 			(byte[], int, int) tuple2 = list3[num2];
-			byte[] item = tuple2.Item1;
-			int item2 = tuple2.Item2;
-			int item3 = tuple2.Item3;
-			int num3 = Math.Max(16, (int)Math.Round((double)item2 * (double)num / (double)item3));
-			foreach (ShaderFX item7 in list5)
+			int item = tuple2.Item2;
+			int item2 = tuple2.Item3;
+			int full = Math.Max(16, (int)Math.Round((double)item * (double)num / (double)item2));
+			foreach (ShaderFX item9 in list4)
 			{
-				Cell cell = new Cell
+				cells.Add(new Cell
 				{
 					Part = num2,
-					Shader = item7,
-					W = num3
-				};
-				cell.Diffuse = Resize(item, item2, item3, num3, num);
-				cell.Normal = EmbeddedResized(item7, "bumpsampler", num3, num) ?? Fill(num3, num, 128, 128, byte.MaxValue, byte.MaxValue);
-				cell.Spec = EmbeddedResized(item7, "specsampler", num3, num) ?? Fill(num3, num, 0, 0, 0, byte.MaxValue);
-				list4.Add(cell);
+					Shader = item9,
+					Full = full
+				});
 			}
 		}
-		int num4 = 0;
-		foreach (Cell item8 in list4)
-		{
-			item8.X0 = num4;
-			num4 += item8.W + 16;
-		}
-		int num5 = (num4 + 3) / 4 * 4;
-		if (num5 > 8192)
-		{
-			throw new InvalidOperationException("слишком много частей для одной текстуры");
-		}
-		byte[] array = new byte[num5 * num * 4];
-		byte[] array2 = Fill(num5, num, 128, 128, byte.MaxValue, byte.MaxValue);
-		byte[] array3 = Fill(num5, num, 0, 0, 0, byte.MaxValue);
-		foreach (Cell item9 in list4)
-		{
-			Blit(item9.Diffuse, item9.W, num, array, num5, item9.X0);
-			Blit(item9.Normal, item9.W, num, array2, num5, item9.X0);
-			Blit(item9.Spec, item9.W, num, array3, num5, item9.X0);
-		}
-		Drawable drawable2 = list2[0];
-		Texture texture = MakeTexture("miami_combo_normal", array2, num5, num, drawable2);
-		Texture texture2 = MakeTexture("miami_combo_spec", array3, num5, num, drawable2);
-		TextureDictionary textureDictionary = new TextureDictionary();
-		textureDictionary.BuildFromTextureList(new List<Texture> { texture, texture2 });
-		List<ShaderFX> list6 = new List<ShaderFX>();
-		foreach (Cell item10 in list4)
-		{
-			item10.Merged = CloneShader(item10.Shader, texture, texture2);
-			list6.Add(item10.Merged);
-		}
-		Dictionary<bool, (DrawableModel, List<DrawableGeometry>, List<ushort>)> dictionary = new Dictionary<bool, (DrawableModel, List<DrawableGeometry>, List<ushort>)>();
-		HashSet<VertexData> hashSet = new HashSet<VertexData>();
+		Dictionary<VertexData, UvPlan> dictionary = new Dictionary<VertexData, UvPlan>();
 		for (int i = 0; i < list2.Count; i++)
 		{
-			DrawableModel[] high = list2[i].DrawableModels.High;
+			foreach (DrawableGeometry g in list2[i].DrawableModels.High.SelectMany((DrawableModel m) => m.Geometries ?? Array.Empty<DrawableGeometry>()))
+			{
+				if (g.VertexData == null || dictionary.ContainsKey(g.VertexData))
+				{
+					continue;
+				}
+				UvPlan uvPlan = (dictionary[g.VertexData] = PlanUv(g));
+				UvPlan uvPlan3 = uvPlan;
+				if (uvPlan3 != null)
+				{
+					Cell cell = cells.First((Cell c) => c.Part == i && c.Shader == g.Shader);
+					cell.Span = Math.Max(cell.Span, uvPlan3.Span);
+					if (!(uvPlan3.MaxU - (float)Math.Floor(uvPlan3.MinU) <= 1.002f))
+					{
+						result.Notes.Add((uvPlan3.Span <= 1.002f) ? $"{parts[i].Label}: развёртка u {uvPlan3.MinU:0.00}..{uvPlan3.MaxU:0.00} - острова сдвинуты на целое ({uvPlan3.Moved}), повтор текстуры сохранён" : $"{parts[i].Label}: развёртка u {uvPlan3.MinU:0.00}..{uvPlan3.MaxU:0.00} - остров переходит край текстуры, повтор запечён в клетку ({uvPlan3.Span:0.00})");
+					}
+				}
+			}
+		}
+		foreach (Cell item10 in cells)
+		{
+			SizeCell(item10, parts[item10.Part].Label, result);
+		}
+		while (AtlasWidth() > 8192)
+		{
+			Cell cell2 = (from c in cells
+				where c.Span > 1f && c.Tile > 16
+				orderby c.W descending
+				select c).FirstOrDefault() ?? throw new InvalidOperationException("слишком много частей для одной текстуры");
+			cell2.Tile = Math.Max(16, cell2.Tile / 2);
+			cell2.W = (int)Math.Ceiling(cell2.Span * (float)cell2.Tile);
+		}
+		foreach (Cell item11 in cells.Where((Cell c) => c.Tile < c.Full))
+		{
+			result.Warnings.Add($"{parts[item11.Part].Label}: повтор текстуры ({item11.Span:0.00}) - копии в клетке мельче в {(double)item11.Full / (double)item11.Tile:0.0} раза");
+		}
+		foreach (Cell item12 in cells)
+		{
+			(byte[], int, int) tuple3 = list3[item12.Part];
+			byte[] item3 = tuple3.Item1;
+			int item4 = tuple3.Item2;
+			int item5 = tuple3.Item3;
+			item12.Diffuse = Resize(item3, item4, item5, item12.Tile, num);
+			item12.Normal = EmbeddedResized(item12.Shader, "bumpsampler", item12.Tile, num) ?? Fill(item12.Tile, num, 128, 128, byte.MaxValue, byte.MaxValue);
+			item12.Spec = EmbeddedResized(item12.Shader, "specsampler", item12.Tile, num) ?? Fill(item12.Tile, num, 0, 0, 0, byte.MaxValue);
+		}
+		int num3 = 0;
+		foreach (Cell item13 in cells)
+		{
+			item13.X0 = num3;
+			num3 += item13.W + 16;
+		}
+		int num4 = (num3 + 3) / 4 * 4;
+		byte[] array = new byte[num4 * num * 4];
+		byte[] array2 = Fill(num4, num, 128, 128, byte.MaxValue, byte.MaxValue);
+		byte[] array3 = Fill(num4, num, 0, 0, 0, byte.MaxValue);
+		foreach (Cell item14 in cells)
+		{
+			Blit(item14.Diffuse, item14.Tile, num, array, num4, item14.X0, item14.W);
+			Blit(item14.Normal, item14.Tile, num, array2, num4, item14.X0, item14.W);
+			Blit(item14.Spec, item14.Tile, num, array3, num4, item14.X0, item14.W);
+		}
+		result.Notes.Add($"атлас {num4}x{num}, клеток {cells.Count}" + (cells.Any((Cell c) => c.Span > 1f) ? $", с повтором {cells.Count((Cell c) => c.Span > 1f)}" : ""));
+		Drawable drawable2 = list2[0];
+		Texture texture = MakeTexture("miami_combo_normal", array2, num4, num, drawable2);
+		Texture texture2 = MakeTexture("miami_combo_spec", array3, num4, num, drawable2);
+		TextureDictionary textureDictionary = new TextureDictionary();
+		textureDictionary.BuildFromTextureList(new List<Texture> { texture, texture2 });
+		List<ShaderFX> list5 = new List<ShaderFX>();
+		foreach (Cell item15 in cells)
+		{
+			item15.Merged = CloneShader(item15.Shader, texture, texture2);
+			list5.Add(item15.Merged);
+		}
+		Dictionary<bool, (DrawableModel, List<DrawableGeometry>, List<ushort>)> dictionary2 = new Dictionary<bool, (DrawableModel, List<DrawableGeometry>, List<ushort>)>();
+		HashSet<VertexData> hashSet = new HashSet<VertexData>();
+		for (int i2 = 0; i2 < list2.Count; i2++)
+		{
+			DrawableModel[] high = list2[i2].DrawableModels.High;
 			foreach (DrawableModel drawableModel in high)
 			{
 				bool key = drawableModel.HasSkin != 0;
-				if (!dictionary.TryGetValue(key, out var value))
+				if (!dictionary2.TryGetValue(key, out var value))
 				{
-					value = (dictionary[key] = (drawableModel, new List<DrawableGeometry>(), new List<ushort>()));
+					value = (dictionary2[key] = (drawableModel, new List<DrawableGeometry>(), new List<ushort>()));
 				}
-				List<DrawableGeometry> item4 = value.Item2;
-				List<ushort> item5 = value.Item3;
+				List<DrawableGeometry> item6 = value.Item2;
+				List<ushort> item7 = value.Item3;
 				DrawableGeometry[] array4 = drawableModel.Geometries ?? Array.Empty<DrawableGeometry>();
-				foreach (DrawableGeometry g in array4)
+				foreach (DrawableGeometry g2 in array4)
 				{
-					Cell cell2 = list4.First((Cell c) => c.Part == i && c.Shader == g.Shader);
-					int num8 = list4.IndexOf(cell2);
-					if (g.VertexData != null && hashSet.Add(g.VertexData))
+					Cell cell3 = cells.First((Cell c) => c.Part == i2 && c.Shader == g2.Shader);
+					int num7 = cells.IndexOf(cell3);
+					if (g2.VertexData != null && hashSet.Add(g2.VertexData))
 					{
-						string text = RemapUv(g.VertexData, cell2.X0 + 8, cell2.W, num5);
+						string text = RemapUv(g2.VertexData, dictionary[g2.VertexData], cell3, num4);
 						if (text != null)
 						{
-							result.Warnings.Add(parts[i].Label + ": " + text);
+							result.Warnings.Add(parts[i2].Label + ": " + text);
 						}
 					}
-					g.Shader = cell2.Merged;
-					g.ShaderID = (ushort)num8;
-					item4.Add(g);
-					item5.Add((ushort)num8);
+					g2.Shader = cell3.Merged;
+					g2.ShaderID = (ushort)num7;
+					item6.Add(g2);
+					item7.Add((ushort)num7);
 				}
 			}
 		}
-		List<DrawableModel> list7 = new List<DrawableModel>();
+		List<DrawableModel> list6 = new List<DrawableModel>();
 		bool[] array5 = new bool[2] { false, true };
 		ushort geometriesCount;
 		foreach (bool key2 in array5)
 		{
-			if (dictionary.TryGetValue(key2, out var value2) && value2.Item2.Count != 0)
+			if (dictionary2.TryGetValue(key2, out var value2) && value2.Item2.Count != 0)
 			{
-				DrawableModel item6 = value2.Item1;
-				item6.Geometries = value2.Item2.ToArray();
-				ushort num9 = (item6.GeometriesCount3 = (ushort)value2.Item2.Count);
-				geometriesCount = (item6.GeometriesCount2 = num9);
-				item6.GeometriesCount1 = geometriesCount;
-				item6.ShaderMapping = value2.Item3.ToArray();
-				RebuildBounds(item6);
-				list7.Add(item6);
+				DrawableModel item8 = value2.Item1;
+				item8.Geometries = value2.Item2.ToArray();
+				ushort num8 = (item8.GeometriesCount3 = (ushort)value2.Item2.Count);
+				geometriesCount = (item8.GeometriesCount2 = num8);
+				item8.GeometriesCount1 = geometriesCount;
+				item8.ShaderMapping = value2.Item3.ToArray();
+				RebuildBounds(item8);
+				list6.Add(item8);
 			}
 		}
-		drawable2.DrawableModels.High = list7.ToArray();
+		drawable2.DrawableModels.High = list6.ToArray();
 		drawable2.DrawableModels.Med = null;
 		drawable2.DrawableModels.Low = null;
 		drawable2.DrawableModels.VLow = null;
 		drawable2.LodDistHigh = Math.Max(drawable2.LodDistHigh, 9998f);
-		float num12 = (drawable2.LodDistVlow = 0f);
-		float lodDistMed = (drawable2.LodDistLow = num12);
+		float num11 = (drawable2.LodDistVlow = 0f);
+		float lodDistMed = (drawable2.LodDistLow = num11);
 		drawable2.LodDistMed = lodDistMed;
-		drawable2.ShaderGroup.Shaders.data_items = list6.ToArray();
+		drawable2.ShaderGroup.Shaders.data_items = list5.ToArray();
 		ShaderGroup shaderGroup = drawable2.ShaderGroup;
-		geometriesCount = (drawable2.ShaderGroup.ShadersCount2 = (ushort)list6.Count);
+		geometriesCount = (drawable2.ShaderGroup.ShadersCount2 = (ushort)list5.Count);
 		shaderGroup.ShadersCount1 = geometriesCount;
 		drawable2.ShaderGroup.TextureDictionary = textureDictionary;
 		Vector3 vector = new Vector3(float.MaxValue);
 		Vector3 vector2 = new Vector3(float.MinValue);
-		foreach (Drawable item11 in list2)
+		foreach (Drawable item16 in list2)
 		{
-			vector = Vector3.Min(vector, item11.BoundingBoxMin);
-			vector2 = Vector3.Max(vector2, item11.BoundingBoxMax);
+			vector = Vector3.Min(vector, item16.BoundingBoxMin);
+			vector2 = Vector3.Max(vector2, item16.BoundingBoxMax);
 		}
 		drawable2.BoundingBoxMin = vector;
 		drawable2.BoundingBoxMax = vector2;
@@ -214,15 +292,21 @@ public static class ClothingCombo
 		drawable2.BuildVertexDecls();
 		drawable2.BuildRenderMasks();
 		result.Ydd = list[0].Save();
-		using MagickImage magickImage = new MagickImage(array, new MagickReadSettings
+		using (MagickImage magickImage = new MagickImage(array, new MagickReadSettings
 		{
-			Width = (uint)num5,
+			Width = (uint)num4,
 			Height = (uint)num,
 			Format = MagickFormat.Bgra,
 			Depth = 8u
-		});
-		result.DiffusePng = magickImage.ToByteArray(MagickFormat.Png32);
-		return result;
+		}))
+		{
+			result.DiffusePng = magickImage.ToByteArray(MagickFormat.Png32);
+			return result;
+		}
+		int AtlasWidth()
+		{
+			return (cells.Sum((Cell c) => c.W + 16) + 3) / 4 * 4;
+		}
 	}
 
 	internal static (byte[] Bgra, int W, int H) DecodeDiffuse(byte[] ytdBytes, string label)
@@ -321,14 +405,14 @@ public static class ClothingCombo
 		return array;
 	}
 
-	private static void Blit(byte[] src, int w, int h, byte[] dst, int dw, int x0)
+	private static void Blit(byte[] src, int tile, int h, byte[] dst, int dw, int x0, int cellW)
 	{
 		for (int i = 0; i < h; i++)
 		{
-			for (int j = 0; j < w + 16; j++)
+			for (int j = 0; j < cellW + 16; j++)
 			{
-				int num = Math.Clamp(j - 8, 0, w - 1);
-				Buffer.BlockCopy(src, (i * w + num) * 4, dst, (i * dw + x0 + j) * 4, 4);
+				int num = ((j - 8) % tile + tile) % tile;
+				Buffer.BlockCopy(src, (i * tile + num) * 4, dst, (i * dw + x0 + j) * 4, 4);
 			}
 		}
 	}
@@ -418,44 +502,153 @@ public static class ClothingCombo
 		return shaderFX;
 	}
 
-	private static string RemapUv(VertexData vd, int cellX, int cellW, int atlasW)
+	private static UvPlan PlanUv(DrawableGeometry g)
 	{
-		VertexComponentType componentType = vd.Info.GetComponentType(6);
-		if (((vd.Info.Flags >> 6) & 1) == 0)
+		VertexData vertexData = g.VertexData;
+		if (((vertexData.Info.Flags >> 6) & 1) == 0)
 		{
-			return "нет UV";
+			return null;
 		}
-		int vertexCount = vd.VertexCount;
+		VertexComponentType componentType = vertexData.Info.GetComponentType(6);
+		int vertexCount = vertexData.VertexCount;
 		Vector2[] array = new Vector2[vertexCount];
 		for (int i = 0; i < vertexCount; i++)
 		{
-			array[i] = ((componentType == VertexComponentType.Half2) ? ToVec(vd.GetHalf2(i, 6)) : vd.GetVector2(i, 6));
+			array[i] = ((componentType == VertexComponentType.Half2) ? ToVec(vertexData.GetHalf2(i, 6)) : vertexData.GetVector2(i, 6));
 		}
-		float num = array.Min((Vector2 p) => p.X);
-		float num2 = array.Max((Vector2 p) => p.X);
-		float num3 = (float)Math.Floor(num);
-		float num4 = num2 - num3;
-		string result = null;
-		float num5 = 1f;
-		if (num4 > 1.001f)
+		(float[] U, float Span, int Moved) tuple = ShiftIslands(array.Select((Vector2 p) => p.X).ToArray(), g.IndexBuffer?.Indices);
+		float[] item = tuple.U;
+		float item2 = tuple.Span;
+		int item3 = tuple.Moved;
+		List<float> source = (from p in array
+			where float.IsFinite(p.X)
+			select p.X).DefaultIfEmpty(0f).ToList();
+		return new UvPlan
 		{
-			num5 = 1f / num4;
-			result = $"развёртка шире текстуры ({num4:0.00}), сжата";
+			Type = componentType,
+			Uv = array,
+			U = item,
+			Span = item2,
+			Moved = item3,
+			MinU = source.Min(),
+			MaxU = source.Max()
+		};
+	}
+
+	internal static (float[] U, float Span, int Moved) ShiftIslands(float[] u, ushort[] indices)
+	{
+		int num = u.Length;
+		int[] root = new int[num];
+		for (int i = 0; i < num; i++)
+		{
+			root[i] = i;
 		}
-		for (int num6 = 0; num6 < vertexCount; num6++)
+		if (indices == null)
 		{
-			float num7 = (array[num6].X - num3) * num5;
-			Vector2 val = new Vector2(((float)cellX + num7 * (float)cellW) / (float)atlasW, array[num6].Y);
-			if (componentType == VertexComponentType.Half2)
+			for (int j = 1; j < num; j++)
 			{
-				vd.SetHalf2(num6, 6, new Half2(val.X, val.Y));
+				Union(0, j);
+			}
+		}
+		else
+		{
+			for (int k = 0; k + 2 < indices.Length; k += 3)
+			{
+				int num2 = indices[k];
+				int num3 = indices[k + 1];
+				int num4 = indices[k + 2];
+				if (num2 < num && num3 < num && num4 < num)
+				{
+					Union(num2, num3);
+					Union(num2, num4);
+				}
+			}
+		}
+		float[] array = new float[num];
+		Array.Fill(array, float.PositiveInfinity);
+		for (int l = 0; l < num; l++)
+		{
+			if (float.IsFinite(u[l]) && u[l] < array[Find(l)])
+			{
+				array[Find(l)] = u[l];
+			}
+		}
+		float[] array2 = new float[num];
+		HashSet<int> hashSet = new HashSet<int>();
+		float num5 = 0f;
+		for (int m = 0; m < num; m++)
+		{
+			int num6 = Find(m);
+			float num7 = (float.IsFinite(array[num6]) ? MathF.Floor(array[num6] + 0.002f) : 0f);
+			array2[m] = (float.IsFinite(u[m]) ? (u[m] - num7) : 0f);
+			if (num7 != 0f)
+			{
+				hashSet.Add(num6);
+			}
+			num5 = Math.Max(num5, array2[m]);
+		}
+		return (U: array2, Span: num5, Moved: hashSet.Count);
+		int Find(int a)
+		{
+			while (root[a] != a)
+			{
+				root[a] = root[root[a]];
+				a = root[a];
+			}
+			return a;
+		}
+		void Union(int a, int b)
+		{
+			a = Find(a);
+			b = Find(b);
+			if (a != b)
+			{
+				root[b] = a;
+			}
+		}
+	}
+
+	private static void SizeCell(Cell c, string label, Result res)
+	{
+		c.Tile = (c.W = c.Full);
+		if (c.Span <= 1.002f)
+		{
+			c.Span = 1f;
+			return;
+		}
+		if (c.Span > 16f)
+		{
+			res.Warnings.Add($"{label}: развёртка шире текстуры ({c.Span:0.00}) - в клетку {16f:0} повторов, остальное сжато");
+			c.Scale = 16f / c.Span;
+			c.Span = 16f;
+		}
+		if (c.Span > 4f)
+		{
+			c.Tile = Math.Max(16, (int)((float)c.Full * 4f / c.Span));
+		}
+		c.W = (int)Math.Ceiling(c.Span * (float)c.Tile);
+	}
+
+	private static string RemapUv(VertexData vd, UvPlan plan, Cell cell, int atlasW)
+	{
+		if (plan == null)
+		{
+			return "нет UV";
+		}
+		for (int i = 0; i < plan.Uv.Length; i++)
+		{
+			float num = plan.U[i] * cell.Scale;
+			Vector2 val = new Vector2(((float)(cell.X0 + 8) + num * (float)cell.Tile) / (float)atlasW, plan.Uv[i].Y);
+			if (plan.Type == VertexComponentType.Half2)
+			{
+				vd.SetHalf2(i, 6, new Half2(val.X, val.Y));
 			}
 			else
 			{
-				vd.SetVector2(num6, 6, val);
+				vd.SetVector2(i, 6, val);
 			}
 		}
-		return result;
+		return null;
 	}
 
 	private static Vector2 ToVec(Half2 h)

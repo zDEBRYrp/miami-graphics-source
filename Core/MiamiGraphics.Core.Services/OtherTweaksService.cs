@@ -581,6 +581,45 @@ public static class OtherTweaksService
 		return All.Where((Tweak t) => t.Archive == archive && HasOurState(stateRoot, t)).ToList();
 	}
 
+	public static List<Tweak> OursInArchive(string archivePath, TweakArchive archive, string stateRoot)
+	{
+		return (from t in OursIn(stateRoot, archive)
+			where t.RebaseOnRewrite || StillOurs(archivePath, t, stateRoot)
+			select t).ToList();
+	}
+
+	public static List<Tweak> ForgetGone(string archivePath, TweakArchive archive, string stateRoot)
+	{
+		List<Tweak> list = new List<Tweak>();
+		foreach (Tweak item in OursIn(stateRoot, archive))
+		{
+			if (item.RebaseOnRewrite)
+			{
+				continue;
+			}
+			try
+			{
+				if (StillOurs(archivePath, item, stateRoot))
+				{
+					continue;
+				}
+			}
+			catch
+			{
+				continue;
+			}
+			Forget(stateRoot, item);
+			list.Add(item);
+		}
+		return list;
+	}
+
+	private static bool StillOurs(string archivePath, Tweak t, string stateRoot)
+	{
+		var (live, paths) = ReadTweak(archivePath, t);
+		return IsOurs(ReadState(stateRoot, t), paths, live);
+	}
+
 	public static (string? OursId, byte[]? Base) DayNightBase(string stateRoot, string path, byte[]? live)
 	{
 		if (live == null)

@@ -354,7 +354,7 @@ public static class CoreSealShadow
 	private static string SafeName(string name)
 	{
 		char[] bad = Path.GetInvalidFileNameChars();
-		return new string(name.Select((char ch) => (!bad.Contains(ch)) ? ch : '_').ToArray());
+		return new string(name.Select((char ch) => (!Enumerable.Contains(bad, ch)) ? ch : '_').ToArray());
 	}
 
 	internal static string? Compare(string a, string b)

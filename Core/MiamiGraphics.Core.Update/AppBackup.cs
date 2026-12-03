@@ -291,7 +291,7 @@ public static class AppBackup
 			{
 				return false;
 			}
-			return Sha256(a).SequenceEqual(Sha256(b));
+			return Enumerable.SequenceEqual(Sha256(a), Sha256(b));
 		}
 		catch
 		{

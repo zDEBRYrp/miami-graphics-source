@@ -544,17 +544,20 @@ public static class FxInstaller
 			}
 			FxLiveBase.Invalidate();
 			int num = files.Count((KeyValuePair<string, byte[]> f) => FxPlanner.IsCorePath(f.Key));
-			Console.WriteLine($"[FxInstall] записано файлов {files.Count}: ядер {num}, мет {p.MetaTexts.Count}, стволов {p.WeaponsChanged}{((p.ModsTexts.Count > 0) ? $", таблиц килла {p.ModsTexts.Count}" : "")}{((p.VsText != null) ? ", visualsettings" : "")}{((p.HitsTexBytes != null) ? ", graphics.ytd" : "")}");
+			int num2 = p.MuzzleJournal.Select((FxMuzzleJournalEntry j) => j.Weapon).Distinct(StringComparer.Ordinal).Count();
+			int num3 = p.Plan.Guns.Select((FxPlanGun g) => g.Id).Concat(p.MuzzleJournal.Select((FxMuzzleJournalEntry j) => j.Weapon)).Distinct(StringComparer.Ordinal)
+				.Count();
+			Console.WriteLine($"[FxInstall] записано файлов {files.Count}: ядер {num}, мет {p.MetaTexts.Count}, стволов {p.WeaponsChanged}" + ((num2 > 0) ? $", выстрел на {num2}" : "") + ((p.ModsTexts.Count > 0) ? $", таблиц килла {p.ModsTexts.Count}" : "") + ((p.VsText != null) ? ", visualsettings" : "") + ((p.HitsTexBytes != null) ? ", graphics.ytd" : ""));
 			P("done", 100);
 			return new FxApplyOutcome
 			{
 				Success = true,
 				Message = Loc.T(doc.IsEmpty ? "progress.fxWorkshop.removed" : (heal ? "progress.fxWorkshop.healed" : "progress.fxWorkshop.done")),
-				Body = Loc.T("progress.fxWorkshop.doneBody", ("cores", num), ("weapons", p.WeaponsChanged)) + (p.KillSkipped ? (" " + Loc.T("fxWorkshop.plan.killFlashRemoved")) : ""),
+				Body = Loc.T("progress.fxWorkshop.doneBody", ("cores", num), ("weapons", num3)) + (p.KillSkipped ? (" " + Loc.T("fxWorkshop.plan.killFlashRemoved")) : ""),
 				Verify = verify,
 				Cores = num,
 				Metas = p.MetaTexts.Count,
-				Weapons = p.WeaponsChanged
+				Weapons = num3
 			};
 			void AddText(string text8, byte[] value13)
 			{

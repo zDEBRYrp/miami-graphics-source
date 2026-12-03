@@ -1663,7 +1663,7 @@ public class TracerBuilderService
 	private static string SanitizePathSegment(string v)
 	{
 		char[] invalid = Path.GetInvalidFileNameChars();
-		return string.Concat(v.Select((char ch) => (!invalid.Contains(ch)) ? ch : '_'));
+		return string.Concat(v.Select((char ch) => (!Enumerable.Contains(invalid, ch)) ? ch : '_'));
 	}
 
 	private static void TryDeleteDirectory(string path)

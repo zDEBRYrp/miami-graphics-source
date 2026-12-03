@@ -1551,7 +1551,7 @@ public sealed class GunpackInstaller
 		StringBuilder stringBuilder = new StringBuilder(id.Length);
 		foreach (char c in id)
 		{
-			stringBuilder.Append(Path.GetInvalidFileNameChars().Contains(c) ? '_' : c);
+			stringBuilder.Append(Enumerable.Contains(Path.GetInvalidFileNameChars(), c) ? '_' : c);
 		}
 		string text = stringBuilder.ToString().TrimEnd('.', ' ');
 		if (text.Length != 0)

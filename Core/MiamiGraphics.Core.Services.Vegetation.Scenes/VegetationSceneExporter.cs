@@ -1698,23 +1698,26 @@ public static class VegetationSceneExporter
 		archetypes["veg_nursery_ground"] = new JsonObject
 		{
 			["src"] = "veg",
-			["meshes"] = new JsonArray(new JsonObject
+			["meshes"] = new JsonArray(new JsonNode[1]
 			{
-				["sh"] = "default",
-				["tex"] = texRef.Name,
-				["key"] = text,
-				["where"] = "ytd:" + fileNameWithoutExtension,
-				["pal"] = null,
-				["palKey"] = null,
-				["palRow"] = 0,
-				["palCols"] = null,
-				["va"] = 1,
-				["kind"] = "opaque",
-				["emis"] = null,
-				["verts"] = 625,
-				["bucket"] = 0,
-				["uv"] = null,
-				["terr"] = null
+				new JsonObject
+				{
+					["sh"] = "default",
+					["tex"] = texRef.Name,
+					["key"] = text,
+					["where"] = "ytd:" + fileNameWithoutExtension,
+					["pal"] = null,
+					["palKey"] = null,
+					["palRow"] = 0,
+					["palCols"] = null,
+					["va"] = 1,
+					["kind"] = "opaque",
+					["emis"] = null,
+					["verts"] = 625,
+					["bucket"] = 0,
+					["uv"] = null,
+					["terr"] = null
+				}
 			}),
 			["lights"] = 0
 		};

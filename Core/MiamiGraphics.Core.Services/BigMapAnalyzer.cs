@@ -78,13 +78,13 @@ public static class BigMapAnalyzer
 		{
 			string fileName = Path.GetFileName(text8);
 			string text9 = Path.GetExtension(text8).ToLowerInvariant();
-			if (PhotoExts.Contains(text9))
+			if (Enumerable.Contains(PhotoExts, text9))
 			{
 				analysis.PhotoPaths.Add(text8);
 			}
 			else
 			{
-				if (IgnoreExts.Contains(text9))
+				if (Enumerable.Contains(IgnoreExts, text9))
 				{
 					continue;
 				}

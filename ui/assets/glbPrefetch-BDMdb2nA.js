@@ -1,0 +1,1 @@
+import{i as s}from"./index-uLY-qhJO.js";const n=new Set;function a(e){e&&(n.has(e)||(n.add(e),Promise.resolve().then(()=>s.assetCacheContains([e])).then(t=>(t==null?void 0:t[0])===!0,()=>!1).then(t=>{if(!t)return fetch(e,{credentials:"omit"})}).catch(()=>{})))}export{a as p};

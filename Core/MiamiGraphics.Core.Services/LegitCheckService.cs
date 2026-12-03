@@ -308,7 +308,7 @@ public sealed class LegitCheckService
 		case "weaponanimations.meta":
 			return FileClass.AnimationsMeta;
 		default:
-			if (PresenceFlagLeafs.Contains(text4))
+			if (Enumerable.Contains(PresenceFlagLeafs, text4))
 			{
 				return FileClass.UnknownXml;
 			}

@@ -136,8 +136,7 @@ public static class GunSoundPayloadVerifier
 		}
 		List<uint> list2 = ourSnd.Keys.Where(ix.Sounds.ContainsKey).ToList();
 		rep.Check("наши звуки не перекрывают ни одного ванильного", list2.Count == 0, string.Join(",", list2.Select((uint x) => $"0x{x:X8}")));
-		string hostPack = targets.Host.Rel.Split('/', StringSplitOptions.RemoveEmptyEntries).Reverse().Skip(1)
-			.FirstOrDefault() ?? "";
+		string hostPack = Enumerable.Reverse(targets.Host.Rel.Split('/', StringSplitOptions.RemoveEmptyEntries)).Skip(1).FirstOrDefault() ?? "";
 		int hostOrder = ix.DlcOrder.ToList().FindIndex((string x) => x.Equals(hostPack, StringComparison.OrdinalIgnoreCase));
 		rep.Check("хост " + hostPack + " есть в dlclist", hostOrder >= 0, $"#{hostOrder}");
 		Dictionary<uint, string> dictionary2 = new Dictionary<uint, string>();

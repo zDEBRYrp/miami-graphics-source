@@ -10,69 +10,69 @@ namespace MiamiGraphics.Core.Services.CoreRedux;
 
 public sealed class ReduxTimingRecord
 {
-	public DateTime AtUtc { get; set; } = DateTime.UtcNow;
+	public DateTime AtUtc { get; init; } = DateTime.UtcNow;
 
-	public string Path { get; set; } = "legacy";
+	public string Path { get; init; } = "legacy";
 
-	public string Result { get; set; } = "ok";
+	public string Result { get; init; } = "ok";
 
-	public string? Reason { get; set; }
+	public string? Reason { get; init; }
 
-	public string ReduxId { get; set; } = "";
+	public string ReduxId { get; init; } = "";
 
-	public long ReduxBytes { get; set; }
+	public long ReduxBytes { get; init; }
 
-	public string? PatchSource { get; set; }
+	public string? PatchSource { get; init; }
 
-	public string? PatchSet { get; set; }
+	public string? PatchSet { get; init; }
 
-	public string? CleanReason { get; set; }
+	public string? CleanReason { get; init; }
 
-	public string? CleanDetail { get; set; }
+	public string? CleanDetail { get; init; }
 
-	public string? CleanRules { get; set; }
+	public string? CleanRules { get; init; }
 
-	public string? TracerPath { get; set; }
+	public string? TracerPath { get; init; }
 
-	public string? TracerReason { get; set; }
+	public string? TracerReason { get; init; }
 
-	public string? TracerDetail { get; set; }
+	public string? TracerDetail { get; init; }
 
-	public long TotalMs { get; set; }
+	public long TotalMs { get; init; }
 
-	public long WaitMs { get; set; }
+	public long WaitMs { get; init; }
 
-	public IReadOnlyList<KeyValuePair<string, long>> Stages { get; set; } = Array.Empty<KeyValuePair<string, long>>();
+	public IReadOnlyList<KeyValuePair<string, long>> Stages { get; init; } = Array.Empty<KeyValuePair<string, long>>();
 
-	public IReadOnlyList<KeyValuePair<string, long>> Substages { get; set; } = Array.Empty<KeyValuePair<string, long>>();
+	public IReadOnlyList<KeyValuePair<string, long>> Substages { get; init; } = Array.Empty<KeyValuePair<string, long>>();
 
-	public string? CoreMode { get; set; }
+	public string? CoreMode { get; init; }
 
-	public long CoreMs { get; set; }
+	public long CoreMs { get; init; }
 
-	public IReadOnlyList<KeyValuePair<string, long>> CorePhases { get; set; } = Array.Empty<KeyValuePair<string, long>>();
+	public IReadOnlyList<KeyValuePair<string, long>> CorePhases { get; init; } = Array.Empty<KeyValuePair<string, long>>();
 
-	public long RpfBytesAfter { get; set; }
+	public long RpfBytesAfter { get; init; }
 
-	public string MgVersion { get; set; } = "";
+	public string MgVersion { get; init; } = "";
 
-	public string Branch { get; set; } = "public";
+	public string Branch { get; init; } = "public";
 
-	public string CoreVersion { get; set; } = "";
+	public string CoreVersion { get; init; } = "";
 
-	public string Sanitizer { get; set; } = "none";
+	public string Sanitizer { get; init; } = "none";
 
-	public long SanitizeMs { get; set; }
+	public long SanitizeMs { get; init; }
 
-	public long SanitizeRemoved { get; set; }
+	public long SanitizeRemoved { get; init; }
 
-	public long SanitizeShrunk { get; set; }
+	public long SanitizeShrunk { get; init; }
 
-	public long SanitizePacks { get; set; }
+	public long SanitizePacks { get; init; }
 
-	public string? SanitizeRefused { get; set; }
+	public string? SanitizeRefused { get; init; }
 
-	public IReadOnlyList<ReduxTimingPart> Parts { get; set; } = Array.Empty<ReduxTimingPart>();
+	public IReadOnlyList<ReduxTimingPart> Parts { get; init; } = Array.Empty<ReduxTimingPart>();
 
 	public string ToJson()
 	{

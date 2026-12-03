@@ -52,7 +52,7 @@ public static class MinimapRangeService
 			{
 				vehicleTilt2 = null;
 			}
-			request = request with { VehicleTilt = vehicleTilt2 };
+			request.VehicleTilt = vehicleTilt2;
 			return request;
 		}
 

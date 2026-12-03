@@ -28,9 +28,9 @@ public static class MappingMall
 
 		public global::System.Numerics.Vector3 Max { get; init; }
 
-		public float LodDist { get; set; }
+		public float LodDist { get; init; }
 
-		public uint Txd { get; set; }
+		public uint Txd { get; init; }
 
 		public List<(global::System.Numerics.Vector3 p, global::System.Numerics.Quaternion stored)> At { get; } = new List<(global::System.Numerics.Vector3, global::System.Numerics.Quaternion)>();
 

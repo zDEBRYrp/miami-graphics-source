@@ -29,18 +29,18 @@ public sealed class OptLayerBuilder
 
 	public OptLayerBuild Build(string layerId, Action<int, string>? progress = null, CancellationToken ct = default(CancellationToken))
 	{
-		OptLayerDef optLayerDef = OptLayerCatalog.Get(layerId);
+		OptLayerDef def = OptLayerCatalog.Get(layerId);
 		OptLayerBuild optLayerBuild;
-		switch (optLayerDef.Id)
+		switch (def.Id)
 		{
 		case "grass":
-			optLayerBuild = Grass(optLayerDef, progress, ct);
+			optLayerBuild = Grass(def, progress, ct);
 			break;
 		case "shelves":
-			optLayerBuild = Shelves(optLayerDef);
+			optLayerBuild = Shelves(def);
 			break;
 		case "particles-region":
-			optLayerBuild = Entry(optLayerDef, (byte[] live) =>
+			optLayerBuild = Entry(def, (byte[] live) =>
 			{
 				(byte[], int, int) tuple = PsoFieldPatcher.Patch(live, "CVfxRegionInfo", new Dictionary<string, double> { ["windDebrisPtFxEnabled"] = 0.0 });
 				(byte[], int, int) tuple2 = PsoFieldPatcher.Patch(tuple.Item1, "CVfxRegionGpuPtFxInfo", new Dictionary<string, double> { ["gpuPtFxEnabled"] = 0.0 });
@@ -48,24 +48,36 @@ public sealed class OptLayerBuilder
 			});
 			break;
 		case "litter":
-			optLayerBuild = Entry(optLayerDef, Text(OptLayerTextPatches.ProceduralLitter));
+			optLayerBuild = Entry(def, Text(OptLayerTextPatches.ProceduralLitter));
 			break;
 		case "particles-ambient":
-			optLayerBuild = Entry(optLayerDef, Text(OptLayerTextPatches.AmbientEntityFx));
+			optLayerBuild = Entry(def, Text(OptLayerTextPatches.AmbientEntityFx));
 			break;
 		case "particles-impacts":
-			optLayerBuild = Entry(optLayerDef, Text(OptLayerTextPatches.BulletImpacts));
+			optLayerBuild = Entry(def, Text(OptLayerTextPatches.BulletImpacts));
 			break;
 		case "particles-collisions":
-			optLayerBuild = Entry(optLayerDef, Text(OptLayerTextPatches.CollisionParticles));
+			optLayerBuild = Entry(def, Text(OptLayerTextPatches.CollisionParticles));
 			break;
 		case "wheel-smoke":
-			optLayerBuild = Entry(optLayerDef, Text(OptLayerTextPatches.WheelSmoke));
+			optLayerBuild = Entry(def, Text(OptLayerTextPatches.WheelSmoke));
+			break;
+		case "particles-scripted":
+			optLayerBuild = Scripted(def, progress, ct);
+			break;
+		case "decals":
+			optLayerBuild = Entry(def, Text(OptLayerEffects.BlankDecals));
+			break;
+		case "drug-effects":
+			optLayerBuild = Entry(def, Text((byte[] b) => OptLayerEffects.EmptyModifiers(b, OptLayerEffects.DrugModifiers, def.EntryPath)));
+			break;
+		case "damage-screen":
+			optLayerBuild = Entry(def, Text((byte[] b) => OptLayerEffects.EmptyModifiers(b, OptLayerEffects.DamageModifiers, def.EntryPath)));
 			break;
 		default:
 		{
-			int cap = optLayerDef.TextureCap ?? throw new OptLayerException(OptLayerError.UnknownLayer, optLayerDef.Id);
-			optLayerBuild = Textures(optLayerDef, cap, progress, ct);
+			int cap = def.TextureCap ?? throw new OptLayerException(OptLayerError.UnknownLayer, def.Id);
+			optLayerBuild = Textures(def, cap, progress, ct);
 			break;
 		}
 		}
@@ -74,7 +86,7 @@ public sealed class OptLayerBuilder
 		if (readOnlyList.Count > 0)
 		{
 			optLayerBuild2.Dispose();
-			throw new OptLayerException(OptLayerError.ManifestRejected, optLayerDef.Id, string.Join("; ", readOnlyList));
+			throw new OptLayerException(OptLayerError.ManifestRejected, def.Id, string.Join("; ", readOnlyList));
 		}
 		return optLayerBuild2;
 	}
@@ -157,6 +169,77 @@ public sealed class OptLayerBuilder
 			}
 			return new OptLayerStats(w.Files.Count, batches, 0, skipped, instances, before, w.Bytes);
 		});
+	}
+
+	private OptLayerBuild Scripted(OptLayerDef def, Action<int, string>? progress, CancellationToken ct)
+	{
+		progress?.Invoke(5, "census");
+		IReadOnlyList<GameFileRef> source = _files.Census((string n) => OptLayerEffects.ScriptedPtfx.IsMatch(n), ct);
+		HashSet<string> late = (from r in source.Where(Late)
+			select r.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+		List<GameFileRef> winners = OptLayerGameFiles.Winners(source.Where((GameFileRef r) => !Late(r))).Values.ToList();
+		int skipped = winners.RemoveAll((GameFileRef r) => late.Contains(r.Name));
+		if (winners.Count == 0)
+		{
+			throw new OptLayerException(OptLayerError.SourceMissing, "scr_*.ypt");
+		}
+		string work = Path.Combine(Path.GetTempPath(), "mg_opt_ptfx_" + Guid.NewGuid().ToString("N"));
+		int culled = 0;
+		int rules = 0;
+		int done = 0;
+		long before = 0L;
+		try
+		{
+			return Container(def, (OptLayerContainerWriter w) =>
+			{
+				_files.ReadEach(winners, (GameFileRef r, byte[] bytes) =>
+				{
+					ct.ThrowIfCancellationRequested();
+					var (array, num, num2) = OptLayerEffects.CullScripted(bytes, work);
+					int num3;
+					if (array == null || array.Length > def.MaxFileBytes || !w.Add(r.Name, array))
+					{
+						num3 = skipped;
+						skipped = num3 + 1;
+					}
+					else
+					{
+						culled += num2;
+						rules += num;
+						before += bytes.Length;
+					}
+					num3 = done + 1;
+					done = num3;
+					if (num3 % 10 == 0)
+					{
+						progress?.Invoke(5 + done * 85 / winners.Count, r.Name);
+					}
+				}, ct);
+				if (w.Files.Count == 0)
+				{
+					throw new OptLayerException(OptLayerError.NothingMatched, "scr_*.ypt");
+				}
+				return new OptLayerStats(w.Files.Count, culled, rules - culled, skipped, 0, before, w.Bytes);
+			});
+		}
+		finally
+		{
+			try
+			{
+				Directory.Delete(work, recursive: true);
+			}
+			catch
+			{
+			}
+		}
+		static bool Late(GameFileRef r)
+		{
+			if (r.Source < GameFileSource.Dlc)
+			{
+				return r.Where.Contains("/dlcpacks/", StringComparison.OrdinalIgnoreCase);
+			}
+			return true;
+		}
 	}
 
 	private OptLayerBuild Shelves(OptLayerDef def)

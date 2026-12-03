@@ -254,6 +254,8 @@ public static class OverlayModDetector
 			return MclStripTokens.Any((string t) => name.Contains(t, StringComparison.OrdinalIgnoreCase));
 		case Kind.Capt:
 			return name.Contains("heix", StringComparison.OrdinalIgnoreCase);
+		case Kind.Matka:
+			return MatkaDetectTokens.Any((string t) => name.Contains(t, StringComparison.OrdinalIgnoreCase));
 		case Kind.Zalazy:
 			if (!ZalazyStripTokens.Any((string t) => name.Contains(t, StringComparison.OrdinalIgnoreCase)))
 			{

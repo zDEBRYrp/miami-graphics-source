@@ -5496,7 +5496,7 @@ public static class ArenaBuilder
 		string value = idx.ToString(CultureInfo.InvariantCulture);
 		foreach (XmlElement item in mloItem.SelectNodes("portals/Item").Cast<XmlElement>())
 		{
-			if (item.SelectSingleNode("attachedObjects") is XmlElement xmlElement && xmlElement.InnerText.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Contains(value) && item.SelectSingleNode("flags") is XmlElement xmlElement2 && uint.TryParse(xmlElement2.GetAttribute("value"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var result) && (result & 0x40) != 0)
+			if (item.SelectSingleNode("attachedObjects") is XmlElement xmlElement && Enumerable.Contains(xmlElement.InnerText.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries), value) && item.SelectSingleNode("flags") is XmlElement xmlElement2 && uint.TryParse(xmlElement2.GetAttribute("value"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var result) && (result & 0x40) != 0)
 			{
 				xmlElement2.SetAttribute("value", (result & 0xFFFFFFBFu).ToString(CultureInfo.InvariantCulture));
 			}
@@ -9167,7 +9167,7 @@ public static class ArenaBuilder
 			XmlElement xmlElement2 = (xmlElement.SelectSingleNode("DrawableModelsHigh/Item/Geometries/Item") as XmlElement) ?? throw new InvalidDataException(Loc.T("error.arena.modelNoGeometry"));
 			XmlElement xmlElement3 = xmlElement2.SelectSingleNode("VertexBuffer/Layout") as XmlElement;
 			string[] array = xmlElement3?.ChildNodes.OfType<XmlElement>().Select((XmlElement e) => e.Name).ToArray();
-			if (array == null || !array.SequenceEqual(new string[4] { "Position", "Normal", "TexCoord0", "Tangent" }))
+			if (array == null || !Enumerable.SequenceEqual(array, new string[4] { "Position", "Normal", "TexCoord0", "Tangent" }))
 			{
 				throw new InvalidDataException(Loc.T("error.arena.modelVertexFormat", ("layout", string.Join(",", array ?? Array.Empty<string>()))));
 			}
@@ -16494,7 +16494,7 @@ public static class ArenaBuilder
 			foreach (XmlElement item in mloItem.SelectNodes("rooms/Item/attachedObjects|portals/Item/attachedObjects").Cast<XmlElement>())
 			{
 				string[] source = item.InnerText.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-				if (source.Contains(Id(idx)))
+				if (Enumerable.Contains(source, Id(idx)))
 				{
 					item.InnerText = string.Join(" ", source.Where((string x) => x != Id(idx)));
 				}

@@ -250,8 +250,9 @@ public static class ArmorSourceReader
 					{
 						ArmorSourceLetter armorSourceLetter = new ArmorSourceLetter
 						{
-							Index = i, Letter = l.Letter, YtdName = l.YtdName, Ytd = l.Ytd, Origin = l.Source
+							Index = i
 						};
+						(armorSourceLetter.Letter, armorSourceLetter.YtdName, armorSourceLetter.Ytd, armorSourceLetter.Origin) = l;
 						return armorSourceLetter;
 					}).ToList()
 				};

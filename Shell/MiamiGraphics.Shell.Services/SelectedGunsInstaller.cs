@@ -1185,7 +1185,7 @@ public sealed class SelectedGunsInstaller : ISelectedGunsInstaller
 		StringBuilder stringBuilder = new StringBuilder(id.Length);
 		foreach (char c in id)
 		{
-			stringBuilder.Append(Path.GetInvalidFileNameChars().Contains(c) ? '_' : c);
+			stringBuilder.Append(Enumerable.Contains(Path.GetInvalidFileNameChars(), c) ? '_' : c);
 		}
 		string text = stringBuilder.ToString().TrimEnd('.', ' ');
 		if (text.Length != 0)
@@ -2102,7 +2102,7 @@ public sealed class SelectedGunsInstaller : ISelectedGunsInstaller
 
 	private static void _markUnused()
 	{
-		_ = new Func<string, string>(ComputeFileSha256);
+		new Func<string, string>(ComputeFileSha256);
 	}
 
 	private async Task<bool> TrySeedTemplateFromR2Async(string destPath, CancellationToken ct)

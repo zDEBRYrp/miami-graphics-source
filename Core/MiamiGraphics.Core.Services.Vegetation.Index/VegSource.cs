@@ -21,15 +21,15 @@ public sealed class VegSource
 
 	public long At { get; init; }
 
-	public long Size { get; set; }
+	public long Size { get; init; }
 
-	public bool Resource { get; set; }
+	public bool Resource { get; init; }
 
-	public uint SystemFlags { get; set; }
+	public uint SystemFlags { get; init; }
 
-	public uint GraphicsFlags { get; set; }
+	public uint GraphicsFlags { get; init; }
 
-	public string ArchiveStamp { get; set; } = "";
+	public string ArchiveStamp { get; init; } = "";
 
 	internal VegetationGameIndex? Owner { get; set; }
 

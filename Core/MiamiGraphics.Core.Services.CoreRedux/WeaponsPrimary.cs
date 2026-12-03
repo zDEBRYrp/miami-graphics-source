@@ -165,7 +165,7 @@ public static class WeaponsPrimary
 				CorePrimary.Log(flag, op, "refused", "weapons.timeout", stopwatch.ElapsedMilliseconds);
 				return false;
 			}
-			if (obj is ValueTuple<string, string> tuple)
+			if (obj is (string, string) tuple)
 			{
 				CorePrimary.Log(flag, op, "refused", tuple.Item1, stopwatch.ElapsedMilliseconds, null, tuple.Item2);
 				return false;

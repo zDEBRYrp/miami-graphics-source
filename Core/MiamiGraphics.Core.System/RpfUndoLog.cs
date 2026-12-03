@@ -277,7 +277,19 @@ public sealed class RpfUndoLog : IDisposable
 		{
 			Unregister();
 		}
-		Update2CleanCopy.AfterWrite(FilePath);
+		Update2CleanCopy.AfterWrite(FilePath, SavedBytes > 0 || LengthNow() != OriginalLength);
+	}
+
+	private long LengthNow()
+	{
+		try
+		{
+			return new FileInfo(FilePath).Length;
+		}
+		catch
+		{
+			return -1L;
+		}
 	}
 
 	public void Rollback()

@@ -126,6 +126,24 @@ public static class MinimapPartsCore
 		return call;
 	}
 
+	public static Call RunPrimary(string part, Input inp, byte[]? input, IReadOnlyDictionary<string, object?> args)
+	{
+		Call call = new Call();
+		try
+		{
+			if (input == null || input.Length <= 0)
+			{
+				return call;
+			}
+			call.Bytes = Primary(part, inp, input, args, out var res);
+			call.Result = res;
+		}
+		catch
+		{
+		}
+		return call;
+	}
+
 	public static string? Settings(MinimapTweaks? t)
 	{
 		if ((object)t == null)

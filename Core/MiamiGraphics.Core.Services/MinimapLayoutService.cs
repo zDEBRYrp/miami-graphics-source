@@ -151,7 +151,7 @@ public class MinimapLayoutService
 							{
 								sizeX3 = null;
 							}
-							minimapLayoutElement2 = minimapLayoutElement2 with { SizeX = sizeX3 };
+							minimapLayoutElement2.SizeX = sizeX3;
 							sizeX2 = e.SizeY;
 							decimal? sizeY;
 							if (sizeX2.HasValue)
@@ -163,7 +163,7 @@ public class MinimapLayoutService
 							{
 								sizeY = null;
 							}
-							minimapLayoutElement2 = minimapLayoutElement2 with { SizeY = sizeY };
+							minimapLayoutElement2.SizeY = sizeY;
 							return minimapLayoutElement2;
 						}
 						return e;

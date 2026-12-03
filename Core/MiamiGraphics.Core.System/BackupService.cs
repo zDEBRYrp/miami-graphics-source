@@ -196,6 +196,9 @@ public sealed class BackupService
 			}
 			using (DataQuota.HoldAndSweepAfter("бэкап"))
 			{
+				int num;
+				_ = num - 4;
+				_ = 12;
 				try
 				{
 					await DataRootMigration.WaitUntilIdleAsync(ct);

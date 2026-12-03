@@ -300,7 +300,7 @@ public static class MinimapBarKitService
 					orderby p.Depth
 					select p)
 				{
-					bool empty = noBg && item2.Name != null && Troughs.Contains(item2.Name);
+					bool empty = noBg && item2.Name != null && Enumerable.Contains(Troughs, item2.Name);
 					int charId2 = BuildPartSprite(memoryStream, item2, empty, ref nextId);
 					list2.Add(Po2(item2.Depth, charId2, item2.M, item2.Cx, item2.Name, item2.Clip));
 				}
@@ -328,7 +328,7 @@ public static class MinimapBarKitService
 						return (byte[]?)null;
 					}
 					MgSwf.Po2Info? po2Info2 = MgSwf.ParsePlaceObject2(d, st);
-					return (!po2Info2.HasValue || po2Info2.Value.Name == null || !Troughs.Contains(po2Info2.Value.Name) || (po2Info2.Value.Flags & 2) == 0) ? null : Po2WithChar(d, st, emptyId);
+					return (!po2Info2.HasValue || po2Info2.Value.Name == null || !Enumerable.Contains(Troughs, po2Info2.Value.Name) || (po2Info2.Value.Flags & 2) == 0) ? null : Po2WithChar(d, st, emptyId);
 				});
 				if (num3 >= 0)
 				{
@@ -514,7 +514,7 @@ public static class MinimapBarKitService
 					orderby p.Depth
 					select p)
 				{
-					bool empty = noBg && item2.Name != null && Troughs.Contains(item2.Name);
+					bool empty = noBg && item2.Name != null && Enumerable.Contains(Troughs, item2.Name);
 					int charId3 = BuildPartSprite(memoryStream, item2, empty, ref nextId);
 					list2.Add(Po2(item2.Depth, charId3, item2.M, item2.Cx, item2.Name, item2.Clip));
 				}
@@ -553,7 +553,7 @@ public static class MinimapBarKitService
 					orderby p.Depth
 					select p)
 				{
-					bool empty2 = bigNoBg && item3.Name != null && Troughs.Contains(item3.Name);
+					bool empty2 = bigNoBg && item3.Name != null && Enumerable.Contains(Troughs, item3.Name);
 					int charId4 = BuildPartSprite(memoryStream2, item3, empty2, ref nextId);
 					list3.Add(Po2(item3.Depth, charId4, item3.M, item3.Cx, item3.Name, item3.Clip));
 				}
@@ -726,7 +726,7 @@ public static class MinimapBarKitService
 			return null;
 		}
 		MgSwf.Po2Info? po2Info = MgSwf.ParsePlaceObject2(d, st);
-		if (!po2Info.HasValue || po2Info.Value.Name == null || !Troughs.Contains(po2Info.Value.Name) || (po2Info.Value.Flags & 2) == 0)
+		if (!po2Info.HasValue || po2Info.Value.Name == null || !Enumerable.Contains(Troughs, po2Info.Value.Name) || (po2Info.Value.Flags & 2) == 0)
 		{
 			return null;
 		}

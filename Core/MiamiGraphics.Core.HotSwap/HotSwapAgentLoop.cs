@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using System.Threading;
@@ -57,8 +58,8 @@ public static class HotSwapAgentLoop
 				if (hotSwapMethod != hotSwapPlan.Method)
 				{
 					hotSwapMethod = hotSwapPlan.Method;
-					string[] value = (hotSwapPlan.UseReplaceXProcessList ? GameProcessWatcher.ReplaceXArmProcesses : GameProcessWatcher.ArmProcessesFor(gtaRoot));
-					HotSwapLog.Write("агент", $"план: способ {(int)hotSwapPlan.Method} ({hotSwapPlan.Title}), опрос {hotSwapPlan.PollMs} мс, триггер {((hotSwapPlan.Trigger == HotSwapTrigger.Manual) ? "ручной" : "агент")}, пауза перед возвратом {num} мс" + ((flag4 && num < hotSwapPlan.DisarmDebounceMs) ? " (Rockstar-версия: лаунчер Rockstar сверяет файлы через 1-2 с после выхода)" : "") + ", гашение процессов перед возвратом: " + (hotSwapPlan.KillGameBeforeReturn ? "да" : "нет") + ", слежу за процессами [" + string.Join(", ", value) + "]" + (hotSwapPlan.UseReplaceXProcessList ? " (список ReplaceX)" : " (боевой список)"));
+					IReadOnlyList<string> values = GameProcessWatcher.GameProcessesFor(hotSwapPlan, gtaRoot);
+					HotSwapLog.Write("агент", $"план: способ {(int)hotSwapPlan.Method} ({hotSwapPlan.Title}), опрос {hotSwapPlan.PollMs} мс, триггер {((hotSwapPlan.Trigger == HotSwapTrigger.Manual) ? "ручной" : "агент")}, пауза перед возвратом {num} мс" + ((flag4 && num < hotSwapPlan.DisarmDebounceMs) ? " (Rockstar-версия: лаунчер Rockstar сверяет файлы через 1-2 с после выхода)" : "") + ", гашение процессов перед возвратом: " + (hotSwapPlan.KillGameBeforeReturn ? "да" : "нет") + ", слежу за процессами [" + string.Join(", ", values) + "]" + (hotSwapPlan.UseReplaceXProcessList ? " (список ReplaceX)" : " (боевой список)"));
 				}
 				if ((DateTime.UtcNow - dateTime).TotalSeconds > 10.0)
 				{
@@ -83,7 +84,7 @@ public static class HotSwapAgentLoop
 					Thread.Sleep(millisecondsTimeout);
 					continue;
 				}
-				GameProcessWatcher.GameProcessInfo? gameProcessInfo = (hotSwapPlan.UseReplaceXProcessList ? GameProcessWatcher.FindGameProcessInfo(GameProcessWatcher.ReplaceXArmProcesses, gtaRoot) : GameProcessWatcher.FindGameProcessInfo(GameProcessWatcher.ArmProcessesFor(gtaRoot), null));
+				GameProcessWatcher.GameProcessInfo? gameProcessInfo = GameProcessWatcher.FindGameFor(hotSwapPlan, gtaRoot);
 				int? num2 = gameProcessInfo?.Pid;
 				if (!num2.HasValue && text != null)
 				{

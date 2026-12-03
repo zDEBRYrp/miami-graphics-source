@@ -106,6 +106,20 @@ public static class GameProcessWatcher
 		return ArmProcesses.Where((string n) => !ThirdPartyLaunchers.Contains(n, StringComparer.OrdinalIgnoreCase) && !RockstarEarlyTriggers.Contains(n, StringComparer.OrdinalIgnoreCase)).ToArray();
 	}
 
+	public static IReadOnlyList<string> GameProcessesFor(HotSwapPlan plan, string? gtaRoot)
+	{
+		if (!plan.UseReplaceXProcessList)
+		{
+			return ArmProcessesFor(gtaRoot);
+		}
+		return ReplaceXArmProcesses;
+	}
+
+	public static GameProcessInfo? FindGameFor(HotSwapPlan plan, string? gtaRoot)
+	{
+		return FindGameProcessInfo(GameProcessesFor(plan, gtaRoot), gtaRoot);
+	}
+
 	public static bool IsRockstarVersion(string? gtaRoot)
 	{
 		if (string.IsNullOrWhiteSpace(gtaRoot))

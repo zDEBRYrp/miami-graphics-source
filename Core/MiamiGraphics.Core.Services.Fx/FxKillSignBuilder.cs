@@ -477,32 +477,31 @@ public static class FxKillSignBuilder
 						break;
 					}
 				}
-
+				long Bits(int count)
+				{
+					long num10 = 0L;
+					int num11 = 0;
+					while (num11 < count)
+					{
+						num10 = (num10 << 1) | (uint)((head[bit >> 3] >> 7 - (bit & 7)) & 1);
+						num11++;
+						bit++;
+					}
+					return num10;
+				}
+				long Signed()
+				{
+					long num10 = Bits(nb);
+					if ((num10 & (1L << nb - 1)) == 0L)
+					{
+						return num10;
+					}
+					return num10 - (1L << nb);
+				}
 			}
 			else
 			{
 				head = gfx.Skip(8).Take(32).ToArray();
-			}
-			long Bits(int count)
-			{
-				long num10 = 0L;
-				int num11 = 0;
-				while (num11 < count)
-				{
-					num10 = (num10 << 1) | (uint)((head[bit >> 3] >> 7 - (bit & 7)) & 1);
-					num11++;
-					bit++;
-				}
-				return num10;
-			}
-			long Signed()
-			{
-				long num10 = Bits(nb);
-				if ((num10 & (1L << nb - 1)) == 0L)
-				{
-					return num10;
-				}
-				return num10 - (1L << nb);
 			}
 			bit = 0;
 			nb = (int)Bits(5);

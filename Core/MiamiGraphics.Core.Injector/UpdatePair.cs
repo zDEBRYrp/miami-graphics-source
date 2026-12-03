@@ -128,7 +128,10 @@ public sealed class UpdatePair : IDisposable
 		{
 			_b.Flush();
 			PendingSeal[Update2Rpf] = true;
-			Update2CleanCopy.AfterWrite(Update2Rpf);
+			if (RpfUndoLog.ActiveFor(Update2Rpf) == null)
+			{
+				Update2CleanCopy.AfterWrite(Update2Rpf);
+			}
 		}
 		_a.Flush();
 	}

@@ -463,14 +463,6 @@ public static class MinimapBorderService
 			case "dashed":
 			{
 				double dash = b.Dash * k;
-                void Split(bool horiz, double s0, double s1, double c0, double c1)
-                {
-                    double length = s1 - s0;
-                    int count = Math.Clamp((int)Math.Round((length + g) / (dash + g), MidpointRounding.AwayFromZero), 1, 200);
-                    double segment = (length - (count - 1) * g) / count;
-                    if (segment <= 0.05) { count = 1; segment = length; }
-                    for (int i = 0; i < count; i++) { double pos = s0 + i * (segment + g); res.Add(horiz ? RectC(bi, pos, c0, pos + segment, c1) : RectC(bi, c0, pos, c1, pos + segment)); }
-                }
 				if (minimapBorderSides.Top)
 				{
 					Split(horiz: true, num12, num13, num9, num5);
@@ -492,13 +484,6 @@ public static class MinimapBorderService
 			case "dotted":
 			{
 				double rad = bd.Thick / 2.0;
-                void Dots(bool horiz, double s0, double s1, double c, bool dropFirst, bool dropLast)
-                {
-                    double length = s1 - s0;
-                    int count = Math.Clamp((int)Math.Round(length / (bd.Thick + g), MidpointRounding.AwayFromZero) + 1, 2, 200);
-                    double step = length / (count - 1);
-                    for (int i = 0; i < count; i++) if (!(i == 0 && dropFirst) && !(i == count - 1 && dropLast)) { double pos = s0 + i * step; res.Add(horiz ? CircleC(bi, pos, c, rad) : CircleC(bi, c, pos, rad)); }
-                }
 				double s = (minimapBorderSides.Left ? num8 : num4) + rad;
 				double s2 = (minimapBorderSides.Right ? num10 : num6) - rad;
 				double s3 = (minimapBorderSides.Top ? num9 : num5) + rad;

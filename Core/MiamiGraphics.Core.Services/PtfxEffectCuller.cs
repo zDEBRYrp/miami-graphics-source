@@ -129,6 +129,47 @@ public static class PtfxEffectCuller
 		return File.ReadAllBytes(text2);
 	}
 
+	public static byte[] CullAll(byte[] ypt, string workDir, out int rules, out int patched, out int already)
+	{
+		Directory.CreateDirectory(workDir);
+		string text = Path.Combine(workDir, "all.src.ypt");
+		string text2 = Path.Combine(workDir, "all.cull.ypt");
+		File.WriteAllBytes(text, ypt);
+		ResourceFile_GTA5_pc<ParticleEffectsList> resourceFile_GTA5_pc = new ResourceFile_GTA5_pc<ParticleEffectsList>();
+		resourceFile_GTA5_pc.Load(text);
+		byte[] array = resourceFile_GTA5_pc.SystemData ?? throw new InvalidOperationException("ypt: empty system segment");
+		rules = (patched = (already = 0));
+		foreach (EffectRule item in Rules(resourceFile_GTA5_pc))
+		{
+			rules++;
+			if (TryOffset(item, array, out var off))
+			{
+				if (IsRuleCulled(array, off))
+				{
+					already++;
+				}
+				else if (Patchable(array, off))
+				{
+					array[off + 140] = 4;
+					array[off + 141] = 0;
+					array[off + 142] = 1;
+					array[off + 143] = 0;
+					BitConverter.GetBytes(0f).CopyTo(array, off + 164);
+					BitConverter.GetBytes(0f).CopyTo(array, off + 168);
+					array[off + 64] = 0;
+					array[off + 64 + 1] = 0;
+					patched++;
+				}
+			}
+		}
+		if (patched == 0)
+		{
+			return ypt;
+		}
+		CoreYptTexturePatcher.SaveRaw(resourceFile_GTA5_pc, resourceFile_GTA5_pc.GraphicsData, text2);
+		return File.ReadAllBytes(text2);
+	}
+
 	public static byte[] Restore(byte[] live, IReadOnlyList<byte[]> baselines, IEnumerable<string> names, string workDir, out int restored, out List<string> unrestorable)
 	{
 		HashSet<string> hashSet = new HashSet<string>(names, StringComparer.OrdinalIgnoreCase);

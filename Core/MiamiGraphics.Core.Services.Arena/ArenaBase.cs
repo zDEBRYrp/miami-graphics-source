@@ -486,7 +486,7 @@ public sealed class ArenaBase
 		try
 		{
 			string text = Path.Combine(Path.GetDirectoryName(RpfPath) ?? "", "v4tex");
-			string text2 = string.Concat(key.Select((char c) => (!Path.GetInvalidFileNameChars().Contains(c)) ? c : '_'));
+			string text2 = string.Concat(key.Select((char c) => (!Enumerable.Contains(Path.GetInvalidFileNameChars(), c)) ? c : '_'));
 			string text3 = Path.Combine(text, text2 + value.Item4);
 			if (File.Exists(text3) && new FileInfo(text3).Length == value.Item3)
 			{

@@ -1402,6 +1402,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		public string Backup { get; set; } = "";
 
 		public string Sha256 { get; set; } = "";
+
+		public List<string>? Guns { get; set; }
 	}
 
 	private sealed class GunSoundSfxState
@@ -1431,6 +1433,15 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		public List<string> Warnings { get; set; } = new List<string>();
 
 		public DateTime InstalledAt { get; set; } = DateTime.UtcNow;
+	}
+
+	private sealed class GunSoundSfxModeHold
+	{
+		public List<GunSoundSfxRockstarMode.PatchedBank> Banks { get; } = new List<GunSoundSfxRockstarMode.PatchedBank>();
+
+		public Dictionary<string, string> Sources { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+		public HashSet<string> NothingOurs { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 	}
 
 	private sealed class InteriorMemberState
@@ -2615,6 +2626,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	private static readonly SemaphoreSlim _detectOverlaysGate;
 
 	private static readonly TimeSpan ProbeLockWait;
+
+	private (string Build, OverlayDetectDto Dto)? _overlaysLast;
 
 	private const string R2CarLogos = "environment/misc/carlogos/miami_cars.rpf";
 
@@ -4208,12 +4221,12 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						}
 						ctx.View.PutDeep(path, next, compressed: true);
 						SessionLog.Info("svoy", "круги дальности слоем: " + path);
-						return (Func<Task>)(async () =>
+						return async () =>
 						{
 							UpdateMinimapTweakBaseLiveSha(next);
 							await SvoyCommitDraftAsync(ctx.UpdateRpf, (CustomizationDraftDto d) =>
 							{
-								CustomizationDraftDto customizationDraftDto = d with { };
+								CustomizationDraftDto customizationDraftDto = d._003CClone_003E_0024();
 								MinimapSettingDto minimap = d.Minimap;
 								customizationDraftDto.Minimap = (((object)minimap != null) ? minimap with
 								{
@@ -4221,7 +4234,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 								} : new MinimapSettingDto(Enabled: true, "#34D399", "#60A5FA", "16:9", "default", null, null, null, null, radii));
 								return customizationDraftDto;
 							});
-						});
+						};
 					},
 					["otherSetZalazy"] = async (SvoyLayerCtx ctx, JsonElement a) =>
 					{
@@ -10001,6 +10014,108 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		return AwcHostBackups.DefaultRoot;
 	}
 
+	private static AwcHostBackups.UntrackedWindow? AwcUntrackedWindow()
+	{
+		try
+		{
+			return AwcHostBackups.EnsureUntrackedWindow(AwcHostBackupRoot(), GunSoundUntrackedSinceUtc);
+		}
+		catch (Exception)
+		{
+			return new AwcHostBackups.UntrackedWindow(DateTime.MinValue, DateTime.UtcNow);
+		}
+	}
+
+	private static DateTime? GunSoundUntrackedSinceUtc()
+	{
+		if (!Directory.Exists(GunSoundSfxAwcBackupDir) && !File.Exists(GunSoundSfxStatePath))
+		{
+			return null;
+		}
+		List<DateTime> times = new List<DateTime>();
+		string[] array = new string[2] { GunSoundRoot, GunSoundSfxAwcBackupDir };
+		for (int i = 0; i < array.Length; i++)
+		{
+			DirectoryInfo directoryInfo = new DirectoryInfo(array[i]);
+			Add(directoryInfo);
+			try
+			{
+				foreach (FileInfo item in directoryInfo.EnumerateFiles())
+				{
+					Add(item);
+				}
+			}
+			catch
+			{
+			}
+		}
+		return (times.Count > 0) ? times.Min() : DateTime.MinValue;
+		void Add(FileSystemInfo fileSystemInfo)
+		{
+			try
+			{
+				if (fileSystemInfo.Exists)
+				{
+					times.Add(fileSystemInfo.CreationTimeUtc);
+					times.Add(fileSystemInfo.LastWriteTimeUtc);
+				}
+			}
+			catch
+			{
+			}
+		}
+	}
+
+	private static async Task<bool> RunAwcHostPlanAsync(string gtaRoot, string root, string rel, AwcHostBackups.Plan plan, string whyNotRockstar, string scope, string prettyName, Action beforeTake)
+	{
+		string text = AmbientArchiveShortName(rel);
+		switch (plan)
+		{
+		case AwcHostBackups.Plan.Keep:
+			return false;
+		case AwcHostBackups.Plan.Distrust:
+			AwcHostBackups.Drop(root, rel);
+			SessionLog.Warn(scope, prettyName + ": копию " + text + " для режима Rockstar убрал и новую не снимаю - архив переписан, когда прошлая версия «Звуков оружия» писала в него без подписи: устарела копия или в игре уже не файл Rockstar, не сказать. Режим Rockstar этот архив не защитит, пока Rockstar Games Launcher не вернёт свой файл");
+			return false;
+		case AwcHostBackups.Plan.None:
+			SessionLog.Warn(scope, $"{prettyName}: копию {text} для режима Rockstar не снимаю - в архиве уже не файл Rockstar ({whyNotRockstar}). " + "Режим Rockstar этот архив не защитит, пока Rockstar Games Launcher не вернёт свой файл");
+			return false;
+		default:
+		{
+			beforeTake();
+			Stopwatch sw = Stopwatch.StartNew();
+			string why = "";
+			bool flag = await Task.Run(() => AwcHostBackups.TryTake(root, gtaRoot, rel, out why));
+			if (flag)
+			{
+				SessionLog.Info(scope, $"{prettyName}: снята копия {rel} ({new FileInfo(AwcHostBackups.BackupPath(root, rel)).Length >> 20} МБ, {sw.ElapsedMilliseconds} мс){((plan == AwcHostBackups.Plan.Retake) ? " - прежняя заменена: Rockstar Launcher с тех пор переписал архив" : "")}: " + "режим Rockstar возьмёт её чистым файлом");
+			}
+			else
+			{
+				SessionLog.Warn(scope, $"{prettyName}: копия {rel} не снята ({why}) - режим Rockstar этот архив не защитит");
+			}
+			return flag;
+		}
+		}
+	}
+
+	private static string AwcHostWhyNot(bool claimed, string who, bool ourBytes, bool suspect)
+	{
+		if (!claimed)
+		{
+			if (!ourBytes)
+			{
+				if (!suspect)
+				{
+					return "оригинал звука возвращён на месте, Rockstar Launcher файл ещё не проверял";
+				}
+				return "архив переписан, когда прошлая версия «Звуков оружия» писала в него без подписи, - не проверить, что это файл Rockstar";
+			}
+			return "там уже этот звук";
+		}
+		return who;
+	}
+
 	private static string AwcHostRel(string gtaRoot, string hostArchive)
 	{
 		return HotSwapPaths.NormalizeRel(Path.GetRelativePath(gtaRoot, hostArchive));
@@ -10070,31 +10185,145 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				flag2 = await Task.Run(() => PatchCustomizationSupport.ReadAudioFileFromArchive(hostArchive, fileName)?.AsSpan().SequenceEqual(modBytes) ?? false);
 			}
 			bool flag3 = flag2;
-			AwcHostBackups.Plan plan = AwcHostBackups.Decide(exists, claimed, flag3, asLeft);
-			string text = AmbientArchiveShortName(rel);
-			switch (plan)
+			bool flag4 = !claimed && !flag3 && asLeft != true && AwcHostBackups.UntrackedSuspect(AwcUntrackedWindow(), gtaRoot, rel);
+			AwcHostBackups.Plan plan = AwcHostBackups.Decide(exists, claimed, flag3, asLeft, flag4);
+			await RunAwcHostPlanAsync(gtaRoot, root, rel, plan, AwcHostWhyNot(claimed, who, flag3, flag4), "sounds", prettyName, () =>
 			{
-			case AwcHostBackups.Plan.Keep:
-				return;
-			case AwcHostBackups.Plan.None:
-				SessionLog.Warn("sounds", prettyName + ": копию " + text + " для режима Rockstar не снимаю - в архиве уже не файл Rockstar (" + (claimed ? who : (flag3 ? "там уже этот звук" : "оригинал звука возвращён на месте, Rockstar Launcher файл ещё не проверял")) + "). Режим Rockstar этот архив не защитит, пока Rockstar Games Launcher не вернёт свой файл");
-				return;
-			}
-			EmitInstallProgress(progressKey, prettyName, "injecting", 82, null, Loc.T("progress.sounds.archiveBackup", ("pack", text)));
-			Stopwatch sw = Stopwatch.StartNew();
-			string why = "";
-			if (await Task.Run(() => AwcHostBackups.TryTake(root, gtaRoot, rel, out why)))
-			{
-				SessionLog.Info("sounds", $"{prettyName}: снята копия {rel} ({new FileInfo(AwcHostBackups.BackupPath(root, rel)).Length >> 20} МБ, {sw.ElapsedMilliseconds} мс){((plan == AwcHostBackups.Plan.Retake) ? " - прежняя заменена: Rockstar Launcher с тех пор переписал архив" : "")}: " + "режим Rockstar возьмёт её чистым файлом");
-			}
-			else
-			{
-				SessionLog.Warn("sounds", $"{prettyName}: копия {rel} не снята ({why}) - режим Rockstar этот архив не защитит");
-			}
+				EmitInstallProgress(progressKey, prettyName, "injecting", 82, null, Loc.T("progress.sounds.archiveBackup", ("pack", AmbientArchiveShortName(rel))));
+			});
 		}
 		catch (Exception ex)
 		{
 			SessionLog.Warn("sounds", $"{prettyName}: копия {rel} не снята - {ex.GetType().Name}: {ex.Message}");
+		}
+	}
+
+	private static async Task EnsureGunSoundDlcCopyAsync(string gtaRoot, IReadOnlyList<GunSoundAwcPatch> patches, IReadOnlyCollection<SoundPackSlot> slotsNow, string prettyName, Action beforeTake)
+	{
+		if (patches.Count == 0)
+		{
+			return;
+		}
+		string rel;
+		try
+		{
+			rel = AwcHostRel(gtaRoot, patches[0].ArchiveDisk);
+		}
+		catch
+		{
+			return;
+		}
+		if (!AwcHostBackups.Eligible(rel))
+		{
+			return;
+		}
+		try
+		{
+			string root = AwcHostBackupRoot();
+			bool exists = AwcHostBackups.Existing(root, rel) != null;
+			bool claimed = AwcHostClaimedByOthers(gtaRoot, rel, slotsNow, out string who);
+			bool? flag = ((!claimed) ? (await Task.Run(() => AwcHostBackups.LiveAsWeLeftIt(root, gtaRoot, rel))) : ((bool?)null));
+			bool? asLeft = flag;
+			bool flag2 = !claimed && asLeft != true;
+			if (flag2)
+			{
+				flag2 = await Task.Run(() => patches.Any((GunSoundAwcPatch p) => GunSoundSfxBuilder.ReadEntry(new GunSoundArchiveRef(p.ArchiveDisk, p.ArchiveRel, p.Inner))?.AsSpan().SequenceEqual(p.Bytes) ?? false));
+			}
+			bool flag3 = flag2;
+			bool flag4 = !claimed && !flag3 && asLeft != true && AwcHostBackups.UntrackedSuspect(AwcUntrackedWindow(), gtaRoot, rel);
+			AwcHostBackups.Plan plan = AwcHostBackups.Decide(exists, claimed, flag3, asLeft, flag4);
+			DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(41, 6);
+			defaultInterpolatedStringHandler.AppendFormatted(rel);
+			defaultInterpolatedStringHandler.AppendLiteral(": копия для режима Rockstar - ");
+			defaultInterpolatedStringHandler.AppendFormatted(plan);
+			defaultInterpolatedStringHandler.AppendLiteral(" (копия ");
+			defaultInterpolatedStringHandler.AppendFormatted(exists ? "есть" : "нет");
+			defaultInterpolatedStringHandler.AppendLiteral(", ");
+			string value;
+			if (claimed)
+			{
+				value = who;
+			}
+			else
+			{
+				string text;
+				if (asLeft.HasValue)
+				{
+					text = ((asLeft != true) ? "архив переписан не нами" : "архив как мы оставили");
+				}
+				else
+				{
+					text = "мы в архив не писали";
+				}
+				value = text;
+			}
+			defaultInterpolatedStringHandler.AppendFormatted(value);
+			defaultInterpolatedStringHandler.AppendFormatted(flag3 ? ", там уже наш банк" : "");
+			defaultInterpolatedStringHandler.AppendFormatted(flag4 ? ", переписан в окне записей без подписи" : "");
+			defaultInterpolatedStringHandler.AppendLiteral(")");
+			GunSoundLog(defaultInterpolatedStringHandler.ToStringAndClear());
+			if (!(await RunAwcHostPlanAsync(gtaRoot, root, rel, plan, AwcHostWhyNot(claimed, who, flag3, flag4), "gunsounds", prettyName, beforeTake)))
+			{
+				return;
+			}
+			string copy = AwcHostBackups.Existing(root, rel);
+			if (copy == null)
+			{
+				return;
+			}
+			string text2 = await Task.Run(() => patches.Select((GunSoundAwcPatch p) =>
+			{
+				byte[] array = GunSoundSfxBuilder.ReadEntry(new GunSoundArchiveRef(copy, p.ArchiveRel, p.Inner));
+				string result = ((array != null && array.Length > 0) ? ((!array.AsSpan().SequenceEqual(p.Bytes)) ? null : ("в копии уже наш " + p.Inner)) : ("в копии нет " + p.Inner));
+				return result;
+			}).FirstOrDefault((string x) => x != null));
+			if (text2 != null)
+			{
+				AwcHostBackups.Drop(root, rel);
+				SessionLog.Warn("gunsounds", $"{prettyName}: копия {rel} не годится ({text2}) - убрал, режим Rockstar этот архив не защитит");
+			}
+		}
+		catch (Exception ex)
+		{
+			SessionLog.Warn("gunsounds", $"{prettyName}: копия {rel} не снята - {ex.GetType().Name}: {ex.Message}");
+		}
+	}
+
+	private static byte[]? AwcOriginalFromHostCopy(string gtaRoot, string hostArchive, string fileName)
+	{
+		try
+		{
+			string rel = AwcHostRel(gtaRoot, hostArchive);
+			string text = AwcHostBackups.Existing(AwcHostBackupRoot(), rel);
+			if (text == null)
+			{
+				return null;
+			}
+			byte[] array = PatchCustomizationSupport.ReadAudioFileFromArchive(text, fileName);
+			return (array != null && array.Length > 0) ? array : null;
+		}
+		catch (Exception)
+		{
+			return null;
+		}
+	}
+
+	private static void HealAwcBackup(string backupFile, byte[] truth, string fileName)
+	{
+		try
+		{
+			if (!File.Exists(backupFile) || !File.ReadAllBytes(backupFile).AsSpan().SequenceEqual(truth))
+			{
+				bool flag = File.Exists(backupFile);
+				File.WriteAllBytes(backupFile, truth);
+				if (flag)
+				{
+					SessionLog.Warn("sounds", fileName + ": сохранённый оригинал .awc не совпадал с файлом Rockstar (снят с уже изменённого архива) - заменён оригиналом из копии архива");
+				}
+			}
+		}
+		catch (Exception)
+		{
 		}
 	}
 
@@ -10148,20 +10377,28 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				select n).Distinct(StringComparer.OrdinalIgnoreCase))
 			{
 				string path = Path.Combine(awcBackupDir, item2);
-				byte[] array;
+				byte[] array2;
 				try
 				{
-					array = (File.Exists(path) ? File.ReadAllBytes(path) : Array.Empty<byte>());
+					byte[] array = PatchCustomizationSupport.ReadAudioFileFromArchive(text, item2);
+					if (array != null && array.Length > 0)
+					{
+						array2 = array;
+					}
+					else
+					{
+						array2 = (File.Exists(path) ? File.ReadAllBytes(path) : Array.Empty<byte>());
+					}
 				}
 				catch
 				{
-					array = Array.Empty<byte>();
+					array2 = Array.Empty<byte>();
 				}
-				if (array.Length != 0)
+				if (array2.Length != 0)
 				{
 					flag2 = true;
-					byte[] array2 = PatchCustomizationSupport.ReadAudioFileFromArchive(archivePath, item2);
-					if (array2 != null && !array2.AsSpan().SequenceEqual(array))
+					byte[] array3 = PatchCustomizationSupport.ReadAudioFileFromArchive(archivePath, item2);
+					if (array3 != null && !array3.AsSpan().SequenceEqual(array2))
 					{
 						flag = true;
 						break;
@@ -10196,6 +10433,17 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			List<string> claimed = (from s in ReadSoundPackSlots(ReadInstallState())
 				where string.Equals(s.Kind, "awc", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(s.ArchiveRel)
 				select s.ArchiveRel).ToList();
+			if (File.Exists(GunSoundSfxStatePath))
+			{
+				GunSoundSfxState gunSoundSfxState = ReadGunSoundSfxState();
+				if (gunSoundSfxState == null)
+				{
+					return;
+				}
+				claimed.AddRange(from a in gunSoundSfxState.Awc ?? new List<GunSoundSfxAwcState>()
+					where !string.IsNullOrWhiteSpace(a.ArchiveRel)
+					select a.ArchiveRel);
+			}
 			List<string> frozen = GameFileSwapper.ReadSet(gtaRoot);
 			List<string> list = await Task.Run(() => AwcHostBackups.PruneUnclaimed(AwcHostBackupRoot(), gtaRoot, claimed, frozen));
 			if (list.Count > 0)
@@ -14238,14 +14486,14 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		string baseYtd = (await ClothingSourceFileAsync("raw/" + target.Folder + "/" + clothingTargetTexture.File)) ?? throw new IOException(Loc.T("error.clothing.colourDownloadFailed"));
 		ClothingCombo.Result merged = await Task.Run(() => ClothingCombo.Merge(combo, 512));
 		byte[] colourYtd = await Task.Run(async () => ClothingWorks.ReplaceTexture(await File.ReadAllBytesAsync(baseYtd), merged.DiffusePng));
-		string text = string.Join(" + ", parts.Select((ClothingWorkPart clothingWorkPart) => clothingWorkPart.Item.Title));
+		string label = string.Join(" + ", parts.Select((ClothingWorkPart clothingWorkPart) => clothingWorkPart.Item.Title));
 		ClothingWork w = new ClothingWork
 		{
 			Id = ClothingWorks.NewId(),
-			Name = (string.IsNullOrWhiteSpace(name) ? (text + " → " + target.Title) : name),
+			Name = (string.IsNullOrWhiteSpace(name) ? (label + " → " + target.Title) : name),
 			Target = target,
 			Source = "combo",
-			SourceLabel = text,
+			SourceLabel = label,
 			HasModel = true,
 			ColourMap = target.Textures.Select((ClothingTargetTexture t) => t.Letter).Distinct().ToDictionary((string l) => l, (string _) => "a"),
 			Parts = parts
@@ -14259,9 +14507,13 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			TargetLetter = "a",
 			File = "tex_a.ytd"
 		});
+		foreach (string note in merged.Notes)
+		{
+			SessionLog.Info("clothing", $"сборная {w.Id} «{label}»: {note}");
+		}
 		foreach (string warning in merged.Warnings)
 		{
-			_ = warning;
+			SessionLog.Warn("clothing", $"сборная {w.Id} «{label}»: {warning}");
 		}
 		ClothingWorks.Save(w);
 		return ClothingWorkDto(w);
@@ -15798,7 +16050,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			return new
 			{
 				items = items,
-				missing = missing
+				missing = (_003C_003Ef__AnonymousType52<IReadOnlyList<string>, DateTime>)missing
 			};
 		}));
 	}
@@ -18112,7 +18364,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		{
 			return null;
 		}
-		string name = string.Concat((suggestedName ?? "").Where((char ch) => !Path.GetInvalidFileNameChars().Contains(ch)));
+		string name = string.Concat((suggestedName ?? "").Where((char ch) => !Enumerable.Contains(Path.GetInvalidFileNameChars(), ch)));
 		if (string.IsNullOrWhiteSpace(name))
 		{
 			name = "picture.png";
@@ -20506,7 +20758,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		string text = MajesticLocator.ReadGamePath();
 		if (text != null && !MajesticLocator.SameFolder(text, gtaRoot))
 		{
-			SessionLog.Warn("состояние", "Majestic запускает игру из ДРУГОЙ папки: " + text + " - моды Miami до Majestic не доходят");
+			SessionLog.Warn("состояние", "Majestic запускает игру из ДРУГОЙ папки: " + text + " - моды Miami до Majestic не доходят" + (MajesticLocator.IsPlainGtaFolder(text) ? "" : " (своя копия игры Majestic без GTA5.exe в корне, например Russia Online - моды туда не ставим)"));
 		}
 		string text2 = Path.Combine(gtaRoot, "update", "update.rpf");
 		string text3 = UpdateRpfLimits.Describe(text2);
@@ -20620,7 +20872,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		string text3 = (flag ? text2 : text);
 		string text4 = MajesticLocator.ReadGamePath();
 		bool majesticElsewhere = text4 != null && LooksLikeGtaFolder(text3) && !MajesticLocator.SameFolder(text4, text3);
-		return new GtaPathInfoDto(text3, text2, text, flag, LooksLikeGtaFolder(text3), text4, majesticElsewhere);
+		return new GtaPathInfoDto(text3, text2, text, flag, LooksLikeGtaFolder(text3), text4, majesticElsewhere, MajesticLocator.IsPlainGtaFolder(text4));
 	}
 
 	public async Task<bool> SetGtaPathOverrideAsync(string path)
@@ -21709,6 +21961,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				InjectResultDto result;
 				try
 				{
+					int num;
+					_ = num - 12;
+					_ = 2;
 					try
 					{
 						try
@@ -28948,7 +29203,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			bool digitsSmallOff = t.DigitsSmallOff;
 			string? barFrameColor = (string.IsNullOrWhiteSpace(t.BarKit) ? t.BarBgColor : null);
 			string? barBigFrameColor = ((t.BarBigOwn ? (!string.IsNullOrWhiteSpace(t.BarBigKit)) : (!string.IsNullOrWhiteSpace(t.BarKit))) ? null : (t.BarBigOwn ? t.BarBigBgColor : t.BarBgColor));
-			return new MinimapTweaks(digits, digitsHpColor, digitsArmorColor, digitsX, digitsY, digitsScale, digitsHpDx, digitsHpDy, digitsArmorDx, digitsArmorDy, digitsBigDx, digitsBigDy, damagePopup, damageColor, healPopup, healColor, popupSize, popupSeconds, popupX, popupY, lowHpThreshold, lowHpColor, hitAlpha, hitFadeSeconds, hitScale, barPosition, barOffsetX, barOffsetY, armorPopup, armorPopupColor, armorPopupX, armorPopupY, customText, customTextColor, customTextX, customTextY, customTextScale, barScale, barHpColor, barArmorColor, barPulseLowHp, barHpGradient, barGradFullColor, barGradMidColor, barGradLowColor, barScaleY, hideNorth, HitNoRedTint: false, digitsFont, hitX, hitY, HitArtBaked: false, barHpTroughColor, barArmorTroughColor, digitsBigHpFx, digitsBigArFx, digitsBigMode, digitsBigGap, digitsBigScale, barBigPosition, popupRot, armorPopupRot, barBigOwn, barBigHpColor, barBigArmorColor, barBigHpTroughColor, barBigArmorTroughColor, digitsBigOwn, digitsBigHpColor, digitsBigArmorColor, barBigNoBg, barBigScale, barBigScaleY, digitsHpRot, digitsArmorRot, digitsBigHpRot, digitsBigArRot, digitsBigHpFy, digitsBigArFy, digitsSmallOff, barFrameColor, barBigFrameColor, !string.IsNullOrWhiteSpace(t.BarKit), t.BarBigOwn ? (!string.IsNullOrWhiteSpace(t.BarBigKit)) : (!string.IsNullOrWhiteSpace(t.BarKit)), t.BarHpFx, t.BarHpFxFrom, t.BarHpFxTo, t.BarHpFxSpeed, t.BarHpFxPower, t.BarArFx, t.BarArFxFrom, t.BarArFxTo, t.BarArFxSpeed, t.BarArFxPower, t.BarFxHit, t.BarLayout, t.BarHpCx, t.BarHpCy, t.BarHpLen, t.BarHpRot, t.BarArCx, t.BarArCy, t.BarArLen, t.BarArRot, t.IconHp, t.IconAr, t.IconHpColor, t.IconArColor, t.IconHpX, t.IconHpY, t.IconArX, t.IconArY, t.IconSize, MapMinimapBorder(t.Border), MapMinimapBorder(t.BorderBig), t.BorderBigMode, MapMinimapGps(t.Gps), MapMinimapMarkers(t.Markers), t.BarAbCx, t.BarAbCy, t.BarAbLen, t.BarAbRot, t.BarAbHide, MapMinimapBlips(t.Blips));
+			return new MinimapTweaks(digits, digitsHpColor, digitsArmorColor, digitsX, digitsY, digitsScale, digitsHpDx, digitsHpDy, digitsArmorDx, digitsArmorDy, digitsBigDx, digitsBigDy, damagePopup, damageColor, healPopup, healColor, popupSize, popupSeconds, popupX, popupY, lowHpThreshold, lowHpColor, hitAlpha, hitFadeSeconds, hitScale, barPosition, barOffsetX, barOffsetY, armorPopup, armorPopupColor, armorPopupX, armorPopupY, customText, customTextColor, customTextX, customTextY, customTextScale, barScale, barHpColor, barArmorColor, barPulseLowHp, barHpGradient, barGradFullColor, barGradMidColor, barGradLowColor, barScaleY, hideNorth, HitNoRedTint: false, digitsFont, hitX, hitY, HitArtBaked: false, barHpTroughColor, barArmorTroughColor, digitsBigHpFx, digitsBigArFx, digitsBigMode, digitsBigGap, digitsBigScale, barBigPosition, popupRot, armorPopupRot, barBigOwn, barBigHpColor, barBigArmorColor, barBigHpTroughColor, barBigArmorTroughColor, digitsBigOwn, digitsBigHpColor, digitsBigArmorColor, barBigNoBg, barBigScale, barBigScaleY, digitsHpRot, digitsArmorRot, digitsBigHpRot, digitsBigArRot, digitsBigHpFy, digitsBigArFy, digitsSmallOff, barFrameColor, barBigFrameColor, !string.IsNullOrWhiteSpace(t.BarKit), t.BarBigOwn ? (!string.IsNullOrWhiteSpace(t.BarBigKit)) : (!string.IsNullOrWhiteSpace(t.BarKit)), t.BarHpFx, t.BarHpFxFrom, t.BarHpFxTo, t.BarHpFxSpeed, t.BarHpFxPower, t.BarArFx, t.BarArFxFrom, t.BarArFxTo, t.BarArFxSpeed, t.BarArFxPower, t.BarFxHit, t.BarLayout, t.BarHpCx, t.BarHpCy, t.BarHpLen, t.BarHpRot, t.BarArCx, t.BarArCy, t.BarArLen, t.BarArRot, t.IconHp, t.IconAr, t.IconHpColor, t.IconArColor, t.IconHpX, t.IconHpY, t.IconArX, t.IconArY, t.IconSize, MapMinimapBorder(t.Border), MapMinimapBorder(t.BorderBig), t.BorderBigMode, MapMinimapGps(t.Gps), MapMinimapMarkers(t.Markers), t.BarAbCx, t.BarAbCy, t.BarAbLen, t.BarAbRot, t.BarAbHide, MapMinimapBlips(t.Blips), t.HitBigFill == true);
 		}
 		return null;
 	}
@@ -34990,7 +35245,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			catch
 			{
 			}
-			string text2 = (flag3 ? GameFileSwapper.StaleReason(gtaRoot) : null);
+			string file = null;
+			string text2 = (flag3 ? GameFileSwapper.StaleReason(gtaRoot, out file) : null);
 			bool flag5 = text2 != null;
 			string staleAtUtc = null;
 			if (flag5)
@@ -35013,7 +35269,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			{
 				agentAlive = mode.Enabled;
 			}
-			return new HotSwapStatusDto(mode.Enabled, flag6 || (flag & flag2), flag3, flag4, agentAlive, HotSwapPaths.ImageRoot(gtaRoot, method, mode.StoreRoot), note, (int)method, manual, flag5, text2, staleAtUtc, manual && mode.Enabled && !flag4 && HotSwapManual.IsWaiting, platform, hasMods, wipedId, wipedName);
+			return new HotSwapStatusDto(mode.Enabled, flag6 || (flag & flag2), flag3, flag4, agentAlive, HotSwapPaths.ImageRoot(gtaRoot, method, mode.StoreRoot), note, (int)method, manual, flag5, text2, staleAtUtc, manual && mode.Enabled && !flag4 && HotSwapManual.IsWaiting, platform, hasMods, wipedId, wipedName, (file == null) ? null : Path.GetFileName(file));
 		}
 		catch (Exception ex)
 		{
@@ -35092,12 +35348,14 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				agentTornDown = true;
 				List<string> dropped = new List<string>();
 				List<string> lost = new List<string>();
+				bool update2Replaced = false;
 				if (GameFileSwapper.ReadSet(gtaRoot).Count > 0)
 				{
 					EmitInstallProgress("hotswap", prettyName, "injecting", 25, null, Loc.T("progress.hotswap.dismantlingImage"));
 					await Task.Run(() =>
 					{
 						AdoptRockstarSfxStockBeforeUnfreeze(gtaRoot, "Rebuild");
+						update2Replaced = Update2CleanCopy.ReplacedUnderMode(gtaRoot);
 						if (!GameFileSwapper.Unfreeze(gtaRoot, swapMethod, out string error, out List<string> dropped2, out List<string> lost2))
 						{
 							throw new InvalidOperationException(error);
@@ -35157,6 +35415,12 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				{
 					HotSwapLog.Write("мост", "Rebuild: обновление чистой копии не удалось (не критично)", ex);
 				}
+				bool u2Replaced = update2Replaced;
+				List<string> notBack = dropped.Concat(lost).ToList();
+				await Task.Run(() =>
+				{
+					RefreshUpdate2CopyAfterUnfreeze(gtaRoot, u2Replaced, notBack, "Rebuild", always: true);
+				});
 				bool updateLost = lost.Any((string r) => string.Equals(r, "update\\update.rpf", StringComparison.OrdinalIgnoreCase));
 				bool tornRestored = false;
 				int num;
@@ -35168,14 +35432,14 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						if (localCleanRpfPath != null)
 						{
 							num = (File.Exists(localCleanRpfPath) ? 1 : 0);
-							goto IL_082e;
+							goto IL_08f8;
 						}
 					}
 					num = 0;
-					goto IL_082e;
+					goto IL_08f8;
 				}
-				goto IL_0941;
-				IL_082e:
+				goto IL_0a0b;
+				IL_08f8:
 				if (num != 0)
 				{
 					HotSwapLog.Write("мост", "Rebuild: update.rpf в игре не чистый, а мода в нём уже нет (переписан под подставленными модами) - это недописанный ремонт Rockstar, кладу чистую копию поверх");
@@ -35194,8 +35458,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					}
 				}
 				ForgetReduxInstallState("hotswap-rebuild: моды в update.rpf погибли под ремонтом Rockstar");
-				goto IL_0941;
-				IL_0941:
+				goto IL_0a0b;
+				IL_0a0b:
 				bool flag = lost.Any((string r) => r.EndsWith("patchday18ng\\dlc.rpf", StringComparison.OrdinalIgnoreCase));
 				bool gunsRestored = false;
 				if (flag && !updateLost)
@@ -35362,7 +35626,6 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					return new InjectResultDto(Success: true, null, gtaRoot);
 				}
 				string agentExe = (needsAgent ? ResolveAgentExe() : null);
-				string value2;
 				List<string> p24Unprotected;
 				if (enabled)
 				{
@@ -35436,6 +35699,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 							}
 						}
 					}
+					string value2;
 					foreach (KeyValuePair<string, string> item4 in AwcHostCleanSources(gtaRoot, ReadSoundPackSlots(ReadInstallState())))
 					{
 						item4.Deconstruct(out key, out value2);
@@ -35444,6 +35708,17 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						if (cleanSources.TryAdd(text8, text9))
 						{
 							HotSwapLog.Write("мост", "SetEnabled(true): " + text8 + " - в архиве .awc звукового пака, источник - копия архива " + text9);
+						}
+					}
+					GunSoundSfxModeHold gunDlc = await Task.Run(() => GunSoundSfxDlcHold(gtaRoot, cleanSources.Keys.ToList()));
+					foreach (KeyValuePair<string, string> source3 in gunDlc.Sources)
+					{
+						source3.Deconstruct(out value2, out key);
+						string text10 = value2;
+						string text11 = key;
+						if (cleanSources.TryAdd(text10, text11))
+						{
+							HotSwapLog.Write("мост", "SetEnabled(true): " + text10 + " - в архиве банки «Звуков оружия», источник - копия архива " + text11);
 						}
 					}
 					(string, string) tuple2 = await Task.Run(() => (Path: Update2CleanCopy.CleanSource(Update2CleanCopy.FolderFor(gtaRoot), gtaRoot, out string why2), Why: why2));
@@ -35497,9 +35772,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 							HotSwapLog.Write("мост", "SetEnabled(true): отказ - наши правки в update2.rpf, режим его не замораживает: " + string.Join(", ", list2.Select((OtherTweaksService.Tweak t) => t.Id)));
 							string errorMessage4 = Loc.T("error.hotswap.update2TweaksOutsideMode", ("tweaks", string.Join(", ", list2.Select((OtherTweaksService.Tweak t) =>
 							{
-								string text12 = "progress.display.tweak." + t.Id;
-								string text13 = Loc.T(text12);
-								return (!string.IsNullOrWhiteSpace(text13) && !(text13 == text12)) ? text13 : t.Id;
+								string text14 = "progress.display.tweak." + t.Id;
+								string text15 = Loc.T(text14);
+								return (!string.IsNullOrWhiteSpace(text15) && !(text15 == text14)) ? text15 : t.Id;
 							}))));
 							EmitInstallProgress("hotswap", prettyName, "error", 0, errorMessage4);
 							return new InjectResultDto(Success: false, errorMessage4, null);
@@ -35530,11 +35805,12 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						EmitInstallProgress("hotswap", prettyName, "error", 0, errorMessage6);
 						return new InjectResultDto(Success: false, errorMessage6, null);
 					}
-					List<string> list5 = GunSoundSfxArchivesOutsideRockstarMode(gtaRoot, cleanSources.Keys);
+					var (list5, list6) = GunSoundSfxArchivesOutsideRockstarMode(gtaRoot, cleanSources.Keys, gunDlc);
 					if (list5.Count > 0)
 					{
-						HotSwapLog.Write("мост", "SetEnabled(true): отказ - банки «Звуков оружия» (волны) в архивах вне режима: " + string.Join(", ", list5));
-						string errorMessage7 = Loc.T("error.hotswap.gunSoundsOutsideMode", ("archives", string.Join(", ", list5.Take(3).Select(AmbientArchiveShortName)) + ((list5.Count > 3) ? ", …" : "")));
+						HotSwapLog.Write("мост", $"SetEnabled(true): отказ - банки «Звуков оружия» (волны) в архивах вне режима: {string.Join(", ", list5)}; стволы: {string.Join(", ", list6)}");
+						string errorMessage7 = Loc.T(list5.All(AwcHostBackups.Eligible) ? "error.hotswap.gunSoundsNoArchiveCopy" : "error.hotswap.gunSoundsOutsideMode", ("guns", string.Join(", ", from g in list6.Take(6)
+							select "«" + g + "»") + ((list6.Count > 6) ? ", …" : "")), ("archives", string.Join(", ", list5.Take(3).Select(AmbientArchiveShortName)) + ((list5.Count > 3) ? ", …" : "")));
 						EmitInstallProgress("hotswap", prettyName, "error", 0, errorMessage7);
 						return new InjectResultDto(Success: false, errorMessage7, null);
 					}
@@ -35610,7 +35886,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						if (!CreateAgentTask(agentExe, out string output2))
 						{
 							HotSwapLog.Write("мост", "SetEnabled(true): schtasks /Create не удался, откатываю заморозку. Вывод: " + output2.Trim());
-							GameFileSwapper.Unfreeze(gtaRoot, swapMethod, out value2);
+							GameFileSwapper.Unfreeze(gtaRoot, swapMethod, out key);
 							string errorMessage10 = Loc.T("error.agent.registerFailedPrefix") + output2.Trim();
 							EmitInstallProgress("hotswap", prettyName, "error", 0, errorMessage10);
 							return new InjectResultDto(Success: false, errorMessage10, null);
@@ -35642,25 +35918,25 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						}
 					}
 					HotSwapLog.Write("мост", "SetEnabled(true): итог - режим включён");
-					string text10 = (needsAgent ? Loc.T("progress.hotswap.enabledWithAgent") : Loc.T("progress.hotswap.enabledManual"));
+					string text12 = (needsAgent ? Loc.T("progress.hotswap.enabledWithAgent") : Loc.T("progress.hotswap.enabledManual"));
 					if (!HotSwapPlan.For(swapMethod).KillGameBeforeReturn && RockstarRepairWatch.Probe(gtaRoot).LauncherAlive)
 					{
-						text10 = text10 + " " + Loc.T("progress.hotswap.enabledRockstarAliveWarning");
+						text12 = text12 + " " + Loc.T("progress.hotswap.enabledRockstarAliveWarning");
 						HotSwapLog.Write("мост", "SetEnabled(true): Rockstar Launcher запущен - предупреждение показано в интерфейсе");
 					}
 					if (IsInstalledBuildWiped(gtaRoot, ReadInstallState()))
 					{
-						text10 = text10 + " " + Loc.T("progress.hotswap.enabledBuildWiped");
+						text12 = text12 + " " + Loc.T("progress.hotswap.enabledBuildWiped");
 						HotSwapLog.Write("мост", "SetEnabled(true): сборка числится установленной, но update.rpf в игре чистый и в образ не попал - предупреждение показано");
 					}
 					try
 					{
-						List<(string, string)> list6 = SoundPackFilesAtStock(ReadInstallState(), gtaRoot);
-						if (list6.Count > 0)
+						List<(string, string)> list7 = SoundPackFilesAtStock(ReadInstallState(), gtaRoot);
+						if (list7.Count > 0)
 						{
-							string item2 = string.Join(", ", list6.Select(((string File, string Pack) x) => x.Pack).Distinct(StringComparer.OrdinalIgnoreCase));
-							text10 = text10 + " " + Loc.T("progress.hotswap.enabledSoundsAtStock", ("packs", item2));
-							HotSwapLog.Write("мост", "SetEnabled(true): звуки наборов числятся, но в игре сток и в образ они не попали [" + string.Join(", ", list6.Select(((string File, string Pack) x) => x.File + " (" + x.Pack + ")")) + "] - предупреждение показано");
+							string item2 = string.Join(", ", list7.Select(((string File, string Pack) x) => x.Pack).Distinct(StringComparer.OrdinalIgnoreCase));
+							text12 = text12 + " " + Loc.T("progress.hotswap.enabledSoundsAtStock", ("packs", item2));
+							HotSwapLog.Write("мост", "SetEnabled(true): звуки наборов числятся, но в игре сток и в образ они не попали [" + string.Join(", ", list7.Select(((string File, string Pack) x) => x.File + " (" + x.Pack + ")")) + "] - предупреждение показано");
 						}
 					}
 					catch (Exception ex5)
@@ -35669,20 +35945,20 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					}
 					if (p24Unprotected.Count > 0)
 					{
-						text10 = text10 + " " + Loc.T("progress.hotswap.enabledLatePackUnprotected", ("sections", string.Join(", ", WearPackRockstarMode.Sections(p24Unprotected))));
+						text12 = text12 + " " + Loc.T("progress.hotswap.enabledLatePackUnprotected", ("sections", string.Join(", ", WearPackRockstarMode.Sections(p24Unprotected))));
 						HotSwapLog.Write("мост", "SetEnabled(true): patch2024_01 вне режима (" + string.Join(", ", p24Unprotected) + ") - предупреждение показано");
 					}
 					if (pd11Unprotected != null)
 					{
-						text10 = text10 + " " + Loc.T("progress.hotswap.enabledPatchday11Unprotected", ("reason", pd11Unprotected));
+						text12 = text12 + " " + Loc.T("progress.hotswap.enabledPatchday11Unprotected", ("reason", pd11Unprotected));
 						HotSwapLog.Write("мост", "SetEnabled(true): patchday11ng вне режима (оригинал не скачался) - предупреждение показано");
 					}
 					if (clothingNotInGame)
 					{
-						text10 = text10 + " " + Loc.T("progress.hotswap.enabledClothingNotInGame");
+						text12 = text12 + " " + Loc.T("progress.hotswap.enabledClothingNotInGame");
 						HotSwapLog.Write("мост", "SetEnabled(true): замененки одежды числятся установленными, но в patchday11ng/patch2024_01 их нет - предупреждение показано");
 					}
-					EmitInstallProgress("hotswap", prettyName, "done", 100, null, text10);
+					EmitInstallProgress("hotswap", prettyName, "done", 100, null, text12);
 					return new InjectResultDto(Success: true, null, gtaRoot);
 				}
 				HotSwapMode hotSwapMode = HotSwapModeStore.Read();
@@ -35692,7 +35968,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				EmitInstallProgress("hotswap", prettyName, "injecting", 30, null, Loc.T("progress.hotswap.disabling"));
 				DeleteAgentTask();
 				KillHotSwapAgent(frozenRoot);
-				HotSwapRecovery.EnsureConsistent(frozenRoot, out value2);
+				HotSwapRecovery.EnsureConsistent(frozenRoot, out key);
 				List<string> droppedOff = new List<string>();
 				p24Unprotected = GameFileSwapper.ReadSet(frozenRoot);
 				if (p24Unprotected.Count > 0 && !File.Exists(Path.Combine(frozenRoot, "GTA5.exe")))
@@ -35709,12 +35985,14 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					await Task.Run(() =>
 					{
 						AdoptRockstarSfxStockBeforeUnfreeze(frozenRoot, "SetEnabled(false)");
+						bool replacedBefore = Update2CleanCopy.ReplacedUnderMode(frozenRoot);
 						if (!GameFileSwapper.Unfreeze(frozenRoot, swapMethod, out string error, out List<string> dropped, out List<string> lost))
 						{
 							throw new InvalidOperationException(error);
 						}
 						droppedOff = dropped;
 						HealUpdate2RefsAfterUnfreeze(frozenRoot, dropped.Concat(lost), "SetEnabled(false)");
+						RefreshUpdate2CopyAfterUnfreeze(frozenRoot, replacedBefore, dropped.Concat(lost), "SetEnabled(false)");
 					});
 				}
 				HotSwapModeStore.Write(new HotSwapMode
@@ -35739,9 +36017,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				{
 					HotSwapLog.Write("мост", $"SetEnabled({enabled}): ошибка", ex6);
 				}
-				string value2 = ((!num2) ? HotSwapFailureText(ex6.Message) : (await HotSwapNothingToFreezeTextAsync(errGtaRoot, ex6.Message)));
-				string text11 = value2;
-				string errorMessage11 = Loc.T("progress.display.rockstarModePrefix") + text11;
+				string key = ((!num2) ? HotSwapFailureText(ex6.Message) : (await HotSwapNothingToFreezeTextAsync(errGtaRoot, ex6.Message)));
+				string text13 = key;
+				string errorMessage11 = Loc.T("progress.display.rockstarModePrefix") + text13;
 				EmitInstallProgress("hotswap", prettyName, "error", 0, errorMessage11);
 				return new InjectResultDto(Success: false, errorMessage11, null);
 			}
@@ -36585,6 +36863,18 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				EmitInstallProgress("other-zalazy", pretty, "error", 0, Loc.T("error.updateRpfNotFound"));
 				return new InjectResultDto(Success: false, Loc.T("error.updateRpfPathNotFound", ("updateRpf", updateRpf)), null);
 			}
+			bool flag = enabled;
+			string zalBlocked = default;
+			if (flag)
+			{
+				zalBlocked = await OverlayAddBlockedAsync(updateRpf, OverlayModDetector.Kind.Zalazy, () => ZalazyService.IsApplied(updateRpf));
+				flag = zalBlocked != null;
+			}
+			if (flag)
+			{
+				EmitInstallProgress("other-zalazy", pretty, "error", 0, zalBlocked);
+				return new InjectResultDto(Success: false, zalBlocked, null);
+			}
 			RpfUndoLog undo = null;
 			try
 			{
@@ -36610,8 +36900,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					return PatchCustomizationSupport.FixLiveArchiveChecksums(updateRpf, Array.Empty<string>());
 				})))
 				{
-					bool flag = TryUndo(undo, "other.zalazy");
-					string errorMessage = Loc.T("error.climbs.notAppliedArchiveFix") + Loc.T("error.checkAvReinstallLauncher") + (flag ? Loc.T("error.animPackRolledBack") : Loc.T("error.animPackRollbackFailed"));
+					bool flag2 = TryUndo(undo, "other.zalazy");
+					string errorMessage = Loc.T("error.climbs.notAppliedArchiveFix") + Loc.T("error.checkAvReinstallLauncher") + (flag2 ? Loc.T("error.animPackRolledBack") : Loc.T("error.animPackRollbackFailed"));
 					EmitInstallProgress("other-zalazy", pretty, "error", 0, errorMessage);
 					return new InjectResultDto(Success: false, errorMessage, null);
 				}
@@ -36865,9 +37155,15 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			using IDisposable _rpfProbe = await UpdateRpfMutex.TryAcquireAsync("probe:overlays", ProbeLockWait);
 			if (_rpfProbe == null)
 			{
-				return ProbeSkipped(new OverlayDetectDto(ForeignZalazy: false, ForeignGreenZone: false), "overlays");
+				return ProbeSkipped(SavedOverlays(), "overlays");
 			}
-			return await DetectOverlaysCoreAsync();
+			(OverlayDetectDto, bool) tuple = await DetectOverlaysCoreAsync();
+			var (overlayDetectDto, _) = tuple;
+			if (tuple.Item2)
+			{
+				_overlaysLast = (OverlaysBuildKey(), overlayDetectDto);
+			}
+			return overlayDetectDto;
 		}
 		finally
 		{
@@ -36875,7 +37171,100 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 	}
 
-	private async Task<OverlayDetectDto> DetectOverlaysCoreAsync()
+	private string OverlaysBuildKey()
+	{
+		InstallState installState = ReadInstallState();
+		return $"{installState?.ReduxId}|{installState?.VersionId}";
+	}
+
+	private OverlayDetectDto SavedOverlays()
+	{
+		string text = OverlaysBuildKey();
+		(string, OverlayDetectDto)? overlaysLast = _overlaysLast;
+		if (overlaysLast.HasValue)
+		{
+			(string, OverlayDetectDto) valueOrDefault = overlaysLast.GetValueOrDefault();
+			if (valueOrDefault.Item1 == text)
+			{
+				return valueOrDefault.Item2;
+			}
+		}
+		OverlayModDetector.DetectResult detectResult = null;
+		lock (_reduxOverlaysCache)
+		{
+			if (_reduxOverlaysCache.TryGetValue(text, out OverlayModDetector.DetectResult value))
+			{
+				detectResult = value;
+			}
+		}
+		if ((object)detectResult == null)
+		{
+			return new OverlayDetectDto(ForeignZalazy: false, ForeignGreenZone: false);
+		}
+		CustomizationDraftDto customizationDraftDto = ReadInstallState()?.CustomizationDraft;
+		return new OverlayDetectDto(detectResult.ForeignZalazy, detectResult.ForeignGreenZone, detectResult.ForeignBackpack, detectResult.ForeignProstrel, detectResult.ReduxZalazy, detectResult.ReduxGreenZone, detectResult.ReduxProstrel, detectResult.ForeignMcl, ReduxMclChoice.InRedux(detectResult.ReduxMcl, detectResult.ReduxMclHatemods, customizationDraftDto?.MclAnalog, customizationDraftDto?.MclHatemodsOff ?? false), detectResult.ReduxBackpack, detectResult.ReduxZapretki, detectResult.ForeignZapretki);
+	}
+
+	private async Task<string?> OverlayAddBlockedAsync(string updateRpf, OverlayModDetector.Kind kind, Func<bool> oursInGame)
+	{
+		_ = 2;
+		try
+		{
+			if (await Task.Run(oursInGame))
+			{
+				return null;
+			}
+			await _detectOverlaysGate.WaitAsync();
+			OverlayModDetector.DetectResult detectResult;
+			try
+			{
+				detectResult = await OverlayDetectMemoAsync(updateRpf);
+			}
+			finally
+			{
+				_detectOverlaysGate.Release();
+			}
+			var (flag, flag2, value) = kind switch
+			{
+				OverlayModDetector.Kind.Zalazy => (detectResult.ReduxZalazy, detectResult.ForeignZalazy, "залазы"), 
+				OverlayModDetector.Kind.GreenZone => (detectResult.ReduxGreenZone, detectResult.ForeignGreenZone, "зелёные зоны"), 
+				OverlayModDetector.Kind.Prostrel => (detectResult.ReduxProstrel, detectResult.ForeignProstrel, "прострелы"), 
+				OverlayModDetector.Kind.Zapretki => (detectResult.ReduxZapretki, detectResult.ForeignZapretki, "запретки"), 
+				OverlayModDetector.Kind.Matka => (detectResult.ReduxMatka, detectResult.ForeignMatka, "зоны матки"), 
+				_ => (false, false, kind.ToString()), 
+			};
+			if (!flag && !flag2)
+			{
+				return null;
+			}
+			DefaultInterpolatedStringHandler defaultInterpolatedStringHandler = new DefaultInterpolatedStringHandler(49, 3);
+			defaultInterpolatedStringHandler.AppendFormatted(value);
+			defaultInterpolatedStringHandler.AppendLiteral(": в игре уже стоят ");
+			defaultInterpolatedStringHandler.AppendFormatted(flag ? "свои у редукса" : "чужие");
+			defaultInterpolatedStringHandler.AppendLiteral(" - наш пак поверх не ставлю ");
+			defaultInterpolatedStringHandler.AppendLiteral("[");
+			object values;
+			if (!flag)
+			{
+				IReadOnlyList<string> readOnlyList = Array.Empty<string>();
+				values = readOnlyList;
+			}
+			else
+			{
+				values = detectResult.ReduxPaths ?? Array.Empty<string>();
+			}
+			defaultInterpolatedStringHandler.AppendFormatted(string.Join(",", (IEnumerable<string?>)values));
+			defaultInterpolatedStringHandler.AppendLiteral("]");
+			SessionLog.Info("other-overlay-add", defaultInterpolatedStringHandler.ToStringAndClear());
+			return Loc.T(flag ? "error.overlayAdd.inRedux" : "error.overlayAdd.foreign");
+		}
+		catch (Exception)
+		{
+			return null;
+		}
+	}
+
+	private async Task<(OverlayDetectDto Dto, bool Ok)> DetectOverlaysCoreAsync()
 	{
 		_ = 1;
 		try
@@ -36883,24 +37272,24 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			string text = await GetGtaPathAsync();
 			if (string.IsNullOrWhiteSpace(text))
 			{
-				return new OverlayDetectDto(ForeignZalazy: false, ForeignGreenZone: false);
+				return (Dto: new OverlayDetectDto(ForeignZalazy: false, ForeignGreenZone: false), Ok: false);
 			}
 			string updateRpf = Path.Combine(text, "update", "update.rpf");
 			if (!File.Exists(updateRpf))
 			{
-				return new OverlayDetectDto(ForeignZalazy: false, ForeignGreenZone: false);
+				return (Dto: new OverlayDetectDto(ForeignZalazy: false, ForeignGreenZone: false), Ok: false);
 			}
 			OverlayModDetector.DetectResult detectResult = await OverlayDetectMemoAsync(updateRpf);
 			SessionLog.Info("other-detect", $"{updateRpf}: zalazy={detectResult.ForeignZalazy} green={detectResult.ForeignGreenZone} backpack={detectResult.ForeignBackpack} prostrel={detectResult.ForeignProstrel} capt={detectResult.ForeignCapt} reduxCapt={detectResult.ReduxCapt} zpaths=[{string.Join(",", detectResult.ZalazyPaths)}] gpaths=[{string.Join(",", detectResult.GreenZonePaths)}] bpaths=[{string.Join(",", detectResult.BackpackPaths)}] ppaths=[{string.Join(",", detectResult.ProstrelPaths ?? Array.Empty<string>())}] redux: zalazy={detectResult.ReduxZalazy} green={detectResult.ReduxGreenZone} prostrel={detectResult.ReduxProstrel} backpack={detectResult.ReduxBackpack} mcl={detectResult.ReduxMcl} mclHatemods={detectResult.ReduxMclHatemods} foreignMcl={detectResult.ForeignMcl} zapretki={detectResult.ReduxZapretki} foreignZapretki={detectResult.ForeignZapretki} [{string.Join(",", detectResult.ZapretkiPaths ?? Array.Empty<string>())}] rpaths=[{string.Join(",", detectResult.ReduxPaths ?? Array.Empty<string>())}]");
 			CustomizationDraftDto customizationDraftDto = ReadInstallState()?.CustomizationDraft;
 			bool reduxMcl = ReduxMclChoice.InRedux(detectResult.ReduxMcl, detectResult.ReduxMclHatemods, customizationDraftDto?.MclAnalog, customizationDraftDto?.MclHatemodsOff ?? false);
-			return new OverlayDetectDto(detectResult.ForeignZalazy, detectResult.ForeignGreenZone, detectResult.ForeignBackpack, detectResult.ForeignProstrel, detectResult.ReduxZalazy, detectResult.ReduxGreenZone, detectResult.ReduxProstrel, detectResult.ForeignMcl, reduxMcl, detectResult.ReduxBackpack, detectResult.ReduxZapretki, detectResult.ForeignZapretki);
+			return (Dto: new OverlayDetectDto(detectResult.ForeignZalazy, detectResult.ForeignGreenZone, detectResult.ForeignBackpack, detectResult.ForeignProstrel, detectResult.ReduxZalazy, detectResult.ReduxGreenZone, detectResult.ReduxProstrel, detectResult.ForeignMcl, reduxMcl, detectResult.ReduxBackpack, detectResult.ReduxZapretki, detectResult.ForeignZapretki), Ok: true);
 		}
 		catch (Exception ex)
 		{
 			SessionLog.Error("other-detect", "detect failed", ex);
 			ProbeFailed();
-			return new OverlayDetectDto(ForeignZalazy: false, ForeignGreenZone: false);
+			return (Dto: new OverlayDetectDto(ForeignZalazy: false, ForeignGreenZone: false), Ok: false);
 		}
 	}
 
@@ -36916,6 +37305,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				"mcl" => OverlayModDetector.Kind.Mcl, 
 				"capt" => OverlayModDetector.Kind.Capt, 
 				"zapretki" => OverlayModDetector.Kind.Zapretki, 
+				"matka" => OverlayModDetector.Kind.Matka, 
 				_ => OverlayModDetector.Kind.Zalazy, 
 			};
 			string pretty = overlayKind switch
@@ -36926,6 +37316,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				OverlayModDetector.Kind.Mcl => Loc.T("progress.display.foreignStripMcl"), 
 				OverlayModDetector.Kind.Capt => Loc.T("progress.display.foreignStripCaptZones"), 
 				OverlayModDetector.Kind.Zapretki => Loc.T("progress.display.foreignStripZapretki"), 
+				OverlayModDetector.Kind.Matka => Loc.T("progress.display.foreignStripMatka"), 
 				_ => Loc.T("progress.display.foreignStripZalazy"), 
 			};
 			if (includeRedux)
@@ -36938,6 +37329,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					OverlayModDetector.Kind.Mcl => "progress.display.reduxStripMcl", 
 					OverlayModDetector.Kind.Capt => "progress.display.reduxStripCaptZones", 
 					OverlayModDetector.Kind.Zapretki => "progress.display.reduxStripZapretki", 
+					OverlayModDetector.Kind.Matka => "progress.display.reduxStripMatka", 
 					_ => "progress.display.reduxStripZalazy", 
 				});
 			}
@@ -37260,6 +37652,18 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				EmitInstallProgress("other-greenzone", pretty, "error", 0, Loc.T("error.updateRpfNotFound"));
 				return new InjectResultDto(Success: false, Loc.T("error.updateRpfPathNotFound", ("updateRpf", updateRpf)), null);
 			}
+			bool flag = enabled;
+			string gzBlocked = default;
+			if (flag)
+			{
+				gzBlocked = await OverlayAddBlockedAsync(updateRpf, OverlayModDetector.Kind.GreenZone, () => GreenZoneService.IsApplied(updateRpf));
+				flag = gzBlocked != null;
+			}
+			if (flag)
+			{
+				EmitInstallProgress("other-greenzone", pretty, "error", 0, gzBlocked);
+				return new InjectResultDto(Success: false, gzBlocked, null);
+			}
 			RpfUndoLog undo = null;
 			WorldCoreShadow.Dry zonesShadow = null;
 			byte[] zonesPack = null;
@@ -37274,7 +37678,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				EmitInstallProgress("other-greenzone", pretty, "injecting", 45, null, enabled ? Loc.T("progress.common.registeringInGame") : Loc.T("progress.common.unregistering"));
 				WorldCoreShadow.Settle();
 				zonesSw.Restart();
-				bool flag = await Task.Run(() =>
+				bool flag2 = await Task.Run(() =>
 				{
 					if (enabled)
 					{
@@ -37287,12 +37691,12 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					EmitInstallProgress("other-greenzone", pretty, "injecting", 75, null, Loc.T("install.reencryptingUpdateRpf"));
 					return PatchCustomizationSupport.FixLiveArchiveChecksums(updateRpf, Array.Empty<string>());
 				});
-				WorldOverlayShadow.ZonesFinish(zonesShadow, updateRpf, green: true, zonesPack, flag ? null : "ArchiveFix", zonesSw.ElapsedMilliseconds);
+				WorldOverlayShadow.ZonesFinish(zonesShadow, updateRpf, green: true, zonesPack, flag2 ? null : "ArchiveFix", zonesSw.ElapsedMilliseconds);
 				zonesShadow = null;
-				if (!flag)
+				if (!flag2)
 				{
-					bool flag2 = TryUndo(undo, "other.greenzone");
-					string errorMessage = Loc.T("error.greenZones.notAppliedArchiveFix") + Loc.T("error.checkAvReinstallLauncher") + (flag2 ? Loc.T("error.animPackRolledBack") : Loc.T("error.animPackRollbackFailed"));
+					bool flag3 = TryUndo(undo, "other.greenzone");
+					string errorMessage = Loc.T("error.greenZones.notAppliedArchiveFix") + Loc.T("error.checkAvReinstallLauncher") + (flag3 ? Loc.T("error.animPackRolledBack") : Loc.T("error.animPackRollbackFailed"));
 					EmitInstallProgress("other-greenzone", pretty, "error", 0, errorMessage);
 					return new InjectResultDto(Success: false, errorMessage, null);
 				}
@@ -38818,6 +39222,18 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				EmitInstallProgress("other-prostrel", pretty, "error", 0, Loc.T("error.updateRpfNotFound"));
 				return new InjectResultDto(Success: false, Loc.T("error.updateRpfPathNotFound", ("updateRpf", updateRpf)), null);
 			}
+			bool flag = enabled;
+			string prBlocked = default;
+			if (flag)
+			{
+				prBlocked = await OverlayAddBlockedAsync(updateRpf, OverlayModDetector.Kind.Prostrel, () => ProstrelService.IsApplied(updateRpf));
+				flag = prBlocked != null;
+			}
+			if (flag)
+			{
+				EmitInstallProgress("other-prostrel", pretty, "error", 0, prBlocked);
+				return new InjectResultDto(Success: false, prBlocked, null);
+			}
 			RpfUndoLog undo = null;
 			try
 			{
@@ -40323,7 +40739,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			VectorMapCreator.BuildResult buildResult;
 			try
 			{
-				buildResult = await Task.Run(() => VectorMapCreator.Build(staged, map, new VectorMapCreator.BuildOptions(removeWater ? ((uint?)null) : sea, mapPhotos, mapStrokes, removeWater, ToReliefOptions(relief), layerOrder, ToLabelErase(labelErase)), built));
+				buildResult = await Task.Run(() => VectorMapCreator.Build(staged, map, new VectorMapCreator.BuildOptions(removeWater ? ((uint?)null) : sea, mapPhotos, mapStrokes, removeWater, ToReliefOptions(relief), layerOrder, ToLabelErase(labelErase), ForPreview: true), built));
 			}
 			finally
 			{
@@ -40812,8 +41228,17 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				{
 				}
 				EmitInstallProgress("bigmap", pretty, "done", 100, null, Loc.T("progress.map.installed"));
+				List<string> list = new List<string>();
 				string limitWarning = res.LimitWarning;
-				return (limitWarning != null) ? new InjectResultDto(Success: true, limitWarning, null, Warning: true) : new InjectResultDto(Success: true, null, null);
+				if (limitWarning != null)
+				{
+					list.Add(limitWarning);
+				}
+				if (res.RadarWaterRemoved)
+				{
+					list.Add(Loc.T("mapCreator.warn.waterRemovedMinimap"));
+				}
+				return (list.Count > 0) ? new InjectResultDto(Success: true, string.Join("; ", list), null, Warning: true) : new InjectResultDto(Success: true, null, null);
 			}
 			catch (Exception ex3)
 			{
@@ -42760,6 +43185,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		_ = 3;
 		try
 		{
+			AwcUntrackedWindow();
 			PruneParkedSoundBackups();
 			string marker = Path.Combine(GetSoundsBackupDir(), ".unclaimed_pruned_v2");
 			bool unclaimedDone = File.Exists(marker);
@@ -43850,16 +44276,6 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		if (string.Equals(slot.Kind, "awc", StringComparison.OrdinalIgnoreCase))
 		{
 			string backup = Path.Combine(awcBackupDir, safe);
-			if (!File.Exists(backup))
-			{
-				SessionLog.Warn("sounds", safe + ": оригинала .awc нет, вернуть нечего - в архиве остаётся звук набора");
-				return true;
-			}
-			if (new FileInfo(backup).Length == 0L)
-			{
-				SessionLog.Warn("sounds", safe + ": сохранённый оригинал .awc пустой, в архив его не кладу");
-				return true;
-			}
 			return await Task.Run(() =>
 			{
 				string text2 = ResolveStoredAwcHost(gtaRoot, slot.ArchiveRel, safe, progressKey, prettyName);
@@ -43867,16 +44283,34 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				{
 					return true;
 				}
+				byte[] array = AwcOriginalFromHostCopy(gtaRoot, text2, safe);
+				if (array != null)
+				{
+					HealAwcBackup(backup, array, safe);
+				}
+				else
+				{
+					if (!File.Exists(backup))
+					{
+						SessionLog.Warn("sounds", safe + ": оригинала .awc нет, вернуть нечего - в архиве остаётся звук набора");
+						return true;
+					}
+					if (new FileInfo(backup).Length == 0L)
+					{
+						SessionLog.Warn("sounds", safe + ": сохранённый оригинал .awc пустой, в архив его не кладу");
+						return true;
+					}
+				}
 				try
 				{
-					byte[] array = File.ReadAllBytes(backup);
-					byte[] array2 = PatchCustomizationSupport.ReadAudioFileFromArchive(text2, safe);
-					if (array2 != null && array2.AsSpan().SequenceEqual(array))
+					byte[] array2 = array ?? File.ReadAllBytes(backup);
+					byte[] array3 = PatchCustomizationSupport.ReadAudioFileFromArchive(text2, safe);
+					if (array3 != null && array3.AsSpan().SequenceEqual(array2))
 					{
 						SessionLog.Info("sounds", safe + ": в " + Path.GetFileName(text2) + " уже оригинал - архив не трогаю");
 						return true;
 					}
-					PatchCustomizationSupport.ReplaceAudioAwcInLiveArchive(text2, safe, array, out byte[] _, out bool checksumOk);
+					PatchCustomizationSupport.ReplaceAudioAwcInLiveArchive(text2, safe, array2, out byte[] _, out bool checksumOk);
 					NoteAwcHostWritten(gtaRoot, text2);
 					if (!checksumOk)
 					{
@@ -44017,7 +44451,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		try
 		{
 			undo = await Task.Run(() => RpfUndoLog.Begin(hostArchive));
-			var (replaced, array, checksumOk) = await Task.Run(() => (r: PatchCustomizationSupport.ReplaceAudioAwcInLiveArchive(hostArchive, fileName, modBytes, out byte[] originalBytes, out bool checksumOk2), orig: originalBytes, ok: checksumOk2));
+			var (replaced, original, checksumOk) = await Task.Run(() => (r: PatchCustomizationSupport.ReplaceAudioAwcInLiveArchive(hostArchive, fileName, modBytes, out byte[] originalBytes, out bool checksumOk2), orig: originalBytes, ok: checksumOk2));
 			if (replaced == 0)
 			{
 				TryUndo(undo, "awc.install");
@@ -44026,13 +44460,31 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			try
 			{
 				string backupFile = Path.Combine(GetAwcBackupDir(), fileName);
-				if (!File.Exists(backupFile) && array != null && array.Length > 0)
+				byte[] array = await Task.Run(() => AwcOriginalFromHostCopy(gtaRoot, hostArchive, fileName));
+				if (array != null)
 				{
-					await File.WriteAllBytesAsync(backupFile, array);
+					HealAwcBackup(backupFile, array, fileName);
+				}
+				else
+				{
+					bool flag = File.Exists(backupFile);
+					if (flag)
+					{
+						flag = (await File.ReadAllBytesAsync(backupFile)).AsSpan().SequenceEqual(modBytes);
+					}
+					if (flag)
+					{
+						File.Delete(backupFile);
+						SessionLog.Warn("sounds", fileName + ": сохранённый оригинал .awc оказался звуком набора - удалён");
+					}
+					if (!File.Exists(backupFile) && original != null && original.Length > 0 && !original.AsSpan().SequenceEqual(modBytes))
+					{
+						await File.WriteAllBytesAsync(backupFile, original);
+					}
 				}
 				if (!File.Exists(backupFile))
 				{
-					SessionLog.Warn("sounds", fileName + ": оригинал .awc не снят - снятие набора не сможет вернуть сток");
+					SessionLog.Warn("sounds", fileName + ": оригинал .awc не снят (в архиве уже был звук набора) - снятие набора не сможет вернуть сток, его вернёт проверка файлов в Rockstar Games Launcher");
 				}
 			}
 			catch (Exception)
@@ -55577,7 +56029,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private async Task<InjectResultDto> FxInstallLockedAsync(string kind, string donorReduxId, string? displayName, string? donorVersionId, bool tracersOnly, bool showOwnTracers, bool yieldWorkshop)
 	{
-		if (!FxKinds.Contains(kind))
+		if (!Enumerable.Contains(FxKinds, kind))
 		{
 			return new InjectResultDto(Success: false, "kind: " + kind, null);
 		}
@@ -56217,7 +56669,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	public async Task<InjectResultDto> FxRestoreAsync(string kind)
 	{
-		if (!FxKinds.Contains(kind))
+		if (!Enumerable.Contains(FxKinds, kind))
 		{
 			return new InjectResultDto(Success: false, "kind: " + kind, null);
 		}
@@ -56967,7 +57419,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						string[] build = ((nametagMode == "main") ? pick.Union(new string[2] { "text", "cond" }, StringComparer.OrdinalIgnoreCase).ToArray() : pick);
 						Dictionary<string, GameFontBody> dictionary = ((build.Length != 0) ? (await Task.Run(() => GameFontBuilder.BuildFromFont(ff, stockLib, fontPath, build, work, texts))) : new Dictionary<string, GameFontBody>());
 						Dictionary<string, GameFontBody> dictionary2 = dictionary;
-						bodies = dictionary2.Where((KeyValuePair<string, GameFontBody> kv) => symbols.Contains(kv.Key)).ToDictionary((KeyValuePair<string, GameFontBody> kv) => kv.Key, (KeyValuePair<string, GameFontBody> kv) => kv.Value);
+						bodies = dictionary2.Where((KeyValuePair<string, GameFontBody> kv) => Enumerable.Contains(symbols, kv.Key)).ToDictionary((KeyValuePair<string, GameFontBody> kv) => kv.Key, (KeyValuePair<string, GameFontBody> kv) => kv.Value);
 						if (nametagMode == "main")
 						{
 							nametags = GameFontLib.NametagSources(dictionary2);
@@ -60098,7 +60550,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					List<string> warn = new List<string>();
 					await Task.Run(() =>
 					{
-						RestoreGunSoundSfxAwc(sfx, warn);
+						RestoreGunSoundSfxAwc(sfx, warn, gtaRoot);
 					});
 					try
 					{
@@ -60992,25 +61444,96 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 	}
 
-	private static List<string> GunSoundSfxArchivesOutsideRockstarMode(string gtaRoot, IEnumerable<string> protectedRel)
+	private static GunSoundSfxModeHold GunSoundSfxDlcHold(string gtaRoot, IEnumerable<string> protectedRel)
 	{
+		GunSoundSfxModeHold gunSoundSfxModeHold = new GunSoundSfxModeHold();
 		if (!File.Exists(GunSoundSfxStatePath))
 		{
-			return new List<string>();
+			return gunSoundSfxModeHold;
 		}
 		GunSoundSfxState gunSoundSfxState = ReadGunSoundSfxState();
 		if (gunSoundSfxState == null)
 		{
 			HotSwapLog.Write("мост", "SetEnabled(true): журнал «Звуков оружия» (sfx_installed.json) не прочитан - банки вне режима не проверены");
-			return new List<string>();
+			return gunSoundSfxModeHold;
 		}
-		List<GunSoundSfxAwcState> source = gunSoundSfxState.Awc ?? new List<GunSoundSfxAwcState>();
-		List<string> list = GunSoundSfxRockstarMode.ArchivesOutside(source.Select((GunSoundSfxAwcState a) => (a.ArchiveRel, a.ArchiveDisk)), gtaRoot, protectedRel);
-		if (list.Count > 0)
+		gunSoundSfxModeHold.Banks.AddRange((gunSoundSfxState.Awc ?? new List<GunSoundSfxAwcState>()).Select((GunSoundSfxAwcState a) => new GunSoundSfxRockstarMode.PatchedBank(a.ArchiveRel, a.ArchiveDisk, a.Inner, a.Sha256, a.Guns)));
+		if (gunSoundSfxModeHold.Banks.Count == 0)
 		{
-			HotSwapLog.Write("мост", "SetEnabled(true): банки «Звуков оружия» по журналу: " + string.Join(", ", source.Select((GunSoundSfxAwcState a) => a.ArchiveRel + "::" + a.Inner)));
+			return gunSoundSfxModeHold;
 		}
-		return list;
+		string root;
+		try
+		{
+			root = AwcHostBackupRoot();
+		}
+		catch (Exception ex)
+		{
+			HotSwapLog.Write("мост", "SetEnabled(true): папка копий архивов недоступна (" + ex.Message + ") - банки «Звуков оружия» в DLC-архивах без копий");
+			return gunSoundSfxModeHold;
+		}
+		List<GunSoundSfxRockstarMode.DlcHold> list;
+		try
+		{
+			list = GunSoundSfxRockstarMode.HoldDlcArchives(gunSoundSfxModeHold.Banks, gtaRoot, protectedRel, (string rel) => AwcHostBackups.Existing(root, rel), (string rel) => AwcHostBackups.LiveAsWeLeftIt(root, gtaRoot, rel), (string disk, string inner) => GunSoundSfxBuilder.ReadEntry(new GunSoundArchiveRef(disk, "", inner)));
+		}
+		catch (Exception ex2)
+		{
+			HotSwapLog.Write("мост", $"SetEnabled(true): копии архивов под банками «Звуков оружия» не проверены ({ex2.GetType().Name}: {ex2.Message})");
+			return gunSoundSfxModeHold;
+		}
+		foreach (GunSoundSfxRockstarMode.DlcHold item in list)
+		{
+			HotSwapLog.Write("мост", $"SetEnabled(true): {item.Rel} - банки «Звуков оружия» ({item.Verdict}): {item.Why}");
+			if (item.Verdict == GunSoundSfxRockstarMode.Hold.Held)
+			{
+				string cleanSource = item.CleanSource;
+				if (cleanSource != null)
+				{
+					gunSoundSfxModeHold.Sources[item.Rel] = cleanSource;
+					continue;
+				}
+			}
+			if (item.Verdict == GunSoundSfxRockstarMode.Hold.NothingOurs)
+			{
+				gunSoundSfxModeHold.NothingOurs.Add(item.Rel);
+			}
+		}
+		return gunSoundSfxModeHold;
+	}
+
+	private (List<string> Archives, List<string> Guns) GunSoundSfxArchivesOutsideRockstarMode(string gtaRoot, IEnumerable<string> protectedRel, GunSoundSfxModeHold hold)
+	{
+		if (hold.Banks.Count == 0)
+		{
+			return (Archives: new List<string>(), Guns: new List<string>());
+		}
+		List<string> list = GunSoundSfxRockstarMode.ArchivesOutside(hold.Banks.Select((GunSoundSfxRockstarMode.PatchedBank b) => (ArchiveRel: b.ArchiveRel, ArchiveDisk: b.ArchiveDisk)), gtaRoot, protectedRel.Concat(hold.NothingOurs));
+		if (list.Count == 0)
+		{
+			return (Archives: list, Guns: new List<string>());
+		}
+		HotSwapLog.Write("мост", "SetEnabled(true): банки «Звуков оружия» по журналу: " + string.Join(", ", hold.Banks.Select((GunSoundSfxRockstarMode.PatchedBank b) => b.ArchiveRel + "::" + b.Inner)));
+		return (Archives: list, Guns: GunSoundSfxRockstarMode.GunsIn(hold.Banks, gtaRoot, list, GunSoundGunsOfBank));
+	}
+
+	private IReadOnlyList<string> GunSoundGunsOfBank(GunSoundSfxRockstarMode.PatchedBank bank)
+	{
+		try
+		{
+			string rel = HotSwapPaths.NormalizeRel(bank.ArchiveRel ?? "");
+			string inner = bank.Inner.Replace('\\', '/');
+			return (from kv in GunSoundTargets.Load().Weapons.Where((KeyValuePair<string, GunSoundWeaponTarget> kv) =>
+				{
+					GunSoundBankLocation playerBankSource = kv.Value.PlayerBankSource;
+					return playerBankSource != null && string.Equals(HotSwapPaths.NormalizeRel(playerBankSource.Archive), rel, StringComparison.OrdinalIgnoreCase) && string.Equals(playerBankSource.Entry.Replace('\\', '/'), inner, StringComparison.OrdinalIgnoreCase);
+				})
+				select GunSoundName(kv.Key)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+		}
+		catch
+		{
+			return Array.Empty<string>();
+		}
 	}
 
 	private static GunSoundSlotIndex GunSoundSlots(string gtaRoot)
@@ -61280,6 +61803,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		string progressName = Loc.T("progress.display.gunSounds");
 		bool progressOpen = false;
 		Stopwatch sw = Stopwatch.StartNew();
+		AwcUntrackedWindow();
 		try
 		{
 			try
@@ -61295,7 +61819,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			}
 			await Task.Run(() =>
 			{
-				RestoreGunSoundSfxAwc(ReadGunSoundSfxState(), warnings);
+				RestoreGunSoundSfxAwc(ReadGunSoundSfxState(), warnings, gtaRoot);
 			});
 			GunSoundGameIndex index = GunSoundGameIndex.GetCached(gtaRoot);
 			GunSoundSlotIndex slots = GunSoundSlots(gtaRoot);
@@ -61472,9 +61996,26 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			state.Warnings = warnings;
 			state.InstalledAt = DateTime.UtcNow;
 			Directory.CreateDirectory(GunSoundSfxAwcBackupDir);
+			List<SoundPackSlot> slotsNow = ReadSoundPackSlots(ReadInstallState());
+			foreach (IGrouping<string, GunSoundAwcPatch> archive in built.AwcPatches.GroupBy((GunSoundAwcPatch gunSoundAwcPatch) => gunSoundAwcPatch.ArchiveDisk, StringComparer.OrdinalIgnoreCase))
+			{
+				await EnsureGunSoundDlcCopyAsync(gtaRoot, archive.ToList(), slotsNow, progressName, () =>
+				{
+					progressOpen = true;
+					EmitInstallProgress("gunsounds-sfx", progressName, "injecting", 60, null, Loc.T("progress.sounds.archiveBackup", ("pack", AmbientArchiveShortName(HotSwapPaths.NormalizeRel(Path.GetRelativePath(gtaRoot, archive.Key))))));
+				});
+			}
 			foreach (GunSoundAwcPatch p in built.AwcPatches)
 			{
-				byte[] bytes = await Task.Run(() => GunSoundSfxBuilder.ApplyAwcPatch(p));
+				byte[] bytes;
+				try
+				{
+					bytes = await Task.Run(() => GunSoundSfxBuilder.ApplyAwcPatch(p));
+				}
+				finally
+				{
+					NoteAwcHostWritten(gtaRoot, p.ArchiveDisk);
+				}
 				string text5 = Path.Combine(GunSoundSfxAwcBackupDir, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(p.ArchiveRel + "::" + p.Inner))).Substring(0, 16) + ".awc");
 				if (!File.Exists(text5))
 				{
@@ -61486,7 +62027,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					ArchiveRel = p.ArchiveRel,
 					Inner = p.Inner,
 					Backup = text5,
-					Sha256 = Convert.ToHexString(SHA256.HashData(p.Bytes)).ToLowerInvariant()
+					Sha256 = Convert.ToHexString(SHA256.HashData(p.Bytes)).ToLowerInvariant(),
+					Guns = GunsOf(p)
 				});
 			}
 			AtomicFile.WriteAllText(GunSoundSfxStatePath, JsonSerializer.Serialize(state, GunSoundFileJson));
@@ -61501,6 +62043,17 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			LogWarnings();
 			CloseProgress("done", null);
 			return new InjectResultDto(Success: true, (warnings.Count > 0) ? string.Join(" ", warnings.Take(8)) : null, null);
+			List<string> GunsOf(GunSoundAwcPatch gunSoundAwcPatch)
+			{
+				string container = index.Containers.FirstOrDefault((KeyValuePair<string, GunSoundArchiveRef> kv) => string.Equals(kv.Value.ArchiveRel, gunSoundAwcPatch.ArchiveRel, StringComparison.OrdinalIgnoreCase) && string.Equals(kv.Value.Inner, gunSoundAwcPatch.Inner, StringComparison.OrdinalIgnoreCase)).Key;
+				if (container == null)
+				{
+					return new List<string>();
+				}
+				return (from w in pcm.Keys.Where((GunSoundWaveKey gunSoundWaveKey) => string.Equals(gunSoundWaveKey.Container, container, StringComparison.OrdinalIgnoreCase)).SelectMany(slots.WeaponsOf)
+					where state.Guns.Count == 0 || state.Guns.Contains(w, StringComparer.OrdinalIgnoreCase)
+					select w).Distinct(StringComparer.OrdinalIgnoreCase).Select(GunSoundName).ToList();
+			}
 			string PackNameOf(string file)
 			{
 				return previousPackNames.FirstOrDefault((KeyValuePair<string, string> kv) => string.Equals(kv.Key, file, StringComparison.OrdinalIgnoreCase)).Value ?? "";
@@ -61582,7 +62135,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	public async Task<InjectResultDto> GunSoundSfxRemoveAsync()
 	{
-		if (string.IsNullOrWhiteSpace(await GetGtaPathAsync()))
+		string gtaRoot = await GetGtaPathAsync();
+		if (string.IsNullOrWhiteSpace(gtaRoot))
 		{
 			return new InjectResultDto(Success: false, Loc.T("error.gunSounds.gtaFolderNotFound"), null);
 		}
@@ -61595,7 +62149,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		{
 			await Task.Run(() =>
 			{
-				RestoreGunSoundSfxAwc(ReadGunSoundSfxState(), warnings);
+				RestoreGunSoundSfxAwc(ReadGunSoundSfxState(), warnings, gtaRoot);
 			});
 		}
 		InjectResultDto injectResultDto = await SoundPackUninstallAsync("gunsounds-sfx");
@@ -61626,7 +62180,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		return new InjectResultDto(Success: true, (warnings.Count > 0) ? string.Join(" ", warnings) : null, null);
 	}
 
-	private static void RestoreGunSoundSfxAwc(GunSoundSfxState? st, List<string> warnings)
+	private static void RestoreGunSoundSfxAwc(GunSoundSfxState? st, List<string> warnings, string? gtaRoot)
 	{
 		List<GunSoundSfxAwcState> list = st?.Awc;
 		if (list == null || list.Count <= 0)
@@ -61643,16 +62197,27 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					continue;
 				}
 				byte[] array = GunSoundSfxBuilder.ReadEntry(new GunSoundArchiveRef(item.ArchiveDisk, item.ArchiveRel, item.Inner));
-				if (array != null)
+				if (array == null)
 				{
-					if (!string.Equals(Convert.ToHexString(SHA256.HashData(array)), item.Sha256, StringComparison.OrdinalIgnoreCase))
-					{
-						GunSoundLog(item.ArchiveRel + "::" + item.Inner + " уже не наш (игру обновили или редукс переставлен) - не трогаю");
-						continue;
-					}
-					GunSoundSfxBuilder.ApplyAwcPatch(new GunSoundAwcPatch(item.ArchiveDisk, item.ArchiveRel, item.Inner, File.ReadAllBytes(item.Backup)));
-					File.Delete(item.Backup);
+					continue;
 				}
+				if (!string.Equals(Convert.ToHexString(SHA256.HashData(array)), item.Sha256, StringComparison.OrdinalIgnoreCase))
+				{
+					GunSoundLog(item.ArchiveRel + "::" + item.Inner + " уже не наш (игру обновили или редукс переставлен) - не трогаю");
+					continue;
+				}
+				try
+				{
+					GunSoundSfxBuilder.ApplyAwcPatch(new GunSoundAwcPatch(item.ArchiveDisk, item.ArchiveRel, item.Inner, File.ReadAllBytes(item.Backup)));
+				}
+				finally
+				{
+					if (!string.IsNullOrWhiteSpace(gtaRoot))
+					{
+						NoteAwcHostWritten(gtaRoot, item.ArchiveDisk);
+					}
+				}
+				File.Delete(item.Backup);
 			}
 			catch (Exception ex)
 			{
@@ -64124,7 +64689,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			orderby x.s.InstalledAt ?? DateTime.MinValue
 			select x).Select(((ArenaPlaceSpec p, ArenaStateFile s) x) =>
 		{
-			MajesticEntry majesticEntry = new MajesticEntry { Sp = x.p };
+			MajesticEntry majesticEntry = new MajesticEntry();
+			(majesticEntry.Sp, _) = x;
 			return majesticEntry;
 		}).ToList();
 	}
@@ -67516,7 +68082,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				JsonElement valueOrDefault = jsonElement.GetValueOrDefault();
 				if (valueOrDefault.ValueKind == JsonValueKind.Object && valueOrDefault.TryGetProperty("assetsZip", out var _))
 				{
-					MappingWorkDto mappingWorkDto2 = mappingWorkDto with { };
+					MappingWorkDto mappingWorkDto2 = mappingWorkDto._003CClone_003E_0024();
 					MappingWorkDto mappingWorkDto3 = mappingWorkDto2;
 					mappingWorkDto3.Recipe = await InflateAssetsZipAsync(valueOrDefault);
 					mappingWorkDto = mappingWorkDto2;
@@ -68541,6 +69107,18 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				EmitInstallProgress("other-matka", pretty, "error", 0, Loc.T("error.updateRpfNotFound"));
 				return new InjectResultDto(Success: false, Loc.T("error.updateRpfPathNotFound", ("updateRpf", updateRpf)), null);
 			}
+			bool flag = enabled;
+			string matkaBlocked = default;
+			if (flag)
+			{
+				matkaBlocked = await OverlayAddBlockedAsync(updateRpf, OverlayModDetector.Kind.Matka, () => MatkaZonesService.IsApplied(updateRpf));
+				flag = matkaBlocked != null;
+			}
+			if (flag)
+			{
+				EmitInstallProgress("other-matka", pretty, "error", 0, matkaBlocked);
+				return new InjectResultDto(Success: false, matkaBlocked, null);
+			}
 			RpfUndoLog undo = null;
 			WorldCoreShadow.Dry zonesShadow = null;
 			byte[] zonesPack = null;
@@ -68559,7 +69137,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				EmitInstallProgress("other-matka", pretty, "injecting", 75, null, enabled ? Loc.T("progress.common.registeringInGame") : Loc.T("progress.common.unregistering"));
 				WorldCoreShadow.Settle();
 				zonesSw.Restart();
-				bool flag = await Task.Run(() =>
+				bool flag2 = await Task.Run(() =>
 				{
 					if (bytes != null)
 					{
@@ -68572,9 +69150,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					EmitInstallProgress("other-matka", pretty, "injecting", 88, null, Loc.T("install.reencryptingUpdateRpf"));
 					return PatchCustomizationSupport.FixLiveArchiveChecksums(updateRpf, Array.Empty<string>());
 				});
-				WorldOverlayShadow.ZonesFinish(zonesShadow, updateRpf, green: false, zonesPack, flag ? null : "ArchiveFix", zonesSw.ElapsedMilliseconds);
+				WorldOverlayShadow.ZonesFinish(zonesShadow, updateRpf, green: false, zonesPack, flag2 ? null : "ArchiveFix", zonesSw.ElapsedMilliseconds);
 				zonesShadow = null;
-				if (!flag)
+				if (!flag2)
 				{
 					string errorMessage = Loc.T(TryUndo(undo, "other.matka") ? "errors.matkaZones.archiveFixRestored" : "errors.matkaZones.archiveFixNotRestored");
 					EmitInstallProgress("other-matka", pretty, "error", 0, errorMessage);
@@ -69697,7 +70275,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						MinimapHudShotDto minimapHudShotDto = JsonSerializer.Deserialize<MinimapHudShotDto>(await File.ReadAllTextAsync(meta), _markerJson);
 						if ((object)minimapHudShotDto != null)
 						{
-							MinimapHudShotDto minimapHudShotDto2 = minimapHudShotDto with { };
+							MinimapHudShotDto minimapHudShotDto2 = minimapHudShotDto._003CClone_003E_0024();
 							MinimapHudShotDto minimapHudShotDto3 = minimapHudShotDto2;
 							minimapHudShotDto3.Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(png));
 							dto = minimapHudShotDto2;
@@ -69882,9 +70460,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						MinimapBaseHudDto m = JsonSerializer.Deserialize<MinimapBaseHudDto>(await File.ReadAllTextAsync(meta), _markerJson);
 						if ((object)m?.Small != null)
 						{
-							MinimapBaseHudDto minimapBaseHudDto = m with { };
+							MinimapBaseHudDto minimapBaseHudDto = m._003CClone_003E_0024();
 							MinimapBaseHudDto minimapBaseHudDto2 = minimapBaseHudDto;
-							MinimapHudShotDto minimapHudShotDto = m.Small with { };
+							MinimapHudShotDto minimapHudShotDto = m.Small._003CClone_003E_0024();
 							MinimapHudShotDto minimapHudShotDto2 = minimapHudShotDto;
 							minimapHudShotDto2.Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(pngS));
 							minimapBaseHudDto2.Small = minimapHudShotDto;
@@ -69892,7 +70470,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 							MinimapHudShotDto big;
 							if ((object)m.Big != null && File.Exists(pngB))
 							{
-								MinimapHudShotDto minimapHudShotDto3 = m.Big with { };
+								MinimapHudShotDto minimapHudShotDto3 = m.Big._003CClone_003E_0024();
 								MinimapHudShotDto minimapHudShotDto4 = minimapHudShotDto3;
 								minimapHudShotDto4.Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(pngB));
 								big = minimapHudShotDto3;
@@ -70456,7 +71034,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 		markersToolState.Copies = list4;
 		markersToolState.WorldCopies = list5;
-		markersToolState.Settings = settings is null ? null : settings with { };
+		markersToolState.Settings = settings?._003CClone_003E_0024();
 		SaveMarkersTool(markersToolState);
 		if (num > 0 && text != null)
 		{
@@ -71574,7 +72152,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			}
 			byte[] array = File.ReadAllBytes(path);
 			string text2 = Path.GetExtension(path).ToLowerInvariant();
-			if (!MinimapWorkImageExts.Contains(text2))
+			if (!Enumerable.Contains(MinimapWorkImageExts, text2))
 			{
 				text2 = ".png";
 			}
@@ -75474,7 +76052,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		{
 			if (only != null)
 			{
-				return only.Contains((w.Kind == "tattoo") ? "tattoo" : w.ItemId.Split(':')[0]);
+				return Enumerable.Contains(only, (w.Kind == "tattoo") ? "tattoo" : w.ItemId.Split(':')[0]);
 			}
 			return true;
 		}
@@ -82701,6 +83279,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				InjectResultDto result;
 				try
 				{
+					int num3;
+					_ = num3 - 7;
+					_ = 2;
 					try
 					{
 						InjectResultDto written;
@@ -84482,10 +85063,15 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	private static void ConfigureUpdate2Places()
 	{
 		Update2Places.AddFolders(ArenaPlaces.Select((ArenaPlaceSpec p) => p.Folder));
-		Update2CleanCopy.OursElsewhere = (string _) =>
+		Update2CleanCopy.OursElsewhere = (string gta) =>
 		{
-			List<OtherTweaksService.Tweak> list = OtherTweaksService.OursIn(OtherTweaksStateDir, OtherTweaksService.TweakArchive.Update2);
+			List<OtherTweaksService.Tweak> list = OtherTweaksService.OursInArchive(OtherTweaksService.ArchivePath(gta, OtherTweaksService.TweakArchive.Update2), OtherTweaksService.TweakArchive.Update2, OtherTweaksStateDir);
 			return (list == null || list.Count <= 0) ? null : ("правки «Прочего» по журналу: " + string.Join(", ", list.Select((OtherTweaksService.Tweak x) => x.Id)));
+		};
+		Update2CleanCopy.ForgetElsewhere = (string gta) =>
+		{
+			List<OtherTweaksService.Tweak> list = OtherTweaksService.ForgetGone(OtherTweaksService.ArchivePath(gta, OtherTweaksService.TweakArchive.Update2), OtherTweaksService.TweakArchive.Update2, OtherTweaksStateDir);
+			return (list == null || list.Count <= 0) ? null : string.Join(", ", list.Select((OtherTweaksService.Tweak x) => x.Id));
 		};
 		Update2CleanCopy.Logger = (string msg) =>
 		{
@@ -84668,6 +85254,24 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		catch (Exception ex)
 		{
 			HotSwapLog.Write("мост", area + ": прописи на пропавшие места update2.rpf не сняты", ex);
+		}
+	}
+
+	private static void RefreshUpdate2CopyAfterUnfreeze(string gtaRoot, bool replacedBefore, IEnumerable<string> notReturned, string area, bool always = false)
+	{
+		try
+		{
+			bool flag = notReturned.Any((string r) => string.Equals(HotSwapPaths.NormalizeRel(r ?? ""), "update\\update2.rpf", StringComparison.OrdinalIgnoreCase));
+			bool flag2 = replacedBefore | flag;
+			if (flag2 || always)
+			{
+				bool flag3 = Update2CleanCopy.Refresh(gtaRoot, flag2, area, out string why);
+				HotSwapLog.Write("мост", area + ": копия update2.rpf " + (flag2 ? $"(файл переписан не нами: {(replacedBefore ? "под режимом" : "")}{((replacedBefore & flag) ? ", " : "")}{(flag ? "копии образа выброшены" : "")}) " : "") + (flag3 ? "перебрана" : "не перебрана") + " - " + why);
+			}
+		}
+		catch (Exception ex)
+		{
+			HotSwapLog.Write("мост", area + ": копия update2.rpf не перебрана", ex);
 		}
 	}
 
@@ -89223,6 +89827,18 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				EmitInstallProgress("other-zapretki", pretty, "error", 0, Loc.T("error.updateRpfNotFound"));
 				return new InjectResultDto(Success: false, Loc.T("error.updateRpfPathNotFound", ("updateRpf", updateRpf)), null);
 			}
+			bool flag = enabled;
+			string zapBlocked = default;
+			if (flag)
+			{
+				zapBlocked = await OverlayAddBlockedAsync(updateRpf, OverlayModDetector.Kind.Zapretki, () => ZalazyService.Inspect(updateRpf)?.Bans != null);
+				flag = zapBlocked != null;
+			}
+			if (flag)
+			{
+				EmitInstallProgress("other-zapretki", pretty, "error", 0, zapBlocked);
+				return new InjectResultDto(Success: false, zapBlocked, null);
+			}
 			RpfUndoLog undo = null;
 			try
 			{
@@ -89262,8 +89878,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					return PatchCustomizationSupport.FixLiveArchiveChecksums(updateRpf, Array.Empty<string>());
 				})))
 				{
-					bool flag = TryUndo(undo, "other.zapretki");
-					string errorMessage = Loc.T("error.climbs.notAppliedArchiveFix") + Loc.T("error.checkAvReinstallLauncher") + (flag ? Loc.T("error.animPackRolledBack") : Loc.T("error.animPackRollbackFailed"));
+					bool flag2 = TryUndo(undo, "other.zapretki");
+					string errorMessage = Loc.T("error.climbs.notAppliedArchiveFix") + Loc.T("error.checkAvReinstallLauncher") + (flag2 ? Loc.T("error.animPackRolledBack") : Loc.T("error.animPackRollbackFailed"));
 					EmitInstallProgress("other-zapretki", pretty, "error", 0, errorMessage);
 					return new InjectResultDto(Success: false, errorMessage, null);
 				}

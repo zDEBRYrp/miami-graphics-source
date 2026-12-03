@@ -769,7 +769,7 @@ public static class SvoyPortablePicks
 				}
 				return Reason.None;
 			}
-			if (v.ValueKind != JsonValueKind.String || !oneOf.Values.Contains(v.GetString()))
+			if (v.ValueKind != JsonValueKind.String || !Enumerable.Contains(oneOf.Values, v.GetString()))
 			{
 				return Reason.Unknown;
 			}
@@ -900,6 +900,10 @@ public static class SvoyPortablePicks
 		try
 		{
 			head = Convert.FromBase64String((text.Length % 4 == 0) ? text : text.Substring(0, text.Length / 4 * 4));
+			long U(int k)
+			{
+				return (long)(((ulong)head[k] << 24) | ((ulong)head[k + 1] << 16) | ((ulong)head[k + 2] << 8) | head[k + 3]);
+			}
 		}
 		catch (FormatException)
 		{
@@ -921,7 +925,6 @@ public static class SvoyPortablePicks
 		{
 			return false;
 		}
-		long U(int k) => (long)(((ulong)head[k] << 24) | ((ulong)head[k + 1] << 16) | ((ulong)head[k + 2] << 8) | head[k + 3]);
 		long num2 = U(16);
 		long num3 = U(20);
 		if (num2 >= 1 && num3 >= 1 && num2 <= 1024)

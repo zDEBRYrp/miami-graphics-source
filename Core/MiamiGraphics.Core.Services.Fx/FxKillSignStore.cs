@@ -311,8 +311,8 @@ public static class FxKillSignStore
 				if (num2++ % num != 0 && list.Count > 0)
 				{
 					int index = list.Count - 1;
-					FxKillSignFrame fxKillSignFrame = list[list.Count - 1] with { };
-					fxKillSignFrame = fxKillSignFrame with { DelayMs = list[list.Count - 1].DelayMs + num4 };
+					FxKillSignFrame fxKillSignFrame = list[list.Count - 1]._003CClone_003E_0024();
+					fxKillSignFrame.DelayMs = list[list.Count - 1].DelayMs + num4;
 					list[index] = fxKillSignFrame;
 				}
 				else

@@ -176,7 +176,7 @@ public static class PackageTrust
 		case ".ypt":
 			return true;
 		case ".rpf":
-			if (!PtfxArchives.Contains(norm))
+			if (!Enumerable.Contains(PtfxArchives, norm))
 			{
 				return HitFxGraftService.IsCoreLikeArchive(norm);
 			}
@@ -184,8 +184,7 @@ public static class PackageTrust
 		case ".dat":
 			return norm.Substring(0, norm.LastIndexOf('/') + 1).EndsWith("common/data/effects/", StringComparison.Ordinal);
 		case ".meta":
-			return norm.Split('/').Reverse().Skip(1)
-				.Any((string seg) => seg == "ai");
+			return Enumerable.Reverse(norm.Split('/')).Skip(1).Any((string seg) => seg == "ai");
 		default:
 			return false;
 		}

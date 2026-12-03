@@ -193,7 +193,7 @@ internal static class HudShadowMeasure
 					continue;
 				}
 				ReadOnlySpan<byte> readOnlySpan = s.BodyOf(list2[num]);
-				int num2 = readOnlySpan.IndexOf<byte>(0);
+				int num2 = readOnlySpan.IndexOf((byte)0);
 				string value = Encoding.Latin1.GetString((num2 < 0) ? readOnlySpan : readOnlySpan.Slice(0, num2));
 				if (num + 1 < list2.Count && list2[num + 1].Code == 26)
 				{
@@ -1133,7 +1133,7 @@ internal static class HudShadowMeasure
 				continue;
 			}
 			Verdict verdict;
-			if (whole.Contains(item))
+			if (Enumerable.Contains(whole, item))
 			{
 				v.Diffs.Add("script:" + item);
 				verdict = v;

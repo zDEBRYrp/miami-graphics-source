@@ -246,7 +246,7 @@ public static class GameFontLib
 		List<FontTag> list2 = new List<FontTag>();
 		foreach (Tag item2 in list)
 		{
-			if (!FontCodes.Contains(item2.Code) || item2.Length < 2)
+			if (!Enumerable.Contains(FontCodes, item2.Code) || item2.Length < 2)
 			{
 				continue;
 			}
@@ -602,7 +602,7 @@ public static class GameFontLib
 
 	private static Tag? FindFontTag(byte[] body, List<Tag> tags, ushort id)
 	{
-		return tags.FirstOrDefault((Tag t) => FontCodes.Contains(t.Code) && t.Length >= 2 && BitConverter.ToUInt16(body, t.Start + t.HeaderLength) == id);
+		return tags.FirstOrDefault((Tag t) => Enumerable.Contains(FontCodes, t.Code) && t.Length >= 2 && BitConverter.ToUInt16(body, t.Start + t.HeaderLength) == id);
 	}
 
 	private static string FaceOf(int code, byte[] data)

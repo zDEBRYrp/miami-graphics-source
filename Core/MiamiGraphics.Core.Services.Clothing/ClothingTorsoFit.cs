@@ -1527,7 +1527,7 @@ public static class ClothingTorsoFit
 			PointGrid pointGrid = new PointGrid(list, 0.01f);
 			foreach (DrawableModel item2 in ClothingRebind.Lods(drawable))
 			{
-				bool flag2 = source.Contains(item2);
+				bool flag2 = Enumerable.Contains(source, item2);
 				List<(DrawableGeometry, int[])> list4 = new List<(DrawableGeometry, int[])>();
 				DrawableGeometry[] array2 = item2.Geometries ?? Array.Empty<DrawableGeometry>();
 				foreach (DrawableGeometry drawableGeometry in array2)

@@ -80,11 +80,11 @@ public sealed class StockManifest
 		{
 			throw new InvalidDataException("у описи нет имени");
 		}
-		if (!Editions.Contains(m.Edition))
+		if (!Enumerable.Contains(Editions, m.Edition))
 		{
 			throw new InvalidDataException("опись: неизвестное издание " + m.Edition);
 		}
-		if (!Stores.Contains(m.Store))
+		if (!Enumerable.Contains(Stores, m.Store))
 		{
 			throw new InvalidDataException("опись: неизвестный магазин " + m.Store);
 		}

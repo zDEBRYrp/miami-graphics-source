@@ -713,7 +713,7 @@ public static class TweaksCoreShadow
 				["donor_ships_clouds"] = donorShipsClouds,
 				["live"] = Put(dir, "clouds.xml", liveClouds)
 			};
-		}, (JsonElement r, string _) => ((bool Ok, CloudHatPolicy.Verdict? Value))((!r.TryGetProperty("verdict", out var value2) || value2.ValueKind != JsonValueKind.String || !Enum.TryParse<CloudHatPolicy.Verdict>(value2.GetString(), ignoreCase: false, out var result) || !Enum.IsDefined(result)) ? (Ok: false, Value: (CloudHatPolicy.Verdict?)null) : (Ok: true, Value: result)), out var value, "sky.weather_name"))
+		}, (JsonElement r, string _) => ((bool Ok, CloudHatPolicy.Verdict? Value))((!r.TryGetProperty("verdict", out var value2) || value2.ValueKind != JsonValueKind.String || !Enum.TryParse<CloudHatPolicy.Verdict>(value2.GetString(), ignoreCase: false, out var result) || !Enum.IsDefined(result)) ? (Ok: false, Value: (CloudHatPolicy.Verdict)null) : (Ok: true, Value: result)), out var value, "sky.weather_name"))
 		{
 			return null;
 		}

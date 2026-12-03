@@ -77,13 +77,15 @@ public static class HotSwapRecovery
 			}
 			case HotSwapPhase.Arming:
 			case HotSwapPhase.Armed:
+			{
 				if (HotSwapPlan.IsManual(hotSwapMethod))
 				{
 					msg = Loc.T("misc.hotswapRecovery.manualLeftAsIs");
 					LogDecision(text + " -> ручной способ: не трогаю (решение за человеком)");
 					return true;
 				}
-				if (!FindGameForMethod(hotSwapMethod, gtaRoot).HasValue)
+				GameProcessWatcher.GameProcessInfo? gameProcessInfo = FindGameForMethod(hotSwapMethod, gtaRoot);
+				if (!gameProcessInfo.HasValue)
 				{
 					SanitizeAll(eng, gtaRoot, list);
 					if (flag)
@@ -103,10 +105,13 @@ public static class HotSwapRecovery
 					HotSwapJournal.Write(gtaRoot, HotSwapPhase.Idle);
 					return true;
 				}
-				LogDecision(text + " -> игра запущена: не трогаю");
+				LogDecision(text + " -> игра запущена (" + DescribeGame(gameProcessInfo.Value) + "): не трогаю");
 				return true;
+			}
 			case HotSwapPhase.Disarming:
-				if (flag && !FindGameForMethod(hotSwapMethod, gtaRoot).HasValue)
+			{
+				GameProcessWatcher.GameProcessInfo? gameProcessInfo2 = (flag ? FindGameForMethod(hotSwapMethod, gtaRoot) : ((GameProcessWatcher.GameProcessInfo?)null));
+				if (flag && !gameProcessInfo2.HasValue)
 				{
 					LogDecision(text + " -> прерванный возврат: довершаю disarm");
 					SanitizeAll(eng, gtaRoot, list);
@@ -120,9 +125,20 @@ public static class HotSwapRecovery
 					LogDecision("итог: " + msg);
 					return false;
 				}
-				LogDecision(text + " -> возврат уже довершён (или игра бежит): фаза сброшена в Idle");
+				string text2;
+				if (gameProcessInfo2.HasValue)
+				{
+					GameProcessWatcher.GameProcessInfo valueOrDefault = gameProcessInfo2.GetValueOrDefault();
+					text2 = " -> возврат не довершён, но игра запущена (" + DescribeGame(valueOrDefault) + "): фаза сброшена в Idle";
+				}
+				else
+				{
+					text2 = " -> возврат уже довершён: фаза сброшена в Idle";
+				}
+				LogDecision(text + text2);
 				HotSwapJournal.Write(gtaRoot, HotSwapPhase.Idle);
 				return true;
+			}
 			default:
 				LogDecision(text + " -> штатно, ничего не делаю");
 				if (HotSwapPlan.For(hotSwapMethod).Primitive == HotSwapPrimitive.SafeCopy && !FindGameForMethod(hotSwapMethod, gtaRoot).HasValue)
@@ -140,13 +156,14 @@ public static class HotSwapRecovery
 		}
 	}
 
-	private static int? FindGameForMethod(HotSwapMethod method, string gtaRoot)
+	private static GameProcessWatcher.GameProcessInfo? FindGameForMethod(HotSwapMethod method, string gtaRoot)
 	{
-		if (!HotSwapPlan.For(method).UseReplaceXProcessList)
-		{
-			return GameProcessWatcher.FindGameProcess();
-		}
-		return GameProcessWatcher.FindGameProcess(GameProcessWatcher.ReplaceXArmProcesses, gtaRoot);
+		return GameProcessWatcher.FindGameFor(HotSwapPlan.For(method), gtaRoot);
+	}
+
+	private static string DescribeGame(GameProcessWatcher.GameProcessInfo g)
+	{
+		return $"{g.Name}, pid {g.Pid}";
 	}
 
 	private static void SanitizeAll(ISwapEngine eng, string gtaRoot, List<string> set)

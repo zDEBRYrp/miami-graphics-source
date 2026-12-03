@@ -153,23 +153,39 @@ public sealed class MajesticLocator
 
 	public static string? ReadGamePath()
 	{
+		return GamePathFrom(Path.Combine(AppDataBase, "Multiplayer", "majestic.json"));
+	}
+
+	internal static string? GamePathFrom(string file)
+	{
 		try
 		{
-			string path = Path.Combine(AppDataBase, "Multiplayer", "majestic.json");
-			if (!File.Exists(path))
+			if (!File.Exists(file))
 			{
 				return null;
 			}
-			string text = JsonNode.Parse(File.ReadAllText(path))?["gtapath"]?.GetValue<string>();
+			string text = JsonNode.Parse(File.ReadAllText(file))?["gtapath"]?.GetValue<string>();
 			if (string.IsNullOrWhiteSpace(text))
 			{
 				return null;
 			}
-			return File.Exists(Path.Combine(text, "GTA5.exe")) ? text : null;
+			return Directory.Exists(text) ? text : null;
 		}
 		catch
 		{
 			return null;
+		}
+	}
+
+	public static bool IsPlainGtaFolder(string? path)
+	{
+		try
+		{
+			return !string.IsNullOrWhiteSpace(path) && File.Exists(Path.Combine(path, "GTA5.exe"));
+		}
+		catch
+		{
+			return false;
 		}
 	}
 

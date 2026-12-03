@@ -213,7 +213,7 @@ public sealed class SkyEditorSettings
 		skyEditorSettings.Rainbow = new SkyRainbowSettings
 		{
 			On = skyRainbowSettings.On,
-			Schedule = (SkyRainbowSettings.Schedules.Contains(skyRainbowSettings.Schedule) ? skyRainbowSettings.Schedule : "evening"),
+			Schedule = (Enumerable.Contains(SkyRainbowSettings.Schedules, skyRainbowSettings.Schedule) ? skyRainbowSettings.Schedule : "evening"),
 			Hours = (from h in (skyRainbowSettings.Hours ?? new List<int>()).Where((int h) => h >= 0 && h < 24).Distinct()
 				orderby h
 				select h).ToList(),

@@ -624,7 +624,7 @@ public static class FxSlotBuilder
 	private static List<XmlElement> Children(XmlNode n)
 	{
 		return (from e in n.ChildNodes.OfType<XmlElement>()
-			where !FxCoreDigest.VolatileTags.Contains(e.Name)
+			where !Enumerable.Contains(FxCoreDigest.VolatileTags, e.Name)
 			select e).ToList();
 	}
 

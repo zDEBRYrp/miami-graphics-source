@@ -99,7 +99,7 @@ public static class MinimapGpsService
 		{
 			return null;
 		}
-		string text = (Icons.Contains(g.MarkerIcon ?? "stock") ? g.MarkerIcon : "stock");
+		string text = (Enumerable.Contains(Icons, g.MarkerIcon ?? "stock") ? g.MarkerIcon : "stock");
 		string text2 = (string.IsNullOrWhiteSpace(g.MarkerPngPath) ? null : g.MarkerPngPath);
 		if (text == "custom" && text2 == null)
 		{

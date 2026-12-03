@@ -7,6 +7,7 @@ using System.Linq;
 using System.Management;
 using System.Security.Principal;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using MiamiGraphics.Core.HotSwap;
 using MiamiGraphics.Core.Injector;
@@ -119,7 +120,8 @@ internal static class SupportLogCollector
 			RpfScan rpfScan2;
 			if (tuple.Item1 != null)
 			{
-				rpfScan2 = rpfScan with { TreeLines = tuple.Item1, TreeSummary = tuple.Item2 };
+				rpfScan2 = rpfScan._003CClone_003E_0024();
+				(rpfScan2.TreeLines, rpfScan2.TreeSummary) = tuple;
 			}
 			else
 			{
@@ -501,6 +503,10 @@ internal static class SupportLogCollector
 					continue;
 				}
 				string text8 = "GTA V (" + text7 + "): " + text6;
+				if (!MajesticLocator.IsPlainGtaFolder(text6))
+				{
+					text8 += "   GTA5.exe в корне нет (своя копия игры Majestic?)";
+				}
 				FileInfo fileInfo2 = new FileInfo(Path.Combine(text6, "update", "update.rpf"));
 				if (fileInfo2.Exists)
 				{
@@ -544,6 +550,10 @@ internal static class SupportLogCollector
 				}
 				List<string> list6 = Foreign(text6);
 				list.Add("  постороннее в папке игры: " + ((list6.Count > 0) ? string.Join(", ", list6) : "нет"));
+				foreach (string item20 in DlcSoundHosts(text6))
+				{
+					list.Add("  звук набора в DLC: " + item20);
+				}
 				AppendHotSwapImage(job, list, text6, cleanUpdateRpf, scans, hashSet2, onStage);
 			}
 			if (!array3.Any(((string Path, string Src) c) => !string.IsNullOrEmpty(c.Path) && Directory.Exists(c.Path)))
@@ -599,9 +609,9 @@ internal static class SupportLogCollector
 			{
 				list.Add("");
 				list.Add("=== КРАШДАМПЫ MAJESTIC (в архиве три последних, здесь последние 10) ===");
-				foreach (FileInfo item20 in list3.Take(10))
+				foreach (FileInfo item21 in list3.Take(10))
 				{
-					list.Add($"  {item20.Name}  {item20.Length / 1024:N0} KB  {item20.LastWriteTime:dd.MM.yyyy HH:mm}");
+					list.Add($"  {item21.Name}  {item21.Length / 1024:N0} KB  {item21.LastWriteTime:dd.MM.yyyy HH:mm}");
 				}
 			}
 			if (text2 != null)
@@ -1010,6 +1020,69 @@ internal static class SupportLogCollector
 		list.Add("D:\\RAGEMP");
 		list.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "RAGEMP"));
 		return list.FirstOrDefault((string c) => !string.IsNullOrEmpty(c) && Directory.Exists(c));
+	}
+
+	private static List<string> DlcSoundHosts(string gtaRoot)
+	{
+		List<string> list = new List<string>();
+		try
+		{
+			string path = AppDataRoot.BackupDir("sounds", "awc");
+			string path2 = Path.Combine(path, "_hostmap.json");
+			if (!File.Exists(path2))
+			{
+				return list;
+			}
+			Dictionary<string, string> dictionary = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(path2));
+			if (dictionary == null)
+			{
+				return list;
+			}
+			string defaultRoot = AwcHostBackups.DefaultRoot;
+			foreach (var (text3, rel) in dictionary)
+			{
+				string text4 = HotSwapPaths.NormalizeRel(rel);
+				if (!text4.StartsWith("update\\x64\\dlcpacks\\", StringComparison.OrdinalIgnoreCase))
+				{
+					continue;
+				}
+				string text5 = Path.Combine(gtaRoot, text4);
+				if (File.Exists(text5))
+				{
+					string[] array = text4.Split('\\');
+					string text6 = ((array.Length > 3) ? array[3] : text4);
+					byte[] array2 = PatchCustomizationSupport.ReadAudioFileFromArchive(text5, text3);
+					string text7 = AwcHostBackups.Existing(defaultRoot, text4);
+					byte[] array3 = ((text7 != null) ? PatchCustomizationSupport.ReadAudioFileFromArchive(text7, text3) : null);
+					string value = "копия архива Rockstar";
+					if (array3 == null || array3.Length <= 0)
+					{
+						string path3 = Path.Combine(path, text3);
+						array3 = (File.Exists(path3) ? File.ReadAllBytes(path3) : null);
+						value = "бэкап .awc, мог сняться с уже изменённого архива";
+					}
+					string value2;
+					if (array2 == null)
+					{
+						value2 = "звука в архиве нет";
+					}
+					else if (array3 == null || array3.Length <= 0)
+					{
+						value2 = "оригинала для сверки нет";
+					}
+					else
+					{
+						value2 = (array2.AsSpan().SequenceEqual(array3) ? "оригинал" : ("НЕ оригинал, в архиве звук набора: сервер может выкинуть с ошибкой " + text6 + ", лечится проверкой файлов в Rockstar Games Launcher"));
+					}
+					list.Add($"{text6}\\dlc.rpf {text3}: {value2} (сверка: {value}; архив изменён {File.GetLastWriteTime(text5):dd.MM.yyyy HH:mm})");
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			list.Add($"не проверено ({ex.GetType().Name}: {ex.Message})");
+		}
+		return list;
 	}
 
 	private static List<string> Foreign(string dir)

@@ -313,6 +313,13 @@ public static class GameFileSwapper
 
 	public static string? StaleReason(string gtaRoot)
 	{
+		string file;
+		return StaleReason(gtaRoot, out file);
+	}
+
+	public static string? StaleReason(string gtaRoot, out string? file)
+	{
+		file = null;
 		if (ReadSet(gtaRoot).Count == 0)
 		{
 			return null;
@@ -320,10 +327,12 @@ public static class GameFileSwapper
 		RockstarRepairWatch.RepairMark repairMark = RockstarRepairWatch.Read(gtaRoot);
 		if (repairMark != null)
 		{
-			return Loc.T("error.hotSwapRepairedDuringSession", ("file", repairMark.Rel ?? "update\\update.rpf"));
+			file = repairMark.Rel ?? "update\\update.rpf";
+			return Loc.T("error.hotSwapRepairedDuringSession", ("file", file));
 		}
 		if (GameChangedSinceFreeze(gtaRoot, out string rel))
 		{
+			file = rel;
 			return Loc.T("error.hotSwapGameUpdated", ("file", rel));
 		}
 		return null;
@@ -473,9 +482,9 @@ public static class GameFileSwapper
 		}
 		RockstarRepairWatch.Snapshot snapshot = RockstarRepairWatch.Probe(gtaRoot);
 		HotSwapLog.Write("arm", "окружение Rockstar: " + snapshot.Describe());
-		if (snapshot.LauncherAlive && !HotSwapPlan.For(method).KillGameBeforeReturn)
+		if (snapshot.LauncherAlive && !HotSwapPlan.For(method).KillGameBeforeReturn && !GameProcessWatcher.IsRockstarVersion(gtaRoot))
 		{
-			HotSwapLog.Write("arm", "ВНИМАНИЕ: Rockstar Games Launcher запущен во время подмены. Он сверяет файлы игры с манифестом и может заказать перекачку update.rpf. Надёжнее закрыть его перед игрой или переключиться на способ 5 (он гасит процессы Rockstar перед возвратом файлов).");
+			HotSwapLog.Write("arm", "ВНИМАНИЕ: Rockstar Games Launcher запущен во время подмены. Он сверяет файлы игры с манифестом и может заказать перекачку update.rpf.");
 		}
 		if (snapshot.RepairInProgress)
 		{

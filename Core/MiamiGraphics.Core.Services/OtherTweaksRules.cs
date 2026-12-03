@@ -652,6 +652,16 @@ internal static class OtherTweaksRules
 
 	private static readonly byte[] SnowBlendLiteral = new byte[4] { 174, 71, 97, 63 };
 
+	private static readonly byte[] SnowStub40 = Convert.FromBase64String("RFhCQw09LZFDX04LGpFMOaeZOkYBAAAAvAIAAAUAAAA0AAAA/AAAAGwBAACgAQAAQAIAAFJERUbAAAAAAAAAAAAAAAACAAAAHAAAAAAE//8AgQAAmAAAAFwAAAADAAAAAAAAAAAAAAAAAAAABwAAAAEAAAABAAAAewAAAAIAAAAFAAAABAAAAP////8HAAAAAQAAAA0AAABHQnVmZmVyVGV4dHVyZVNhbXBsZXIwR2xvYmFsX3MAR0J1ZmZlclRleHR1cmVTYW1wbGVyMEdsb2JhbABNaWNyb3NvZnQgKFIpIEhMU0wgU2hhZGVyIENvbXBpbGVyIDEwLjEASVNHTmgAAAADAAAACAAAAFAAAAAAAAAAAQAAAAMAAAAAAAAADwAAAFwAAAAAAAAAAAAAAAMAAAABAAAADwMAAFwAAAABAAAAAAAAAAMAAAACAAAADwAAAFNWX1Bvc2l0aW9uAFRFWENPT1JEAKurq09TR04sAAAAAQAAAAgAAAAgAAAAAAAAAAAAAAADAAAAAAAAAA8AAABTVl9UYXJnZXQAq6tTSERSmAAAAEAAAAAmAAAAWgAAAwBgEAAHAAAAWBgABABwEAAHAAAAVVUAAGIQAAMyEBAAAQAAAGUAAAPyIBAAAAAAAGgAAAIBAAAARQAACfIAEAAAAAAARhAQAAEAAABGfhAABwAAAABgEAAHAAAANgAABnIgEAAAAAAARgIQgIEAAAAAAAAANgAABYIgEAAAAAAAAUAAAAAAgD8+AAABU1RBVHQAAAAEAAAAAQAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==");
+
+	private static readonly byte[] SnowStubMs224 = Convert.FromBase64String("RFhCQ7p42ZFOGLSmqD+AwDZ9CNkBAAAAkAMAAAUAAAA0AAAAQAEAANQBAAAIAgAAFAMAAFJERUYEAQAAAQAAAIgAAAACAAAAHAAAAAEE//8AgQAA3AAAAFwAAAACAAAABQAAAAYAAAAAAAAABwAAAAEAAAANAAAAeQAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAQAAAAEAAABHQnVmZmVyVGV4dHVyZVNhbXBsZXIwR2xvYmFsAG1pc2NfZ2xvYmFscwCrq3kAAAABAAAAoAAAAPAAAAAAAAAAAAAAALgAAADgAAAAEAAAAAIAAADMAAAAAAAAAGdsb2JhbFNjcmVlblNpemUAq6urAQADAAEABAAAAAAAAAAAAE1pY3Jvc29mdCAoUikgSExTTCBTaGFkZXIgQ29tcGlsZXIgMTAuMQBJU0dOjAAAAAQAAAAIAAAAaAAAAAAAAAABAAAAAwAAAAAAAAAPAAAAdAAAAAAAAAAAAAAAAwAAAAEAAAAPAwAAdAAAAAEAAAAAAAAAAwAAAAIAAAAPAAAAfQAAAAAAAAAKAAAAAQAAAAMAAAABAQAAU1ZfUG9zaXRpb24AVEVYQ09PUkQAU1ZfU2FtcGxlSW5kZXgAT1NHTiwAAAABAAAACAAAACAAAAAAAAAAAAAAAAMAAAAAAAAADwAAAFNWX1RhcmdldACrq1NIRFIEAQAAQQAAAEEAAABqCAABWQAABEaOIAACAAAADwAAAFggAAQAcBAABwAAAFVVAABiEAADMhAQAAEAAABjCAAEEhAQAAMAAAAKAAAAZQAAA/IgEAAAAAAAaAAAAgEAAAA4AAAIMgAQAAAAAABGEBAAAQAAAEaAIAACAAAADgAAABsAAAUyABAAAAAAAEYAEAAAAAAANgAACMIAEAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAuAAAJcgAQAAAAAABGDhAAAAAAAEZ+EAAHAAAAChAQAAMAAAA2AAAGciAQAAAAAABGAhCAgQAAAAAAAAA2AAAFgiAQAAAAAAABQAAAAACAPz4AAAFTVEFUdAAAAAcAAAABAAAAAAAAAAMAAAABAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAA");
+
+	private static readonly byte[] SnowStubMs240 = Convert.FromBase64String("RFhCQ82XN8oN9AWDm78ZSUA773wBAAAAkAMAAAUAAAA0AAAAQAEAANQBAAAIAgAAFAMAAFJERUYEAQAAAQAAAIgAAAACAAAAHAAAAAEE//8AgQAA3AAAAFwAAAACAAAABQAAAAYAAAAAAAAABwAAAAEAAAANAAAAeQAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAQAAAAEAAABHQnVmZmVyVGV4dHVyZVNhbXBsZXIwR2xvYmFsAG1pc2NfZ2xvYmFscwCrq3kAAAABAAAAoAAAAAABAAAAAAAAAAAAALgAAADwAAAAEAAAAAIAAADMAAAAAAAAAGdsb2JhbFNjcmVlblNpemUAq6urAQADAAEABAAAAAAAAAAAAE1pY3Jvc29mdCAoUikgSExTTCBTaGFkZXIgQ29tcGlsZXIgMTAuMQBJU0dOjAAAAAQAAAAIAAAAaAAAAAAAAAABAAAAAwAAAAAAAAAPAAAAdAAAAAAAAAAAAAAAAwAAAAEAAAAPAwAAdAAAAAEAAAAAAAAAAwAAAAIAAAAPAAAAfQAAAAAAAAAKAAAAAQAAAAMAAAABAQAAU1ZfUG9zaXRpb24AVEVYQ09PUkQAU1ZfU2FtcGxlSW5kZXgAT1NHTiwAAAABAAAACAAAACAAAAAAAAAAAAAAAAMAAAAAAAAADwAAAFNWX1RhcmdldACrq1NIRFIEAQAAQQAAAEEAAABqCAABWQAABEaOIAACAAAAEAAAAFggAAQAcBAABwAAAFVVAABiEAADMhAQAAEAAABjCAAEEhAQAAMAAAAKAAAAZQAAA/IgEAAAAAAAaAAAAgEAAAA4AAAIMgAQAAAAAABGEBAAAQAAAEaAIAACAAAADwAAABsAAAUyABAAAAAAAEYAEAAAAAAANgAACMIAEAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAuAAAJcgAQAAAAAABGDhAAAAAAAEZ+EAAHAAAAChAQAAMAAAA2AAAGciAQAAAAAABGAhCAgQAAAAAAAAA2AAAFgiAQAAAAAAABQAAAAACAPz4AAAFTVEFUdAAAAAcAAAABAAAAAAAAAAMAAAABAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAA");
+
+	private static readonly byte[] SnowStubMs0224 = Convert.FromBase64String("RFhCQwDcftuoMLSwA6LnI0ivfA8BAAAAXAMAAAUAAAA0AAAAQAEAALABAADkAQAA4AIAAFJERUYEAQAAAQAAAIgAAAACAAAAHAAAAAEE//8AgQAA3AAAAFwAAAACAAAABQAAAAYAAAAAAAAABwAAAAEAAAANAAAAeQAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAQAAAAEAAABHQnVmZmVyVGV4dHVyZVNhbXBsZXIwR2xvYmFsAG1pc2NfZ2xvYmFscwCrq3kAAAABAAAAoAAAAPAAAAAAAAAAAAAAALgAAADgAAAAEAAAAAIAAADMAAAAAAAAAGdsb2JhbFNjcmVlblNpemUAq6urAQADAAEABAAAAAAAAAAAAE1pY3Jvc29mdCAoUikgSExTTCBTaGFkZXIgQ29tcGlsZXIgMTAuMQBJU0dOaAAAAAMAAAAIAAAAUAAAAAAAAAABAAAAAwAAAAAAAAAPAAAAXAAAAAAAAAAAAAAAAwAAAAEAAAAPAwAAXAAAAAEAAAAAAAAAAwAAAAIAAAAPAAAAU1ZfUG9zaXRpb24AVEVYQ09PUkQAq6urT1NHTiwAAAABAAAACAAAACAAAAAAAAAAAAAAAAMAAAAAAAAADwAAAFNWX1RhcmdldACrq1NIRFL0AAAAQQAAAD0AAABqCAABWQAABEaOIAACAAAADwAAAFggAAQAcBAABwAAAFVVAABiEAADMhAQAAEAAABlAAAD8iAQAAAAAABoAAACAQAAADgAAAgyABAAAAAAAEYQEAABAAAARoAgAAIAAAAOAAAAGwAABTIAEAAAAAAARgAQAAAAAAA2AAAIwgAQAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAC4AAAlyABAAAAAAAEYOEAAAAAAARn4QAAcAAAABQAAAAAAAADYAAAZyIBAAAAAAAEYCEICBAAAAAAAAADYAAAWCIBAAAAAAAAFAAAAAAIA/PgAAAVNUQVR0AAAABwAAAAEAAAAAAAAAAgAAAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=");
+
+	private static readonly byte[] SnowStubMs0240 = Convert.FromBase64String("RFhCQ3KQ2wFUaiuV51u9fZz+nWoBAAAAXAMAAAUAAAA0AAAAQAEAALABAADkAQAA4AIAAFJERUYEAQAAAQAAAIgAAAACAAAAHAAAAAEE//8AgQAA3AAAAFwAAAACAAAABQAAAAYAAAAAAAAABwAAAAEAAAANAAAAeQAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAQAAAAEAAABHQnVmZmVyVGV4dHVyZVNhbXBsZXIwR2xvYmFsAG1pc2NfZ2xvYmFscwCrq3kAAAABAAAAoAAAAAABAAAAAAAAAAAAALgAAADwAAAAEAAAAAIAAADMAAAAAAAAAGdsb2JhbFNjcmVlblNpemUAq6urAQADAAEABAAAAAAAAAAAAE1pY3Jvc29mdCAoUikgSExTTCBTaGFkZXIgQ29tcGlsZXIgMTAuMQBJU0dOaAAAAAMAAAAIAAAAUAAAAAAAAAABAAAAAwAAAAAAAAAPAAAAXAAAAAAAAAAAAAAAAwAAAAEAAAAPAwAAXAAAAAEAAAAAAAAAAwAAAAIAAAAPAAAAU1ZfUG9zaXRpb24AVEVYQ09PUkQAq6urT1NHTiwAAAABAAAACAAAACAAAAAAAAAAAAAAAAMAAAAAAAAADwAAAFNWX1RhcmdldACrq1NIRFL0AAAAQQAAAD0AAABqCAABWQAABEaOIAACAAAAEAAAAFggAAQAcBAABwAAAFVVAABiEAADMhAQAAEAAABlAAAD8iAQAAAAAABoAAACAQAAADgAAAgyABAAAAAAAEYQEAABAAAARoAgAAIAAAAPAAAAGwAABTIAEAAAAAAARgAQAAAAAAA2AAAIwgAQAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAC4AAAlyABAAAAAAAEYOEAAAAAAARn4QAAcAAAABQAAAAAAAADYAAAZyIBAAAAAAAEYCEICBAAAAAAAAADYAAAWCIBAAAAAAAAFAAAAAAIA/PgAAAVNUQVR0AAAABwAAAAEAAAAAAAAAAgAAAAEAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=");
+
 	private static readonly HashSet<string> VanillaSnowPs = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "fdd65766ebfbefc056a017d1ba747cd4bfbcad7522b2fd5b2c0fe7b3a567f408", "bf25cc1bafc0609a6035d6d70f17a1bf4c38a7e9d99731b6b64c7573dacd5e61", "5614b67504b20637f330b886600b8f5dbb3f7e823000e3093ed3fc5441e927b8", "8c54be97ec91305d37aa451b06917491b517988c4ce07a2210b0c7ef00083c23", "4c816d60fb7eecceb6dd024dc9de01a4154c0f3b96ff4cc370848f8ab7c8b58c", "0babf02d8dedcf868ae3f9cb5f8a5d52ed33f4825ba4aea641cc30a4a6c785cc", "e9b21e28366998b1d956b0870e542404230345a94dbe7c22a2e92ef001edfa23", "92184dd4a18810b8da11340f60500c20a43e497660dd78e51394d5269ff95013", "65b4c8693b6c80933958789fc7ecd55a8f1d5dd45566f10ff23595089b706c84" };
 
 	public const string FastGateModel = "prop_lrggate_02_ld";
@@ -2787,7 +2797,7 @@ internal static class OtherTweaksRules
 		RelFile relFile = LoadRel(live);
 		foreach (Dat22Category item in relFile.RelDatas?.OfType<Dat22Category>() ?? Enumerable.Empty<Dat22Category>())
 		{
-			if (hashes.Contains<uint>(item.NameHash) && dictionary.TryGetValue(item.NameHash, out var value))
+			if (Enumerable.Contains<uint>(hashes, item.NameHash) && dictionary.TryGetValue(item.NameHash, out var value))
 			{
 				item.Volume = value;
 			}
@@ -2817,6 +2827,73 @@ internal static class OtherTweaksRules
 			{
 				return false;
 			}
+		};
+	}
+
+	internal static (int Major, int Minor)? DxbcShaderModel(byte[]? bc)
+	{
+		try
+		{
+			if (bc == null || bc.Length < 32 || bc[0] != 68 || bc[1] != 88 || bc[2] != 66 || bc[3] != 67)
+			{
+				return null;
+			}
+			int num = BitConverter.ToInt32(bc, 28);
+			for (int i = 0; i < num; i++)
+			{
+				int num2 = BitConverter.ToInt32(bc, 32 + 4 * i);
+				if (num2 < 0 || num2 + 12 > bc.Length)
+				{
+					return null;
+				}
+				string text = Encoding.ASCII.GetString(bc, num2, 4);
+				if (!(text != "SHDR") || !(text != "SHEX"))
+				{
+					uint num3 = BitConverter.ToUInt32(bc, num2 + 8);
+					return ((int)((num3 >> 4) & 0xF), (int)(num3 & 0xF));
+				}
+			}
+			return null;
+		}
+		catch
+		{
+			return null;
+		}
+	}
+
+	internal static bool FitsDeclaredModel(FxcShader s)
+	{
+		(int, int)? tuple = DxbcShaderModel(s.ByteCode);
+		if (tuple.HasValue)
+		{
+			(int, int) valueOrDefault = tuple.GetValueOrDefault();
+			if (valueOrDefault.Item1 >= s.VersionMajor)
+			{
+				if (valueOrDefault.Item1 == s.VersionMajor)
+				{
+					return valueOrDefault.Item2 <= s.VersionMinor;
+				}
+				return false;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	internal static (byte[] Code, byte Minor) SnowStub(string path, int? screenOffset)
+	{
+		string text = Leaf(path).ToLowerInvariant();
+		bool flag = text.EndsWith("ms.fxc", StringComparison.Ordinal);
+		bool flag2 = text.EndsWith("ms0.fxc", StringComparison.Ordinal);
+		if (!flag && !flag2)
+		{
+			return (Code: SnowStub40, Minor: 0);
+		}
+		return screenOffset switch
+		{
+			224 => (Code: flag ? SnowStubMs224 : SnowStubMs0224, Minor: (byte)1), 
+			240 => (Code: flag ? SnowStubMs240 : SnowStubMs0240, Minor: (byte)1), 
+			_ => throw new InvalidDataException(Loc.T("errors.otherTweaks.snowLayout", ("file", Leaf(path)))), 
 		};
 	}
 
@@ -2850,7 +2927,7 @@ internal static class OtherTweaksRules
 		{
 			return null;
 		}
-		return list.All((FxcShader s) => s.ByteCode.AsSpan().IndexOf(SnowBlendLiteral) < 0);
+		return list.All((FxcShader s) => s.ByteCode.AsSpan().IndexOf(SnowBlendLiteral) < 0 && FitsDeclaredModel(s));
 	}
 
 	public static bool SnowVanillaLike(string path, byte[] bytes)
@@ -2910,20 +2987,27 @@ internal static class OtherTweaksRules
 		}
 		FxcFile fxcFile = LoadFxc(path, live);
 		FxcFile fxcFile2 = LoadFxc(path, payload);
-		if (ScreenSizeOffset(fxcFile) != ScreenSizeOffset(fxcFile2))
+		int? num = ScreenSizeOffset(fxcFile);
+		if (num != ScreenSizeOffset(fxcFile2))
 		{
 			throw new InvalidDataException(Loc.T("errors.otherTweaks.snowLayout", ("file", Leaf(path))));
 		}
-		int num = 0;
-		foreach (FxcShader s in (fxcFile.Shaders ?? Array.Empty<FxcShader>()).Where((FxcShader fxcShader2) => fxcShader2.Type == FxcShaderType.PixelShader && fxcShader2.Name == "PS_snow"))
+		if (!(fxcFile2.Shaders ?? Array.Empty<FxcShader>()).Any((FxcShader t) => t.Type == FxcShaderType.PixelShader && t.Name == "PS_snow"))
 		{
-			FxcShader fxcShader = fxcFile2.Shaders?.FirstOrDefault((FxcShader t) => t.Type == s.Type && t.Name == s.Name) ?? throw FormatUnknown(path);
-			s.ByteCode = fxcShader.ByteCode;
-			s.VersionMajor = fxcShader.VersionMajor;
-			s.VersionMinor = fxcShader.VersionMinor;
-			num++;
+			throw FormatUnknown(path);
 		}
-		if (num == 0)
+		(byte[] Code, byte Minor) tuple = SnowStub(path, num);
+		byte[] item = tuple.Code;
+		byte item2 = tuple.Minor;
+		int num2 = 0;
+		foreach (FxcShader item3 in (fxcFile.Shaders ?? Array.Empty<FxcShader>()).Where((FxcShader s) => s.Type == FxcShaderType.PixelShader && s.Name == "PS_snow"))
+		{
+			item3.ByteCode = item;
+			item3.VersionMajor = 4;
+			item3.VersionMinor = item2;
+			num2++;
+		}
+		if (num2 == 0)
 		{
 			throw FormatUnknown(path);
 		}
@@ -3577,7 +3661,7 @@ internal static class OtherTweaksRules
 		(int, int) tuple = WeatherTypes(text) ?? throw FormatUnknown(path);
 		Regex fxTagRx = FxTagRx;
 		int item = tuple.Item1;
-		string text2 = fxTagRx.Replace(text.Substring(item, tuple.Item2 - item), (Match m) => (!tags.Contains(Canon(m.Groups[2].Value)) || !fx.IsRain(m.Groups[3].Value)) ? m.Value : (m.Groups[1].Value + "-" + m.Groups[4].Value));
+		string text2 = fxTagRx.Replace(text.Substring(item, tuple.Item2 - item), (Match m) => (!Enumerable.Contains(tags, Canon(m.Groups[2].Value)) || !fx.IsRain(m.Groups[3].Value)) ? m.Value : (m.Groups[1].Value + "-" + m.Groups[4].Value));
 		string text3 = text.Substring(0, tuple.Item1);
 		string text4 = text;
 		item = tuple.Item2;
@@ -3594,7 +3678,7 @@ internal static class OtherTweaksRules
 				Dictionary<(string, string), string> back = new Dictionary<(string, string), string>();
 				foreach (var (text, text2, value) in weatherFx.Refs)
 				{
-					if (tags.Contains(text2) && weatherFx.IsRain(value))
+					if (Enumerable.Contains(tags, text2) && weatherFx.IsRain(value))
 					{
 						back.TryAdd((text.ToUpperInvariant(), text2), value);
 					}
@@ -3620,7 +3704,7 @@ internal static class OtherTweaksRules
 							string text7 = Canon(x.Groups[2].Value);
 							string text8 = x.Groups[3].Value.Trim();
 							string value2;
-							return (!tags.Contains(text7) || (text8.Length != 0 && !(text8 == "-")) || !back.TryGetValue((type, text7), out value2)) ? x.Value : (x.Groups[1].Value + value2 + x.Groups[4].Value);
+							return (!Enumerable.Contains(tags, text7) || (text8.Length != 0 && !(text8 == "-")) || !back.TryGetValue((type, text7), out value2)) ? x.Value : (x.Groups[1].Value + value2 + x.Groups[4].Value);
 						});
 					});
 					string text5 = text3.Substring(0, valueOrDefault.Item1);
@@ -3720,7 +3804,7 @@ internal static class OtherTweaksRules
 		}
 		if (tags.Length != 0)
 		{
-			text = FxTagRx.Replace(text, (Match m) => (!tags.Contains(Canon(m.Groups[2].Value))) ? m.Value : (m.Groups[1].Value + "*" + m.Groups[4].Value));
+			text = FxTagRx.Replace(text, (Match m) => (!Enumerable.Contains(tags, Canon(m.Groups[2].Value))) ? m.Value : (m.Groups[1].Value + "*" + m.Groups[4].Value));
 		}
 		return text;
 	}
@@ -4264,6 +4348,39 @@ internal static class OtherTweaksRules
 				Group obj = item.Groups["body"];
 				stringBuilder.Append(text, num, obj.Index - num).Append(EmptyModBody(obj.Value));
 				num = obj.Index + obj.Length;
+			}
+		}
+		if (num == 0)
+		{
+			return live;
+		}
+		stringBuilder.Append(text, num, text.Length - num);
+		return encoding.GetBytes(stringBuilder.ToString());
+	}
+
+	internal static byte[]? EmptyNamedMods(byte[] live, IReadOnlySet<string> names, out int found, out int emptied)
+	{
+		found = (emptied = 0);
+		Encoding encoding = TextEncoding(live);
+		string text = encoding.GetString(live);
+		if (!ModRoot.IsMatch(text))
+		{
+			return null;
+		}
+		StringBuilder stringBuilder = new StringBuilder(text.Length);
+		int num = 0;
+		foreach (Match item in ModBlock.Matches(text))
+		{
+			if (names.Contains(ModName(item)))
+			{
+				found++;
+				Group obj = item.Groups["body"];
+				if (obj.Success && ModVar.IsMatch(obj.Value))
+				{
+					stringBuilder.Append(text, num, obj.Index - num).Append(EmptyModBody(obj.Value));
+					num = obj.Index + obj.Length;
+					emptied++;
+				}
 			}
 		}
 		if (num == 0)

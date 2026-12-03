@@ -88,7 +88,7 @@ public sealed record ReticleShapeSpec(bool ArmTop = true, bool ArmRight = true, 
 		{
 			outlineOpacity2 = null;
 		}
-		reticleShapeSpec = reticleShapeSpec with { OutlineOpacity = outlineOpacity2 };
+		reticleShapeSpec.OutlineOpacity = outlineOpacity2;
 		return reticleShapeSpec;
 	}
 }

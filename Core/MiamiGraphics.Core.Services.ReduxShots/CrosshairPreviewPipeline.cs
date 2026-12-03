@@ -14,9 +14,9 @@ public static class CrosshairPreviewPipeline
 
 		public required Dictionary<string, string> Variants { get; init; }
 
-		public bool Kill { get; set; }
+		public bool Kill { get; init; }
 
-		public required List<string> Notes { get; set; }
+		public required List<string> Notes { get; init; }
 	}
 
 	public static Inputs? ResolveInputs(string workDir, string scratch)
@@ -65,7 +65,6 @@ public static class CrosshairPreviewPipeline
 		Output output = new Output
 		{
 			Card = card,
-			Notes = list,
 			Variants = dictionary
 		};
 		CrosshairLayers.Kill killFx2 = crosshairLayers.KillFx;

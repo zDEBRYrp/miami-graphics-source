@@ -55,7 +55,7 @@ public static class OptLayerAdvisor
 		switch (tier)
 		{
 		case OptLayerTier.Weak:
-			list.AddRange(new string[7] { "grass", "litter", "shelves", "particles-ambient", "particles-region", "particles-collisions", "wheel-smoke" });
+			list.AddRange(new string[8] { "grass", "litter", "shelves", "particles-ambient", "particles-region", "particles-collisions", "wheel-smoke", "particles-scripted" });
 			break;
 		case OptLayerTier.Mid:
 			list.AddRange(new string[3] { "grass", "particles-ambient", "particles-region" });

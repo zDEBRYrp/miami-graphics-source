@@ -170,7 +170,7 @@ public static class GunSoundSfxPlanner
 						continue;
 					}
 					List<string> list = (from x in slots.ByWave.TryGetValue(gunSoundWaveKey, out List<GunSoundSlotUse> value) ? value : new List<GunSoundSlotUse>()
-						where !none.Contains(x.Weapon) || !TailFields.Contains(x.Field)
+						where !none.Contains(x.Weapon) || !Enumerable.Contains(TailFields, x.Field)
 						select x.Weapon).ToList();
 					if (list.Count > 0)
 					{

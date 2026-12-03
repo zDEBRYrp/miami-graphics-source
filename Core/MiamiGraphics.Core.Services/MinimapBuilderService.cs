@@ -648,11 +648,24 @@ public class MinimapBuilderService
 				}
 			}
 		}
+		if ((object)tweaks != null && tweaks.HitBigFill)
+		{
+			MinimapPartsCore.Call call6 = MinimapPartsCore.RunPrimary("hit", MinimapPartsCore.Input.Gfx, result, new Dictionary<string, object> { ["big_fill"] = true });
+			if (call6.Done)
+			{
+				result = call6.Bytes;
+				Console.WriteLine($"[MinimapTweaks] Вспышка на большой карте по всему окну (размещений: {call6.Int("big_fitted")}).");
+			}
+			else
+			{
+				Console.WriteLine("[MinimapTweaks] Вспышка на большой карте НЕ растянута: ядро не ответило - как в основе.");
+			}
+		}
 		bool flag9 = MinimapScriptTweaksService.BarMoveRequested(tweaks) && !flag3;
 		bool flag10 = MinimapScriptTweaksService.BigBarShadowRequested(tweaks) | flag2;
 		if (flag9 | flag10)
 		{
-			MinimapPartsCore.Call call6 = MinimapPartsCore.Run("shadow", MinimapPartsCore.Input.Gfx, result, new Dictionary<string, object>
+			MinimapPartsCore.Call call7 = MinimapPartsCore.Run("shadow", MinimapPartsCore.Input.Gfx, result, new Dictionary<string, object>
 			{
 				["small"] = flag9,
 				["big"] = flag10,
@@ -662,16 +675,16 @@ public class MinimapBuilderService
 			byte[] array8;
 			string error7;
 			int wrapped2;
-			if (call6.Done)
+			if (call7.Done)
 			{
-				array8 = call6.Bytes;
+				array8 = call7.Bytes;
 				error7 = null;
-				wrapped2 = call6.Int("wrapped");
+				wrapped2 = call7.Int("wrapped");
 			}
 			else
 			{
 				array8 = MinimapBarShadowService.WrapShadow(result, out error7, out wrapped2, flag9, flag10, flag2);
-				call6.Finish(array8, error7);
+				call7.Finish(array8, error7);
 			}
 			if (array8 != null)
 			{
@@ -685,20 +698,20 @@ public class MinimapBuilderService
 		}
 		if (tweaks.HideNorth)
 		{
-			MinimapPartsCore.Call call7 = MinimapPartsCore.Run("north", MinimapPartsCore.Input.Gfx, result, new Dictionary<string, object>());
+			MinimapPartsCore.Call call8 = MinimapPartsCore.Run("north", MinimapPartsCore.Input.Gfx, result, new Dictionary<string, object>());
 			byte[] array9;
 			bool found;
 			string error8;
-			if (call7.Done)
+			if (call8.Done)
 			{
-				array9 = call7.Bytes;
-				found = call7.Bool("found");
-				error8 = call7.Str("note");
+				array9 = call8.Bytes;
+				found = call8.Bool("found");
+				error8 = call8.Str("note");
 			}
 			else
 			{
 				array9 = MinimapNorthBlipService.HideNorth(result, out error8, out found);
-				call7.Finish(array9, error8);
+				call8.Finish(array9, error8);
 			}
 			if (array9 != null)
 			{
@@ -726,7 +739,7 @@ public class MinimapBuilderService
 			(int, int, byte[]) valueOrDefault2 = tuple3.GetValueOrDefault();
 			if (valueOrDefault2.Item1 > 0 && valueOrDefault2.Item2 > 0 && valueOrDefault2.Item3 != null)
 			{
-				MinimapPartsCore.Call call8 = MinimapPartsCore.Run("blip_art", MinimapPartsCore.Input.Gfx, result, new Dictionary<string, object>
+				MinimapPartsCore.Call call9 = MinimapPartsCore.Run("blip_art", MinimapPartsCore.Input.Gfx, result, new Dictionary<string, object>
 				{
 					["target"] = tuple.Item2,
 					["rgba"] = new MinimapPartsCore.Rgba(valueOrDefault2.Item1, valueOrDefault2.Item2, valueOrDefault2.Item3)
@@ -734,16 +747,16 @@ public class MinimapBuilderService
 				byte[] array11;
 				string error9;
 				int replaced;
-				if (call8.Done && call8.Int("replaced") > 0)
+				if (call9.Done && call9.Int("replaced") > 0)
 				{
-					array11 = call8.Bytes;
+					array11 = call9.Bytes;
 					error9 = null;
-					replaced = call8.Int("replaced");
+					replaced = call9.Int("replaced");
 				}
 				else
 				{
 					array11 = MinimapBlipArtService.ReplaceBlipArt(result, tuple.Item2, valueOrDefault2.Item1, valueOrDefault2.Item2, valueOrDefault2.Item3, out error9, out replaced);
-					call8.Finish(array11, error9);
+					call9.Finish(array11, error9);
 				}
 				if (array11 != null && replaced > 0)
 				{
@@ -799,20 +812,20 @@ public class MinimapBuilderService
 		if ((object)tweaks != null && MinimapBorderService.Requested(tweaks))
 		{
 			string text8 = MinimapPartsCore.Settings(tweaks);
-			MinimapPartsCore.Call call9 = MinimapPartsCore.Run("border", MinimapPartsCore.Input.Gfx, (text8 == null) ? null : result, new Dictionary<string, object> { ["settings"] = text8 });
+			MinimapPartsCore.Call call10 = MinimapPartsCore.Run("border", MinimapPartsCore.Input.Gfx, (text8 == null) ? null : result, new Dictionary<string, object> { ["settings"] = text8 });
 			byte[] array14;
 			string error10;
 			int placed2;
-			if (call9.Done)
+			if (call10.Done)
 			{
-				array14 = call9.Bytes;
+				array14 = call10.Bytes;
 				error10 = null;
-				placed2 = call9.Int("placed");
+				placed2 = call10.Int("placed");
 			}
 			else
 			{
 				array14 = MinimapBorderService.Apply(result, tweaks, out error10, out placed2);
-				call9.Finish((error10 == null) ? array14 : null, error10);
+				call10.Finish((error10 == null) ? array14 : null, error10);
 			}
 			if (array14 != null && error10 == null)
 			{

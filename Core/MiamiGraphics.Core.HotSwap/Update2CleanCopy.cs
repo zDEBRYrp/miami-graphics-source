@@ -54,6 +54,8 @@ public static class Update2CleanCopy
 
 	public static Func<string, string?>? OursElsewhere { get; set; }
 
+	public static Func<string, string?>? ForgetElsewhere { get; set; }
+
 	public static Action<string>? Logger { get; set; }
 
 	public static string DefaultRoot => AppDataRoot.BackupDir("update2");
@@ -401,8 +403,119 @@ public static class Update2CleanCopy
 			why = "update2.rpf таков, каким его оставил лаунчер, источник - копия " + text;
 			return text;
 		}
-		why = "нашего в update2.rpf нет, и файл с тех пор переписан не нами (Rockstar Launcher) - копию не беру, она могла устареть";
+		if (Retake(folder, gtaRoot, "включение режима", out string why2))
+		{
+			why = "нашего в update2.rpf нет, файл с тех пор переписан не нами (Rockstar Launcher) - копия снята с него заново (" + why2 + "), замораживать нечего";
+			return text;
+		}
+		why = "нашего в update2.rpf нет, и файл с тех пор переписан не нами (Rockstar Launcher) - прежнюю копию не беру (устарела), новую не снял: " + why2;
 		return null;
+	}
+
+	public static bool ReplacedUnderMode(string gtaRoot)
+	{
+		try
+		{
+			if (!GameFileSwapper.ReadSet(gtaRoot).Any((string r) => string.Equals(HotSwapPaths.NormalizeRel(r), "update\\update2.rpf", StringComparison.OrdinalIgnoreCase)))
+			{
+				return false;
+			}
+			if (HotSwapJournal.Read(gtaRoot).Phase != HotSwapPhase.Idle)
+			{
+				return false;
+			}
+			string folder = FolderFor(gtaRoot);
+			string text = ((Existing(folder) == null) ? null : ReadState(folder)?.CopySig);
+			if (string.IsNullOrEmpty(text))
+			{
+				return false;
+			}
+			string text2 = HotSwapFileOps.ContentSig(GamePath(gtaRoot));
+			return text2.Length > 0 && !string.Equals(text2, text, StringComparison.Ordinal);
+		}
+		catch
+		{
+			return false;
+		}
+	}
+
+	public static bool Refresh(string gtaRoot, bool rockstarReplaced, string area, out string why)
+	{
+		try
+		{
+			string folder = FolderFor(gtaRoot);
+			string text = GamePath(gtaRoot);
+			if (!File.Exists(text))
+			{
+				why = "update2.rpf в игре нет";
+				return false;
+			}
+			bool flag = Existing(folder) != null;
+			if (flag && LiveIsCopy(folder, gtaRoot))
+			{
+				why = "в игре файл как копия - перебирать нечего";
+				return false;
+			}
+			if (!flag && !rockstarReplaced)
+			{
+				why = "копии нет, и не видно, что файл вернул Rockstar Launcher - её снимет первая наша запись";
+				return false;
+			}
+			string text2 = OursAnywhere(text, gtaRoot);
+			if (text2 != null)
+			{
+				why = "в update2.rpf наше (" + text2 + ") - копию с него не снимаю";
+				return false;
+			}
+			if (!rockstarReplaced && LiveAsWeLeftIt(folder, gtaRoot) == true)
+			{
+				why = "update2.rpf таков, каким его оставил лаунчер (раскладка не как у Rockstar) - копию не трогаю";
+				return false;
+			}
+			if (!Retake(folder, gtaRoot, area, out string why2))
+			{
+				why = "копия не снята заново: " + why2;
+				return false;
+			}
+			why = "копия снята заново с файла игры: " + why2;
+			return true;
+		}
+		catch (Exception ex)
+		{
+			why = ex.GetType().Name + ": " + ex.Message;
+			return false;
+		}
+	}
+
+	private static bool Retake(string folder, string gtaRoot, string area, out string why)
+	{
+		RpfIntegrityProbe.Verdict verdict = RpfIntegrityProbe.CheckFile(GamePath(gtaRoot));
+		if (!verdict.Ok)
+		{
+			why = "архив не цел (" + verdict.Reason + ") - Rockstar Launcher, видно, ещё докачивает";
+			Log($"{gtaRoot}: {area}: копию update2.rpf заново не снимаю - {why}");
+			return false;
+		}
+		string text = null;
+		try
+		{
+			text = ForgetElsewhere?.Invoke(gtaRoot);
+		}
+		catch (Exception ex)
+		{
+			Log($"{gtaRoot}: {area}: журнал правок «Прочего» не сверен ({ex.GetType().Name}: {ex.Message})");
+		}
+		string text2 = ((text == null) ? "" : ("; из журнала «Прочего» сняты правки, которых в файле больше нет: " + text));
+		Stopwatch stopwatch = Stopwatch.StartNew();
+		if (!TryTake(folder, gtaRoot, out string why2))
+		{
+			why = why2 + text2;
+			Log($"{gtaRoot}: {area}: копия update2.rpf заново не снята ({why2}){text2}");
+			return false;
+		}
+		why = $"{new FileInfo(CopyPath(folder)).Length >> 20} МБ, {stopwatch.ElapsedMilliseconds} мс{text2}";
+		Log($"{gtaRoot}: {area}: update2.rpf переписан не нами (Rockstar Launcher) - копия снята заново ({why})" + " - режим Rockstar возьмёт её чистым файлом");
+		return true;
 	}
 
 	private static void Log(string msg)
@@ -466,7 +579,7 @@ public static class Update2CleanCopy
 		}
 	}
 
-	public static void AfterWrite(string path)
+	public static void AfterWrite(string path, bool changed = true)
 	{
 		if (!Enabled)
 		{
@@ -475,6 +588,11 @@ public static class Update2CleanCopy
 		string text = GameRootOf(path);
 		if (text == null)
 		{
+			return;
+		}
+		if (!changed)
+		{
+			Log(text + ": запись в update2.rpf ничего не изменила - подпись файла «нашей» не считаю");
 			return;
 		}
 		try

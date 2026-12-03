@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -15,10 +16,32 @@ public static class AwcHostBackups
 		None,
 		Take,
 		Keep,
-		Retake
+		Retake,
+		Distrust
+	}
+
+	public sealed record UntrackedWindow(DateTime FromUtc, DateTime UntilUtc)
+	{
+		public bool Covers(DateTime writeUtc)
+		{
+			if (writeUtc >= FromUtc)
+			{
+				return writeUtc <= UntilUtc;
+			}
+			return false;
+		}
+	}
+
+	private sealed class UntrackedState
+	{
+		public string? FromUtc { get; set; }
+
+		public string? UntilUtc { get; set; }
 	}
 
 	private const string RegistryFile = "_written.json";
+
+	private const string UntrackedFile = "_untracked.json";
 
 	private static readonly object Gate = new object();
 
@@ -175,7 +198,7 @@ public static class AwcHostBackups
 		}
 	}
 
-	public static Plan Decide(bool backupExists, bool claimedByOthers, bool liveHasOurBytes, bool? liveAsWeLeftIt)
+	public static Plan Decide(bool backupExists, bool claimedByOthers, bool liveHasOurBytes, bool? liveAsWeLeftIt, bool untrackedSuspect = false)
 	{
 		Plan result = (backupExists ? Plan.Keep : Plan.None);
 		if (claimedByOthers | liveHasOurBytes)
@@ -188,9 +211,110 @@ public static class AwcHostBackups
 			{
 				return result;
 			}
-			return (!backupExists) ? Plan.Take : Plan.Retake;
+			return (!untrackedSuspect) ? ((!backupExists) ? Plan.Take : Plan.Retake) : (backupExists ? Plan.Distrust : Plan.None);
 		}
-		return (!backupExists) ? Plan.Take : Plan.Keep;
+		return backupExists ? Plan.Keep : ((!untrackedSuspect) ? Plan.Take : Plan.None);
+	}
+
+	public static UntrackedWindow? EnsureUntrackedWindow(string root, Func<DateTime?> untrackedSinceUtc, DateTime? nowUtc = null)
+	{
+		lock (Gate)
+		{
+			string path = Path.Combine(root, "_untracked.json");
+			try
+			{
+				if (File.Exists(path))
+				{
+					UntrackedState untrackedState = JsonSerializer.Deserialize<UntrackedState>(File.ReadAllText(path));
+					if (untrackedState != null)
+					{
+						string untilUtc = untrackedState.UntilUtc;
+						if (untilUtc != null)
+						{
+							DateTime? dateTime = ParseUtc(untilUtc);
+							if (dateTime.HasValue)
+							{
+								DateTime valueOrDefault = dateTime.GetValueOrDefault();
+								if (untrackedState.FromUtc == null)
+								{
+									return null;
+								}
+								return new UntrackedWindow(ParseUtc(untrackedState.FromUtc) ?? DateTime.MinValue, valueOrDefault);
+							}
+						}
+					}
+				}
+			}
+			catch
+			{
+			}
+			DateTime? dateTime2;
+			try
+			{
+				dateTime2 = untrackedSinceUtc();
+			}
+			catch
+			{
+				dateTime2 = DateTime.MinValue;
+			}
+			DateTime dateTime3 = nowUtc ?? DateTime.UtcNow;
+			try
+			{
+				Directory.CreateDirectory(root);
+				AtomicFile.WriteAllText(path, JsonSerializer.Serialize(new UntrackedState
+				{
+					FromUtc = dateTime2?.ToString("O"),
+					UntilUtc = dateTime3.ToString("O")
+				}));
+				HotSwapLog.Write("awc-host", (!dateTime2.HasValue) ? "окно записей без подписи: следов прошлых установок «Звуков оружия» нет" : $"окно записей без подписи: {dateTime2:O} - {dateTime3:O}");
+			}
+			catch (Exception ex)
+			{
+				HotSwapLog.Write("awc-host", "окно записей без подписи не записано: " + ex.Message);
+			}
+			object result;
+			if (dateTime2.HasValue)
+			{
+				DateTime valueOrDefault2 = dateTime2.GetValueOrDefault();
+				result = new UntrackedWindow(valueOrDefault2, dateTime3);
+			}
+			else
+			{
+				result = null;
+			}
+			return (UntrackedWindow?)result;
+		}
+	}
+
+	private static DateTime? ParseUtc(string text)
+	{
+		if (!DateTime.TryParse(text, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var result))
+		{
+			return null;
+		}
+		return result.Kind switch
+		{
+			DateTimeKind.Utc => result, 
+			DateTimeKind.Local => result.ToUniversalTime(), 
+			_ => DateTime.SpecifyKind(result, DateTimeKind.Utc), 
+		};
+	}
+
+	public static bool UntrackedSuspect(UntrackedWindow? window, string gtaRoot, string rel)
+	{
+		if ((object)window == null)
+		{
+			return false;
+		}
+		try
+		{
+			FileInfo fileInfo = new FileInfo(HotSwapPaths.GamePath(gtaRoot, rel));
+			return !fileInfo.Exists || window.Covers(fileInfo.LastWriteTimeUtc);
+		}
+		catch
+		{
+			return true;
+		}
 	}
 
 	public static bool TryTake(string root, string gtaRoot, string rel, out string why)

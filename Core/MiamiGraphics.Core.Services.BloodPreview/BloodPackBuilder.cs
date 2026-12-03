@@ -163,7 +163,7 @@ public static class BloodPackBuilder
 		{
 			if (Acts.TryGetValue(target, out (string, string) value))
 			{
-				return types.Contains(value.Item1);
+				return Enumerable.Contains(types, value.Item1);
 			}
 			return false;
 		}

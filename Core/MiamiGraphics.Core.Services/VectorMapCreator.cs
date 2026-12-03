@@ -41,13 +41,13 @@ public static class VectorMapCreator
 
 	public sealed record MapStroke(uint Rgba, float Width, bool AboveLabels, IReadOnlyList<float> Points, bool Filled = false, int Order = 0, bool Triangles = false, float? Z = null, float Alpha = 1f);
 
-	public sealed record BuildOptions(uint? SeaFill, IReadOnlyList<MapPhoto>? Photos = null, IReadOnlyList<MapStroke>? Strokes = null, bool RemoveWater = false, ReliefOptions? Relief = null, IReadOnlyList<string>? LayerOrder = null, IReadOnlyList<LabelErase>? LabelErase = null);
+	public sealed record BuildOptions(uint? SeaFill, IReadOnlyList<MapPhoto>? Photos = null, IReadOnlyList<MapStroke>? Strokes = null, bool RemoveWater = false, ReliefOptions? Relief = null, IReadOnlyList<string>? LayerOrder = null, IReadOnlyList<LabelErase>? LabelErase = null, bool ForPreview = false);
 
 	public sealed record LabelErase(IReadOnlyList<float[]> Hulls, float Z0, float Z1);
 
 	public sealed record ReliefOptions(uint Rgba, float Opacity);
 
-	public sealed record BuildResult(bool Ok, string? Error, int MapTiles, int RasterTiles, IReadOnlyList<string> Warnings, string? LimitWarning = null);
+	public sealed record BuildResult(bool Ok, string? Error, int MapTiles, int RasterTiles, IReadOnlyList<string> Warnings, string? LimitWarning = null, bool RadarWaterRemoved = false);
 
 	private sealed class OverlayRules
 	{
@@ -2045,10 +2045,31 @@ public static class VectorMapCreator
 					Log("ролик паузы не разобран, форт оставлен: " + ex.Message);
 				}
 			}
-			foreach (BigMapAnalyzer.PlanEntry item2 in list3)
+			byte[] array2 = null;
+			bool flag = false;
+			if (opt.RemoveWater && opt.ForPreview)
 			{
-				string text = SafePath.ResolveInside(stagedPkgDir, item2.SourceRel, Loc.T("misc.mapDraftFile"));
-				string text2 = item2.TargetPath.Replace('\\', '/');
+				flag = true;
+			}
+			else if (opt.RemoveWater)
+			{
+				foreach (BigMapAnalyzer.PlanEntry item2 in list3)
+				{
+					if (item2.TargetPath.Replace('\\', '/').Equals("x64/data/tune/minimap.ymt", StringComparison.OrdinalIgnoreCase))
+					{
+						array2 = EnsureNoPausedVectorSea(File.ReadAllBytes(SafePath.ResolveInside(stagedPkgDir, item2.SourceRel, Loc.T("misc.mapDraftFile"))), out var ok);
+						flag = !ok;
+					}
+				}
+				if (flag)
+				{
+					Log("пауза у основы рисует векторное море, флаг не выключен - вода убирается и с радара");
+				}
+			}
+			foreach (BigMapAnalyzer.PlanEntry item3 in list3)
+			{
+				string text = SafePath.ResolveInside(stagedPkgDir, item3.SourceRel, Loc.T("misc.mapDraftFile"));
+				string text2 = item3.TargetPath.Replace('\\', '/');
 				string fileName = Path.GetFileName(text2);
 				if (MinimapGlbExporter.IsMapRpfName(fileName))
 				{
@@ -2066,11 +2087,15 @@ public static class VectorMapCreator
 						Log($"{fileName}: убрано подписей {opt.LabelErase.Count}, {num3:N0} треуг.");
 					}
 					long num4 = ((colourMap.Count == 0) ? 0 : RecolourYdds(list6, colourMap));
-					if (opt.RemoveWater)
+					if (flag)
 					{
 						long num5 = StripWhere(list6, (Tri t) => t.Z >= -5f);
 						Log($"{fileName}: вода убрана, {num5:N0} треуг.");
 						num4 += num5;
+					}
+					else if (opt.RemoveWater)
+					{
+						Log(fileName + ": векторная вода оставлена радару, море паузы убирается растром");
 					}
 					long num6 = 0L;
 					IReadOnlyList<MapPhoto> readOnlyList = opt.Photos ?? Array.Empty<MapPhoto>();
@@ -2099,11 +2124,11 @@ public static class VectorMapCreator
 					{
 						AddOnce(list2, Loc.T("mapCreator.warn.drawingHeavy", ("tris", num7.ToString("N0", CultureInfo.InvariantCulture)), ("limit", 1100000.ToString("N0", CultureInfo.InvariantCulture))));
 					}
-					int[] array2 = PhotoCellsWithin(readOnlyList, 1100000 - num7, out var want, out var shrunk);
+					int[] array3 = PhotoCellsWithin(readOnlyList, 1100000 - num7, out var want, out var shrunk);
 					if (shrunk)
 					{
-						AddOnce(list2, Loc.T("mapCreator.warn.photosShrunk", ("count", readOnlyList.Count.ToString(CultureInfo.InvariantCulture)), ("tris", want.ToString("N0", CultureInfo.InvariantCulture)), ("limit", 1100000.ToString("N0", CultureInfo.InvariantCulture)), ("cells", array2.Max().ToString(CultureInfo.InvariantCulture))));
-						Log($"{fileName}: картинок {readOnlyList.Count}, сетка вышла бы {want:N0} треуг. при рисунке {num7:N0} - ужаты до {array2.Max()} точек");
+						AddOnce(list2, Loc.T("mapCreator.warn.photosShrunk", ("count", readOnlyList.Count.ToString(CultureInfo.InvariantCulture)), ("tris", want.ToString("N0", CultureInfo.InvariantCulture)), ("limit", 1100000.ToString("N0", CultureInfo.InvariantCulture)), ("cells", array3.Max().ToString(CultureInfo.InvariantCulture))));
+						Log($"{fileName}: картинок {readOnlyList.Count}, сетка вышла бы {want:N0} треуг. при рисунке {num7:N0} - ужаты до {array3.Max()} точек");
 					}
 					List<MeshVertex> list11 = new List<MeshVertex>();
 					List<int> list12 = new List<int>();
@@ -2121,13 +2146,13 @@ public static class VectorMapCreator
 						{
 							z2 = ObjectZ(mapPhoto.AboveLabels, mapPhoto.Order, aboveZ, underZ);
 						}
-						AddPhoto(mapPhoto, z2, list, list11, list12, array2[num8]);
+						AddPhoto(mapPhoto, z2, list, list11, list12, array3[num8]);
 					}
 					int count = list11.Count;
 					list11.AddRange(list9);
-					foreach (int item3 in list10)
+					foreach (int item4 in list10)
 					{
-						list12.Add(count + item3);
+						list12.Add(count + item4);
 					}
 					if (list12.Count > 0)
 					{
@@ -2143,13 +2168,17 @@ public static class VectorMapCreator
 				}
 				else if (RasterTileRx.IsMatch(text2))
 				{
-					bool flag = fileName.Contains("_sea_", StringComparison.OrdinalIgnoreCase);
-					list5.Add((text2, (flag && opt.RemoveWater) ? ClearRasterTile(File.ReadAllBytes(text), fileName, list) : RecolourRasterTile(File.ReadAllBytes(text), transfer, flag, flag ? opt.SeaFill : ((uint?)null), fileName, list)));
+					bool flag2 = fileName.Contains("_sea_", StringComparison.OrdinalIgnoreCase);
+					list5.Add((text2, (flag2 && opt.RemoveWater) ? ClearRasterTile(File.ReadAllBytes(text), fileName, list) : RecolourRasterTile(File.ReadAllBytes(text), transfer, flag2, flag2 ? opt.SeaFill : ((uint?)null), fileName, list)));
 					num2++;
 				}
 				else if (array != null && text2.Equals("x64/patch/data/cdimages/scaleform_minimap.rpf/minimap_main_map.gfx", StringComparison.OrdinalIgnoreCase))
 				{
 					list5.Add((text2, array));
+				}
+				else if (array2 != null && text2.Equals("x64/data/tune/minimap.ymt", StringComparison.OrdinalIgnoreCase))
+				{
+					list5.Add((text2, array2));
 				}
 				else
 				{
@@ -2167,7 +2196,7 @@ public static class VectorMapCreator
 			WritePackage(outPkgDir, list5);
 			Log($"собрано: плиток {num}, растр {num2}, замен цвета {colourMap.Count}, файлов {list5.Count}");
 			list.AddRange(list2);
-			return new BuildResult(Ok: true, null, num, num2, list, (list2.Count > 0) ? string.Join("; ", list2) : null);
+			return new BuildResult(Ok: true, null, num, num2, list, (list2.Count > 0) ? string.Join("; ", list2) : null, flag && !opt.ForPreview);
 		}
 		catch (Exception ex2)
 		{
@@ -3564,13 +3593,16 @@ public static class VectorMapCreator
 			w = (int)magickImage.Width;
 			height = (int)magickImage.Height;
 			rgba = magickImage.GetPixels().ToByteArray(PixelMapping.RGBA);
+			bool Opaque(int num13, int num12)
+			{
+				return rgba[(num12 * w + num13) * 4 + 3] >= 128;
+			}
 		}
 		catch (Exception ex)
 		{
 			warnings.Add(Loc.T("mapCreator.warn.photoUnreadable", ("message", ex.Message)));
 			return;
 		}
-		bool Opaque(int x, int y) => rgba[(y * w + x) * 4 + 3] >= 128;
 		if (w < 2 || height < 2 || photo.Width <= 0f)
 		{
 			return;
@@ -5041,6 +5073,43 @@ public static class VectorMapCreator
 		catch (Exception ex)
 		{
 			warnings?.Add(Loc.T("mapCreator.warn.ymtNotRebuilt", ("message", ex.Message)));
+			return ymt;
+		}
+	}
+
+	internal static byte[] EnsureNoPausedVectorSea(byte[] ymt, out bool ok)
+	{
+		ok = false;
+		try
+		{
+			PsoFile psoFile = new PsoFile();
+			psoFile.Load(ymt);
+			XmlDocument xmlDocument = new XmlDocument();
+			xmlDocument.LoadXml(PsoXml.GetXml(psoFile));
+			if (!(xmlDocument.SelectSingleNode("//bDrawVectorSeaPaused") is XmlElement xmlElement))
+			{
+				return ymt;
+			}
+			if (!string.Equals(xmlElement.GetAttribute("value"), "true", StringComparison.OrdinalIgnoreCase))
+			{
+				ok = true;
+				return ymt;
+			}
+			xmlElement.SetAttribute("value", "false");
+			byte[] array = XmlPso.GetPso(xmlDocument).Save();
+			PsoFile psoFile2 = new PsoFile();
+			psoFile2.Load(array);
+			if (!PsoXml.GetXml(psoFile2).Contains("bDrawVectorSeaPaused value=\"false\"", StringComparison.Ordinal))
+			{
+				return ymt;
+			}
+			Log("minimap.ymt: bDrawVectorSeaPaused выключен - пауза не рисует векторное море");
+			ok = true;
+			return array;
+		}
+		catch (Exception ex)
+		{
+			Log("minimap.ymt: флаг векторного моря паузы не прочитан: " + ex.Message);
 			return ymt;
 		}
 	}

@@ -483,7 +483,10 @@ public static class PedPreviewGlbWriter
 				["generator"] = "Miami Graphics PedPreviewGlbWriter"
 			};
 			jsonObject["scene"] = 0;
-			jsonObject["scenes"] = new JsonArray(new JsonObject { ["nodes"] = jsonArray });
+			jsonObject["scenes"] = new JsonArray(new JsonNode[1]
+			{
+				new JsonObject { ["nodes"] = jsonArray }
+			});
 			jsonObject["nodes"] = _nodes;
 			JsonObject jsonObject2 = jsonObject;
 			if (_meshes.Count > 0)
@@ -504,21 +507,27 @@ public static class PedPreviewGlbWriter
 			}
 			jsonObject2["accessors"] = _accessors;
 			jsonObject2["bufferViews"] = _views;
-			jsonObject2["buffers"] = new JsonArray(new JsonObject { ["byteLength"] = _bin.Length });
+			jsonObject2["buffers"] = new JsonArray(new JsonNode[1]
+			{
+				new JsonObject { ["byteLength"] = _bin.Length }
+			});
 			if (_emissiveStrength)
 			{
-				jsonObject2["extensionsUsed"] = new JsonArray("KHR_materials_emissive_strength");
+				jsonObject2["extensionsUsed"] = new JsonArray(new JsonNode[1] { "KHR_materials_emissive_strength" });
 			}
 			if (_images.Count > 0)
 			{
 				jsonObject2["images"] = _images;
 				jsonObject2["textures"] = _textures;
-				jsonObject2["samplers"] = new JsonArray(new JsonObject
+				jsonObject2["samplers"] = new JsonArray(new JsonNode[1]
 				{
-					["magFilter"] = 9729,
-					["minFilter"] = 9987,
-					["wrapS"] = 10497,
-					["wrapT"] = 10497
+					new JsonObject
+					{
+						["magFilter"] = 9729,
+						["minFilter"] = 9987,
+						["wrapS"] = 10497,
+						["wrapT"] = 10497
+					}
 				});
 			}
 			byte[] bytes = Encoding.UTF8.GetBytes(jsonObject2.ToJsonString());
