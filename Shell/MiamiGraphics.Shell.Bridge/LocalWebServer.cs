@@ -6,6 +6,7 @@ using System.Net.WebSockets;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using MiamiGraphics.Shell.Services;
 
 namespace MiamiGraphics.Shell.Bridge;
 
@@ -59,6 +60,19 @@ internal sealed class LocalWebServer : IDisposable
                 await RunSocketAsync(socket).ConfigureAwait(false);
                 return;
             }
+            if (request.HttpMethod == "GET" && request.Url?.AbsolutePath.StartsWith("/bridge-res/", StringComparison.Ordinal) == true)
+            {
+                string[] parts = request.Url.AbsolutePath.Substring("/bridge-res/".Length).Split('/', 2);
+                string origin = request.Headers["Origin"] ?? $"http://127.0.0.1:{_session.Port}";
+                if (parts.Length != 2 || !_session.IsAuthorized(request.RemoteEndPoint.Address, origin, parts[0])) { context.Response.StatusCode = 403; context.Response.Close(); return; }
+                if (!BridgeResources.TryServe("/" + parts[1], out byte[] bytes, out string mime, out bool immutable)) { context.Response.StatusCode = 404; context.Response.Close(); return; }
+                context.Response.ContentType = mime;
+                context.Response.Headers["Cache-Control"] = "private, no-store";
+                context.Response.Headers["Referrer-Policy"] = "no-referrer";
+                context.Response.ContentLength64 = bytes.Length;
+                await context.Response.OutputStream.WriteAsync(bytes, 0, bytes.Length, _stop.Token).ConfigureAwait(false);
+                context.Response.Close(); return;
+            }
             if (request.HttpMethod == "GET" && request.Url?.AbsolutePath.StartsWith("/bridge-assets/bigmap3d/", StringComparison.Ordinal) == true)
             {
                 string origin = request.Headers["Origin"] ?? $"http://127.0.0.1:{_session.Port}";
@@ -96,6 +110,7 @@ internal sealed class LocalWebServer : IDisposable
         {
             async Task SendAsync(string text)
             {
+                text = text.Replace("https://res.huntergraphics.local/", $"http://127.0.0.1:{_session.Port}/bridge-res/{_session.Token}/", StringComparison.Ordinal);
                 var bytes = Encoding.UTF8.GetBytes(text);
                 await sendGate.WaitAsync(_stop.Token).ConfigureAwait(false);
                 try { if (socket.State == WebSocketState.Open) await socket.SendAsync(new ArraySegment<byte>(bytes), WebSocketMessageType.Text, true, _stop.Token).ConfigureAwait(false); }
