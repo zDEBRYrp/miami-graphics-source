@@ -3593,16 +3593,13 @@ public static class VectorMapCreator
 			w = (int)magickImage.Width;
 			height = (int)magickImage.Height;
 			rgba = magickImage.GetPixels().ToByteArray(PixelMapping.RGBA);
-			bool Opaque(int num13, int num12)
-			{
-				return rgba[(num12 * w + num13) * 4 + 3] >= 128;
-			}
 		}
 		catch (Exception ex)
 		{
 			warnings.Add(Loc.T("mapCreator.warn.photoUnreadable", ("message", ex.Message)));
 			return;
 		}
+		bool Opaque(int px, int py) => rgba[(py * w + px) * 4 + 3] >= 128;
 		if (w < 2 || height < 2 || photo.Width <= 0f)
 		{
 			return;

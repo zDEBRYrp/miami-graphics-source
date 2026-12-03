@@ -538,19 +538,19 @@ public static class PlaceBaseV4
 			byte[] array3 = new byte[num3];
 			Span<byte> destination = array3.AsSpan();
 			BinaryPrimitives.WriteUInt32LittleEndian(destination, 877676365u);
-			ref Span<byte> reference = ref destination;
+			Span<byte> reference = destination;
 			BinaryPrimitives.WriteUInt16LittleEndian(reference.Slice(4, reference.Length - 4), 1);
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt16LittleEndian(reference.Slice(6, reference.Length - 6), _s.Meshopt ? ((ushort)1) : ((ushort)0));
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(8, reference.Length - 8), (uint)list.Count);
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(12, reference.Length - 12), 112u);
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(16, reference.Length - 16), (uint)num);
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(20, reference.Length - 20), (uint)num2);
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(24, reference.Length - 24), (uint)num3);
 			long num4 = 0L;
 			int num5 = 0;
@@ -560,7 +560,7 @@ public static class PlaceBaseV4
 				EncodedMesh encodedMesh = list[k];
 				Span<byte> destination2 = destination.Slice((int)(num + k * 112), 112);
 				BinaryPrimitives.WriteUInt32LittleEndian(destination2, (uint)encodedMesh.VertexCount);
-				reference = ref destination2;
+				reference = destination2;
 				BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(4, reference.Length - 4), (uint)encodedMesh.IndexCount);
 				destination2[8] = encodedMesh.PosFmt;
 				destination2[9] = encodedMesh.Uv0Fmt;
@@ -570,34 +570,34 @@ public static class PlaceBaseV4
 				destination2[13] = encodedMesh.PosBits;
 				for (int l = 0; l < 3; l++)
 				{
-					reference = ref destination2;
+					reference = destination2;
 					int num7 = 16 + l * 4;
 					BinaryPrimitives.WriteInt32LittleEndian(reference.Slice(num7, reference.Length - num7), encodedMesh.Origin[l]);
 				}
-				reference = ref destination2;
+				reference = destination2;
 				BinaryPrimitives.WriteSingleLittleEndian(reference.Slice(28, reference.Length - 28), encodedMesh.Min.X);
-				reference = ref destination2;
+				reference = destination2;
 				BinaryPrimitives.WriteSingleLittleEndian(reference.Slice(32, reference.Length - 32), encodedMesh.Min.Y);
-				reference = ref destination2;
+				reference = destination2;
 				BinaryPrimitives.WriteSingleLittleEndian(reference.Slice(36, reference.Length - 36), encodedMesh.Min.Z);
-				reference = ref destination2;
+				reference = destination2;
 				BinaryPrimitives.WriteSingleLittleEndian(reference.Slice(40, reference.Length - 40), encodedMesh.Max.X);
-				reference = ref destination2;
+				reference = destination2;
 				BinaryPrimitives.WriteSingleLittleEndian(reference.Slice(44, reference.Length - 44), encodedMesh.Max.Y);
-				reference = ref destination2;
+				reference = destination2;
 				BinaryPrimitives.WriteSingleLittleEndian(reference.Slice(48, reference.Length - 48), encodedMesh.Max.Z);
 				for (int m = 0; m < 6; m++)
 				{
 					byte[] array4 = encodedMesh.Streams[m];
-					reference = ref destination2;
+					reference = destination2;
 					int num7 = 52 + m * 8;
 					BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(num7, reference.Length - num7), (uint)((array4 != null) ? array[k, m] : 0u));
-					reference = ref destination2;
+					reference = destination2;
 					num7 = 56 + m * 8;
 					BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(num7, reference.Length - num7), (uint)(array4?.Length ?? 0));
 					if (array4 != null)
 					{
-						reference = ref destination;
+						reference = destination;
 						num7 = (int)array[k, m];
 						array4.CopyTo(reference.Slice(num7, reference.Length - num7));
 					}
@@ -659,30 +659,30 @@ public static class PlaceBaseV4
 			byte[] array2 = new byte[num3];
 			Span<byte> destination = array2.AsSpan();
 			BinaryPrimitives.WriteUInt32LittleEndian(destination, 877938509u);
-			ref Span<byte> reference = ref destination;
+			Span<byte> reference = destination;
 			BinaryPrimitives.WriteUInt16LittleEndian(reference.Slice(4, reference.Length - 4), 1);
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(8, reference.Length - 8), (uint)entries.Count);
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(12, reference.Length - 12), 16u);
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(16, reference.Length - 16), (uint)num);
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(20, reference.Length - 20), (uint)num2);
-			reference = ref destination;
+			reference = destination;
 			BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(24, reference.Length - 24), (uint)num3);
 			for (int j = 0; j < entries.Count; j++)
 			{
 				TexEntry texEntry = entries[j];
 				Span<byte> destination2 = destination.Slice((int)(num + j * 16), 16);
 				BinaryPrimitives.WriteUInt32LittleEndian(destination2, (uint)array[j]);
-				reference = ref destination2;
+				reference = destination2;
 				BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(4, reference.Length - 4), (uint)texEntry.Bytes.Length);
 				destination2[8] = texEntry.Kind;
-				reference = ref destination2;
+				reference = destination2;
 				BinaryPrimitives.WriteUInt32LittleEndian(reference.Slice(12, reference.Length - 12), JenkHash.GenHash(texEntry.Key.ToLowerInvariant()));
 				byte[] bytes = texEntry.Bytes;
-				reference = ref destination;
+				reference = destination;
 				int num4 = (int)array[j];
 				bytes.CopyTo(reference.Slice(num4, reference.Length - num4));
 				texEntry.At[0] = packIndex;
