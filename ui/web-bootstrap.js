@@ -8,6 +8,13 @@
   const nativeFetch = window.fetch.bind(window);
   window.fetch = (input, options) => {
     const url = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input);
+    const uploadPrefix = 'https://res.huntergraphics.local/upload?';
+    if (url.startsWith(uploadPrefix)) {
+      const headers = new Headers(input instanceof Request ? input.headers : undefined);
+      if (options && options.headers) new Headers(options.headers).forEach((value, key) => headers.set(key, value));
+      headers.set('X-Miami-Session', secret);
+      return nativeFetch(`/bridge-upload?${url.slice(uploadPrefix.length)}`, { ...options, headers });
+    }
     const prefix = 'https://bigmap3d.huntergraphics.local/';
     if (!url.startsWith(prefix)) return nativeFetch(input, options);
     const headers = new Headers(input instanceof Request ? input.headers : undefined);

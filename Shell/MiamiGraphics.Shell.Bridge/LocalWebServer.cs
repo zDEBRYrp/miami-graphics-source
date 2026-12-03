@@ -4,6 +4,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Net.WebSockets;
 using System.Text;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using MiamiGraphics.Shell.Services;
@@ -59,6 +60,28 @@ internal sealed class LocalWebServer : IDisposable
                 var socket = (await context.AcceptWebSocketAsync(protocol).ConfigureAwait(false)).WebSocket;
                 await RunSocketAsync(socket).ConfigureAwait(false);
                 return;
+            }
+            if (request.HttpMethod == "POST" && request.Url?.AbsolutePath == "/bridge-upload")
+            {
+                if (!_session.IsAuthorized(request.RemoteEndPoint.Address, request.Headers["Origin"], request.Headers["X-Miami-Session"])) { context.Response.StatusCode = 403; context.Response.Close(); return; }
+                const int maxUpload = 256 * 1024 * 1024;
+                if (request.ContentLength64 > maxUpload) { context.Response.StatusCode = 413; context.Response.Close(); return; }
+                using var upload = new MemoryStream();
+                byte[] chunk = new byte[81920]; int count;
+                while ((count = await request.InputStream.ReadAsync(chunk, 0, chunk.Length, _stop.Token).ConfigureAwait(false)) > 0)
+                {
+                    if (upload.Length + count > maxUpload) { context.Response.StatusCode = 413; context.Response.Close(); return; }
+                    upload.Write(chunk, 0, count);
+                }
+                if (upload.Length == 0) { context.Response.StatusCode = 400; context.Response.Close(); return; }
+                string mime = request.QueryString["type"] ?? "application/octet-stream";
+                string url = BridgeResources.Put(upload.ToArray(), mime);
+                byte[] result = JsonSerializer.SerializeToUtf8Bytes(new { url });
+                context.Response.ContentType = "application/json; charset=utf-8";
+                context.Response.Headers["Cache-Control"] = "no-store";
+                context.Response.ContentLength64 = result.Length;
+                await context.Response.OutputStream.WriteAsync(result, 0, result.Length, _stop.Token).ConfigureAwait(false);
+                context.Response.Close(); return;
             }
             if (request.HttpMethod == "GET" && request.Url?.AbsolutePath.StartsWith("/bridge-res/", StringComparison.Ordinal) == true)
             {
