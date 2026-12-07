@@ -160,21 +160,21 @@ public sealed class InstallPipeline
 		DelayUntilReboot = 4u
 	}
 
-	private const string PayloadUrl = "https://miamigraphicsstorage.uk/releases/MiamiGraphicsPayload_1eca9082de1f7cdc_v2.4.3.zip";
+	private const string PayloadUrl = "https://github.com/zDEBRYrp/miami-graphics-source/releases/download/v2.4.3-main/MiamiGraphics-2.4.3-main-Portable.zip";
 
-	private const string PayloadSha256 = "107323B353D5CB89A0F302EE8BB6E84D3A7AE62911E99A42A176B51D770821C9";
+	private const string PayloadSha256 = "3CC1D5D76117D086B259DD1F9B4C24B9D5AF9A69AEEDFD819E95B6BEAA83BE3A";
 
-	private const long PayloadSizeBytes = 294151850L;
+	private const long PayloadSizeBytes = 307311151L;
 
-	public const long DownloadBytes = 294151850L;
+	public const long DownloadBytes = 307311151L;
 
 	public const long InstalledBytesEstimate = 632426477L;
 
-	private static readonly string[] PayloadMirrors = BuildPayloadMirrors("https://miamigraphicsstorage.uk/releases/MiamiGraphicsPayload_1eca9082de1f7cdc_v2.4.3.zip");
+	private static readonly string[] PayloadMirrors = BuildPayloadMirrors("https://github.com/zDEBRYrp/miami-graphics-source/releases/download/v2.4.3-main/MiamiGraphics-2.4.3-main-Portable.zip");
 
 	private static readonly string[] HubEntries = new string[2] { "https://ru.miamigraphicsstorage.uk", "https://hnt.miamigraphicsstorage.uk" };
 
-	private static readonly string[] TrustedDownloadDomains = new string[5] { "miamigraphicsstorage.uk", "miami-graphics.com", "miami-graphics-ru.s3.firstvds.ru", "miami-graphics-ru.firsts3.ru", "miamigraphicsrusweb.s3.regru.cloud" };
+	private static readonly string[] TrustedDownloadDomains = new string[3] { "github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com" };
 
 	private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(15.0);
 
@@ -237,55 +237,9 @@ public sealed class InstallPipeline
 
 	public event Action<string>? DetailUpdated;
 
-	private static string[] BuildPayloadMirrors(string primary)
-	{
-		try
-		{
-			string pathAndQuery = new Uri(primary).PathAndQuery;
-			return new string[3]
-			{
-				primary,
-				"https://ru.miamigraphicsstorage.uk" + pathAndQuery,
-				"https://cdn.miamigraphicsstorage.uk" + pathAndQuery
-			};
-		}
-		catch
-		{
-			return new string[1] { primary };
-		}
-	}
+	private static string[] BuildPayloadMirrors(string primary) => new string[1] { primary };
 
-	private async Task<string[]> ResolveMirrorsAsync()
-	{
-		if (!PreferRu)
-		{
-			return await ProbeAndOrderMirrors(PayloadMirrors);
-		}
-		Uri uri = new Uri("https://miamigraphicsstorage.uk/releases/MiamiGraphicsPayload_1eca9082de1f7cdc_v2.4.3.zip");
-		string pathAndQuery = uri.PathAndQuery;
-		string ru = "https://ru.miamigraphicsstorage.uk" + pathAndQuery;
-		string cdn = "https://cdn.miamigraphicsstorage.uk" + pathAndQuery;
-		string text = "https://miami-graphics-ru.firsts3.ru" + pathAndQuery;
-		string text2 = "https://miamigraphicsrusweb.s3.regru.cloud" + pathAndQuery;
-		string[] s3 = ((Random.Shared.Next(2) != 0) ? new string[2] { text2, text } : new string[2] { text, text2 });
-		string text3 = await TryResolveHubAsync(uri.AbsolutePath).ConfigureAwait(continueOnCapturedContext: false);
-		return ((text3 == null) ? new string[5]
-		{
-			s3[0],
-			s3[1],
-			ru,
-			cdn,
-			"https://miamigraphicsstorage.uk/releases/MiamiGraphicsPayload_1eca9082de1f7cdc_v2.4.3.zip"
-		} : new string[6]
-		{
-			text3,
-			s3[0],
-			s3[1],
-			ru,
-			cdn,
-			"https://miamigraphicsstorage.uk/releases/MiamiGraphicsPayload_1eca9082de1f7cdc_v2.4.3.zip"
-		}).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-	}
+	private Task<string[]> ResolveMirrorsAsync() => Task.FromResult(new string[1] { PayloadUrl });
 
 	private static bool IsTrustedDownloadUrl(string? url)
 	{
@@ -948,14 +902,14 @@ public sealed class InstallPipeline
 		try
 		{
 			long length = new FileInfo(path).Length;
-			if (length != 294151850)
+			if (length != 307311151)
 			{
-				return $"размер {length} B, ожидался {294151850L} B";
+				return $"размер {length} B, ожидался {307311151L} B";
 			}
 			string text = ComputeSha256(path);
-			if (!string.Equals(text, "107323B353D5CB89A0F302EE8BB6E84D3A7AE62911E99A42A176B51D770821C9", StringComparison.OrdinalIgnoreCase))
+			if (!string.Equals(text, "3CC1D5D76117D086B259DD1F9B4C24B9D5AF9A69AEEDFD819E95B6BEAA83BE3A", StringComparison.OrdinalIgnoreCase))
 			{
-				return "sha256 " + text + ", ожидался 107323B353D5CB89A0F302EE8BB6E84D3A7AE62911E99A42A176B51D770821C9";
+				return "sha256 " + text + ", ожидался 3CC1D5D76117D086B259DD1F9B4C24B9D5AF9A69AEEDFD819E95B6BEAA83BE3A";
 			}
 			StubLog.Line($"[verify] payload ok: {length} B, sha256 {text}");
 			return null;
@@ -1106,7 +1060,7 @@ public sealed class InstallPipeline
 
 	private async Task<(MirrorOutcome Outcome, double Bps)> TryDownloadParallel(string url, string tmpZip, Action<double> progress, long minWindowBytes)
 	{
-		PayloadParts parts = _parts ?? (_parts = new PayloadParts(294151850L, 4194304L));
+		PayloadParts parts = _parts ?? (_parts = new PayloadParts(307311151L, 4194304L));
 		int streams = StreamsFor(url);
 		string host = new Uri(url).Host;
 		HttpClient http = new HttpClient(new FragmentingHttpHandler(), disposeHandler: true)
@@ -1130,9 +1084,9 @@ public sealed class InstallPipeline
 				SafeFileHandle handle = File.OpenHandle(tmpZip, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None, FileOptions.Asynchronous, 0L);
 				try
 				{
-					if (RandomAccess.GetLength(handle) != 294151850)
+					if (RandomAccess.GetLength(handle) != 307311151)
 					{
-						RandomAccess.SetLength(handle, 294151850L);
+						RandomAccess.SetLength(handle, 307311151L);
 					}
 					Task ticker = Task.Run(async () =>
 					{
@@ -1163,8 +1117,8 @@ public sealed class InstallPipeline
 							long item2 = tuple.Bytes;
 							double value = (double)(num4 - item2) / 1024.0 / 1024.0 / Math.Max(0.25, (double)(elapsedMilliseconds - item) / 1000.0);
 							long done = parts.Done;
-							progress((double)done * 100.0 / 294151850.0);
-							DetailUpdated?.Invoke($"{done * 100 / 294151850}%  ·  {value:F1} MB/s");
+							progress((double)done * 100.0 / 307311151.0);
+							DetailUpdated?.Invoke($"{done * 100 / 307311151}%  ·  {value:F1} MB/s");
 							if (minWindowBytes > 0 && elapsedMilliseconds - windowStartMs >= 25000)
 							{
 								long num5 = num4 - windowStartBytes;
@@ -1205,7 +1159,7 @@ public sealed class InstallPipeline
 				sw.Stop();
 				long num2 = Interlocked.Read(in received);
 				double num3 = (double)num2 / Math.Max(sw.Elapsed.TotalSeconds, 0.001);
-				StubLog.Line($"[download] {host}: +{num2} B за {sw.Elapsed.TotalSeconds:F0} с ({num3 / 1048576.0:F1} MB/s, потоков {streams}), на диске {parts.Done}/{294151850L}");
+				StubLog.Line($"[download] {host}: +{num2} B за {sw.Elapsed.TotalSeconds:F0} с ({num3 / 1048576.0:F1} MB/s, потоков {streams}), на диске {parts.Done}/{307311151L}");
 				if (parts.Complete)
 				{
 					progress(100.0);
@@ -1262,9 +1216,9 @@ public sealed class InstallPipeline
 							if (num4.HasValue)
 							{
 								long valueOrDefault = num4.GetValueOrDefault();
-								if (valueOrDefault != 294151850)
+								if (valueOrDefault != 307311151)
 								{
-									throw new MirrorFatalException($"размер {valueOrDefault} != эталон {294151850L} - зеркало отдаёт не наш файл");
+									throw new MirrorFatalException($"размер {valueOrDefault} != эталон {307311151L} - зеркало отдаёт не наш файл");
 								}
 							}
 							num4 = contentRange?.From;
@@ -1445,9 +1399,9 @@ public sealed class InstallPipeline
 				return false;
 			}
 			long total = httpResponseMessage.Content.Headers.ContentLength ?? (-1);
-			if (total > 0 && total != 294151850)
+			if (total > 0 && total != 307311151)
 			{
-				StubLog.Line($"[download] {url}: размер {total} != эталон {294151850L} - зеркало отдаёт не наш файл");
+				StubLog.Line($"[download] {url}: размер {total} != эталон {307311151L} - зеркало отдаёт не наш файл");
 				return false;
 			}
 			bool result;
