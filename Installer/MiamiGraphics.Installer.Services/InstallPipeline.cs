@@ -162,11 +162,11 @@ public sealed class InstallPipeline
 
 	private const string PayloadUrl = "https://github.com/zDEBRYrp/miami-graphics-source/releases/download/v2.4.3-my-version/MiamiGraphics-2.4.3-my-version-Portable.zip";
 
-	private const string PayloadSha256 = "D77D470891A059617D504FBF94DD34E6D48B0F0BE481D3880FC9DE96DB8437F5";
+	private const string PayloadSha256 = "526D052FFB41B8FFB5F4140B92BE318CDB89C06B63A98863739F664314A581B8";
 
-	private const long PayloadSizeBytes = 309641527L;
+	private const long PayloadSizeBytes = 309644169L;
 
-	public const long DownloadBytes = 309641527L;
+	public const long DownloadBytes = 309644169L;
 
 	public const long InstalledBytesEstimate = 632426477L;
 
@@ -902,14 +902,14 @@ public sealed class InstallPipeline
 		try
 		{
 			long length = new FileInfo(path).Length;
-			if (length != 309641527)
+			if (length != 309644169)
 			{
-				return $"размер {length} B, ожидался {309641527L} B";
+				return $"размер {length} B, ожидался {309644169L} B";
 			}
 			string text = ComputeSha256(path);
-			if (!string.Equals(text, "D77D470891A059617D504FBF94DD34E6D48B0F0BE481D3880FC9DE96DB8437F5", StringComparison.OrdinalIgnoreCase))
+			if (!string.Equals(text, "526D052FFB41B8FFB5F4140B92BE318CDB89C06B63A98863739F664314A581B8", StringComparison.OrdinalIgnoreCase))
 			{
-				return "sha256 " + text + ", ожидался D77D470891A059617D504FBF94DD34E6D48B0F0BE481D3880FC9DE96DB8437F5";
+				return "sha256 " + text + ", ожидался 526D052FFB41B8FFB5F4140B92BE318CDB89C06B63A98863739F664314A581B8";
 			}
 			StubLog.Line($"[verify] payload ok: {length} B, sha256 {text}");
 			return null;
@@ -1060,7 +1060,7 @@ public sealed class InstallPipeline
 
 	private async Task<(MirrorOutcome Outcome, double Bps)> TryDownloadParallel(string url, string tmpZip, Action<double> progress, long minWindowBytes)
 	{
-		PayloadParts parts = _parts ?? (_parts = new PayloadParts(309641527L, 4194304L));
+		PayloadParts parts = _parts ?? (_parts = new PayloadParts(309644169L, 4194304L));
 		int streams = StreamsFor(url);
 		string host = new Uri(url).Host;
 		HttpClient http = new HttpClient(new FragmentingHttpHandler(), disposeHandler: true)
@@ -1084,9 +1084,9 @@ public sealed class InstallPipeline
 				SafeFileHandle handle = File.OpenHandle(tmpZip, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None, FileOptions.Asynchronous, 0L);
 				try
 				{
-					if (RandomAccess.GetLength(handle) != 309641527)
+					if (RandomAccess.GetLength(handle) != 309644169)
 					{
-						RandomAccess.SetLength(handle, 309641527L);
+						RandomAccess.SetLength(handle, 309644169L);
 					}
 					Task ticker = Task.Run(async () =>
 					{
@@ -1117,8 +1117,8 @@ public sealed class InstallPipeline
 							long item2 = tuple.Bytes;
 							double value = (double)(num4 - item2) / 1024.0 / 1024.0 / Math.Max(0.25, (double)(elapsedMilliseconds - item) / 1000.0);
 							long done = parts.Done;
-							progress((double)done * 100.0 / 309641527.0);
-							DetailUpdated?.Invoke($"{done * 100 / 309641527}%  ·  {value:F1} MB/s");
+							progress((double)done * 100.0 / 309644169.0);
+							DetailUpdated?.Invoke($"{done * 100 / 309644169}%  ·  {value:F1} MB/s");
 							if (minWindowBytes > 0 && elapsedMilliseconds - windowStartMs >= 25000)
 							{
 								long num5 = num4 - windowStartBytes;
@@ -1159,7 +1159,7 @@ public sealed class InstallPipeline
 				sw.Stop();
 				long num2 = Interlocked.Read(in received);
 				double num3 = (double)num2 / Math.Max(sw.Elapsed.TotalSeconds, 0.001);
-				StubLog.Line($"[download] {host}: +{num2} B за {sw.Elapsed.TotalSeconds:F0} с ({num3 / 1048576.0:F1} MB/s, потоков {streams}), на диске {parts.Done}/{309641527L}");
+				StubLog.Line($"[download] {host}: +{num2} B за {sw.Elapsed.TotalSeconds:F0} с ({num3 / 1048576.0:F1} MB/s, потоков {streams}), на диске {parts.Done}/{309644169L}");
 				if (parts.Complete)
 				{
 					progress(100.0);
@@ -1216,9 +1216,9 @@ public sealed class InstallPipeline
 							if (num4.HasValue)
 							{
 								long valueOrDefault = num4.GetValueOrDefault();
-								if (valueOrDefault != 309641527)
+								if (valueOrDefault != 309644169)
 								{
-									throw new MirrorFatalException($"размер {valueOrDefault} != эталон {309641527L} - зеркало отдаёт не наш файл");
+									throw new MirrorFatalException($"размер {valueOrDefault} != эталон {309644169L} - зеркало отдаёт не наш файл");
 								}
 							}
 							num4 = contentRange?.From;
@@ -1399,9 +1399,9 @@ public sealed class InstallPipeline
 				return false;
 			}
 			long total = httpResponseMessage.Content.Headers.ContentLength ?? (-1);
-			if (total > 0 && total != 309641527)
+			if (total > 0 && total != 309644169)
 			{
-				StubLog.Line($"[download] {url}: размер {total} != эталон {309641527L} - зеркало отдаёт не наш файл");
+				StubLog.Line($"[download] {url}: размер {total} != эталон {309644169L} - зеркало отдаёт не наш файл");
 				return false;
 			}
 			bool result;
