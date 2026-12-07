@@ -6,11 +6,11 @@ namespace MiamiGraphics.Core.Services.GunSounds;
 
 public sealed class GunSoundSlot
 {
-	public string Id { get; init; } = "";
+	public string Id { get; set; } = "";
 
-	public string Container { get; init; } = "";
+	public string Container { get; set; } = "";
 
-	public uint GroupHash { get; init; }
+	public uint GroupHash { get; set; }
 
 	public List<uint> Variations { get; } = new List<uint>();
 

@@ -10,9 +10,9 @@ public sealed class VegStaleReport
 
 	public List<string> New { get; } = new List<string>();
 
-	public bool InventoryChanged { get; init; }
+	public bool InventoryChanged { get; set; }
 
-	public bool BuildChanged { get; init; }
+	public bool BuildChanged { get; set; }
 
 	public bool IsStale
 	{

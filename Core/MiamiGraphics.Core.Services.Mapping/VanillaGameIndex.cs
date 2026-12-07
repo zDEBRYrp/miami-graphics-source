@@ -12,11 +12,11 @@ public sealed class VanillaGameIndex
 {
 	public sealed class Hit
 	{
-		public RpfFileEntry Entry { get; init; }
+		public RpfFileEntry Entry { get; set; }
 
-		public string Path { get; init; } = "";
+		public string Path { get; set; } = "";
 
-		public int Rank { get; init; }
+		public int Rank { get; set; }
 	}
 
 	private readonly Dictionary<string, List<Hit>> _byName = new Dictionary<string, List<Hit>>(StringComparer.OrdinalIgnoreCase);

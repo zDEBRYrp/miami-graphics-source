@@ -13,13 +13,13 @@ public sealed class GunSoundPackMeta
 
 	public const string CompatPackType = "EXTRACONTENT_COMPAT_PACK";
 
-	public string Pack { get; init; } = "";
+	public string Pack { get; set; } = "";
 
-	public string Type { get; init; } = "";
+	public string Type { get; set; } = "";
 
-	public string Device { get; init; } = "";
+	public string Device { get; set; } = "";
 
-	public int? SetupOrder { get; init; }
+	public int? SetupOrder { get; set; }
 
 	internal Dictionary<string, bool> DataFileDisabled { get; } = new Dictionary<string, bool>(StringComparer.Ordinal);
 

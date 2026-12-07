@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MiamiSetup</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net8.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>MiamiGraphics.Installer</RootNamespace>
+    <StartupObject>MiamiGraphics.Installer.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Remove="MiamiGraphics.Installer\App.xaml" />
+    <ApplicationDefinition Include="MiamiGraphics.Installer\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="MiamiGraphics.Installer.Controls\AnimatedLogo.xaml" />
+    <Page Remove="MiamiGraphics.Installer\MainWindow.xaml" />
+    <Page Include="MiamiGraphics.Installer.Controls\AnimatedLogo.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/animatedlogo.xaml" />
+    <Page Include="MiamiGraphics.Installer\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Resource Remove="assets\fonts\manrope-bold.ttf" />
+    <Resource Remove="assets\fonts\manrope-extrabold.ttf" />
+    <Resource Remove="assets\fonts\manrope-medium.ttf" />
+    <Resource Remove="assets\fonts\manrope-regular.ttf" />
+    <Resource Remove="assets\fonts\manrope-semibold.ttf" />
+    <Resource Remove="assets\logo.png" />
+    <Resource Remove="assets\logo_arc.png" />
+    <Resource Remove="assets\logo_drop.png" />
+    <Resource Remove="assets\logo_stroke.png" />
+    <Resource Include="assets\fonts\manrope-bold.ttf" LogicalName="assets/fonts/manrope-bold.ttf" />
+    <Resource Include="assets\fonts\manrope-extrabold.ttf" LogicalName="assets/fonts/manrope-extrabold.ttf" />
+    <Resource Include="assets\fonts\manrope-medium.ttf" LogicalName="assets/fonts/manrope-medium.ttf" />
+    <Resource Include="assets\fonts\manrope-regular.ttf" LogicalName="assets/fonts/manrope-regular.ttf" />
+    <Resource Include="assets\fonts\manrope-semibold.ttf" LogicalName="assets/fonts/manrope-semibold.ttf" />
+    <Resource Include="assets\logo.png" LogicalName="assets/logo.png" />
+    <Resource Include="assets\logo_arc.png" LogicalName="assets/logo_arc.png" />
+    <Resource Include="assets\logo_drop.png" LogicalName="assets/logo_drop.png" />
+    <Resource Include="assets\logo_stroke.png" LogicalName="assets/logo_stroke.png" />
+  </ItemGroup>
+  <ItemGroup />
+</Project>

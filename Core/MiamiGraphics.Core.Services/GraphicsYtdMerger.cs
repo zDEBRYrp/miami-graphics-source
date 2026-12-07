@@ -11,13 +11,13 @@ public static class GraphicsYtdMerger
 {
 	public sealed class MergeResult
 	{
-		public byte[] Bytes { get; init; }
+		public byte[] Bytes { get; set; }
 
-		public List<string> Applied { get; init; } = new List<string>();
+		public List<string> Applied { get; set; } = new List<string>();
 
-		public List<string> Missing { get; init; } = new List<string>();
+		public List<string> Missing { get; set; } = new List<string>();
 
-		public string Error { get; init; }
+		public string Error { get; set; }
 
 		public bool Success
 		{

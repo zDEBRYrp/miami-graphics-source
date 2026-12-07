@@ -6,11 +6,11 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxSurfacePlan
 {
-	public string Text { get; init; } = "";
+	public string Text { get; set; } = "";
 
-	public Dictionary<string, List<int>> Edited { get; init; } = new Dictionary<string, List<int>>(StringComparer.Ordinal);
+	public Dictionary<string, List<int>> Edited { get; set; } = new Dictionary<string, List<int>>(StringComparer.Ordinal);
 
-	public Dictionary<string, List<int>> Shared { get; init; } = new Dictionary<string, List<int>>(StringComparer.Ordinal);
+	public Dictionary<string, List<int>> Shared { get; set; } = new Dictionary<string, List<int>>(StringComparer.Ordinal);
 
 	public static FxSurfacePlan Make(string text, IReadOnlyDictionary<string, FxSurfaceLook> looks)
 	{

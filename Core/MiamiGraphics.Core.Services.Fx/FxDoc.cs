@@ -634,7 +634,7 @@ public sealed class FxDoc
 				if (item.ValueKind == JsonValueKind.Object)
 				{
 					FxHitExtra x = ParseHitExtra(item);
-					if (x != null && fxHitTune2.Extras.Count((FxHitExtra e) => e.Zone == x.Zone) < 5)
+					if (x != null && Enumerable.Count(fxHitTune2.Extras, (FxHitExtra e) => e.Zone == x.Zone) < 5)
 					{
 						fxHitTune2.Extras.Add(x);
 					}

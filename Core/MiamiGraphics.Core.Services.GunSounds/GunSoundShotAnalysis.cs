@@ -5,15 +5,15 @@ namespace MiamiGraphics.Core.Services.GunSounds;
 
 public sealed class GunSoundShotAnalysis
 {
-	public string Weapon { get; init; } = "";
+	public string Weapon { get; set; } = "";
 
-	public string Mode { get; init; } = "normal";
+	public string Mode { get; set; } = "normal";
 
-	public string Field { get; init; } = "";
+	public string Field { get; set; } = "";
 
-	public uint FieldHash { get; init; }
+	public uint FieldHash { get; set; }
 
-	public bool IsAuto { get; init; }
+	public bool IsAuto { get; set; }
 
 	public List<GunSoundLayer> Layers { get; } = new List<GunSoundLayer>();
 

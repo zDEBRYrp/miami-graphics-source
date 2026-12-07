@@ -4,19 +4,19 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxInstalledStatus
 {
-	public string DocHash { get; init; } = "";
+	public string DocHash { get; set; } = "";
 
-	public string Doc { get; init; } = "";
+	public string Doc { get; set; } = "";
 
-	public long At { get; init; }
+	public long At { get; set; }
 
-	public List<string> Parts { get; init; } = new List<string>();
+	public List<string> Parts { get; set; } = new List<string>();
 
-	public string Status { get; init; } = "ok";
+	public string Status { get; set; } = "ok";
 
-	public List<string> DriftParts { get; init; } = new List<string>();
+	public List<string> DriftParts { get; set; } = new List<string>();
 
-	public int DriftWeapons { get; init; }
+	public int DriftWeapons { get; set; }
 
-	public string? GameBuild { get; init; }
+	public string? GameBuild { get; set; }
 }

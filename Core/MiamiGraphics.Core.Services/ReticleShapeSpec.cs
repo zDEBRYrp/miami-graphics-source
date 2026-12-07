@@ -77,17 +77,6 @@ public sealed record ReticleShapeSpec(bool ArmTop = true, bool ArmRight = true, 
 			FrameSize = Math.Clamp(ReticleAnimSpec.Fin(FrameSize), 3.0, 40.0),
 			Rotation = ReticleGeometry.Deg360(Rotation)
 		};
-		int? outlineOpacity = OutlineOpacity;
-		int? outlineOpacity2;
-		if (outlineOpacity.HasValue)
-		{
-			int valueOrDefault = outlineOpacity.GetValueOrDefault();
-			outlineOpacity2 = Math.Clamp(valueOrDefault, 0, 100);
-		}
-		else
-		{
-			outlineOpacity2 = null;
-		}
-		return reticleShapeSpec with { OutlineOpacity = outlineOpacity2 };
+		return reticleShapeSpec with { OutlineOpacity = OutlineOpacity.HasValue ? Math.Clamp(OutlineOpacity.Value, 0, 100) : null };
 	}
 }

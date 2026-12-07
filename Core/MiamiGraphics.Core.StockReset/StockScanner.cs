@@ -157,7 +157,7 @@ public static class StockScanner
 			{
 				dictionary[item4.Path] = item4;
 			}
-			int num = manifest?.Files.Count((StockFile f) => onDisk.ContainsKey(f.Path)) ?? 0;
+			int num = ((manifest != null) ? Enumerable.Count(manifest.Files, (StockFile f) => onDisk.ContainsKey(f.Path)) : 0);
 			bool flag = manifest != null && !manifest.Partial && manifest.Files.Count >= 20 && (double)num >= (double)manifest.Files.Count * 0.9;
 			List<(WalkedFile, string)> list = new List<(WalkedFile, string)>();
 			List<string> list2 = new List<string>();

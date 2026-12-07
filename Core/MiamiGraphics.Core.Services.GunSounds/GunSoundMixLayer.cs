@@ -5,23 +5,23 @@ namespace MiamiGraphics.Core.Services.GunSounds;
 
 public sealed record GunSoundMixLayer
 {
-	public string Role { get; init; } = "extra";
+	public string Role { get; set; } = "extra";
 
-	public double GainDb { get; init; }
+	public double GainDb { get; set; }
 
-	public double DelayMs { get; init; }
+	public double DelayMs { get; set; }
 
-	public double PitchSt { get; init; }
+	public double PitchSt { get; set; }
 
-	public double LowCutHz { get; init; }
+	public double LowCutHz { get; set; }
 
-	public double HighCutHz { get; init; }
+	public double HighCutHz { get; set; }
 
-	public double LengthMs { get; init; }
+	public double LengthMs { get; set; }
 
-	public bool Mute { get; init; }
+	public bool Mute { get; set; }
 
-	public bool Solo { get; init; }
+	public bool Solo { get; set; }
 
 	internal string Key => string.Join("|", Role, R(GainDb), R(DelayMs), R(PitchSt), R(LowCutHz), R(HighCutHz), R(LengthMs), Mute ? "m" : "", Solo ? "s" : "");
 

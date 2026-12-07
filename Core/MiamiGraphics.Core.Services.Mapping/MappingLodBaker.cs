@@ -1654,7 +1654,7 @@ public static class MappingLodBaker
 		Dictionary<(string, string), Texture> dictionary9 = new Dictionary<(string, string), Texture>();
 		Dictionary<string, Dictionary<uint, List<GeoSplit>>> splits = new Dictionary<string, Dictionary<uint, List<GeoSplit>>>(StringComparer.OrdinalIgnoreCase);
 		List<(string ydd, uint hash, Texture tex)> splitTex = new List<(string, uint, Texture)>();
-		bool[] solo = refs.Select((LodRef r) => refs.Count((LodRef x) => x.Hash == r.Hash && string.Equals(x.Ydd, r.Ydd, StringComparison.OrdinalIgnoreCase)) == 1).ToArray();
+		bool[] solo = refs.Select((LodRef r) => Enumerable.Count(refs, (LodRef x) => x.Hash == r.Hash && string.Equals(x.Ydd, r.Ydd, StringComparison.OrdinalIgnoreCase)) == 1).ToArray();
 		bool[] standIn = refs.Select((LodRef r) => r.StandIn).ToArray();
 		List<KeyValuePair<(string src, string tn), List<LodTri>>> bakeList = dictionary2.ToList();
 		(string, string) key;
@@ -1920,7 +1920,7 @@ public static class MappingLodBaker
 				rep.Warnings.Add("lod: " + item30 + ".ydd - " + ex5.Message);
 			}
 		}
-		int num15 = dictionary9.Keys.Count(((string src, string tn) k) => !changed.ContainsKey(k));
+		int num15 = Enumerable.Count(dictionary9.Keys, ((string src, string tn) k) => !changed.ContainsKey(k));
 		rep.LodTextures += changed.Count + num15 + num13 + list12.Count + splitTex.Count;
 		BuildClock.Lap($"дальние: ydd ({embed.Count})");
 		int num16 = ((list4.Count > 0) ? BakeWorldProps(b, ix, list4, coreDir, outDir, rep, log) : 0);
@@ -5686,7 +5686,9 @@ public static class MappingLodBaker
 			{
 				continue;
 			}
-			int num2 = (xmlElement4.SelectSingleNode("VertexBuffer/Layout")?.ChildNodes.OfType<XmlElement>().Select((XmlElement e) => e.Name).ToList() ?? new List<string>()).IndexOf("TexCoord0");
+			XmlNode? xmlNode = xmlElement4.SelectSingleNode("VertexBuffer/Layout");
+			int num2 = (((xmlNode != null) ? (from e in xmlNode.ChildNodes.OfType<XmlElement>()
+				select e.Name).ToList() : null) ?? new List<string>()).IndexOf("TexCoord0");
 			if (num2 < 0 || !int.TryParse((xmlElement4.SelectSingleNode("ShaderIndex") as XmlElement)?.GetAttribute("value"), NumberStyles.Integer, inv, out var result) || result < 0 || result >= list2.Count)
 			{
 				continue;

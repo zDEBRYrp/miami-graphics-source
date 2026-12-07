@@ -12,11 +12,11 @@ public sealed class WheelSmokeLookService
 {
 	public sealed class Result
 	{
-		public bool Success { get; init; }
+		public bool Success { get; set; }
 
-		public string ErrorMessage { get; init; } = "";
+		public string ErrorMessage { get; set; } = "";
 
-		public int Patched { get; init; }
+		public int Patched { get; set; }
 	}
 
 	public Result Apply(string gtaRoot, WheelSmokeLook look, Func<string, byte[]?> liveBytesForPath, Func<string, byte[]?>? stockBytesForPath)

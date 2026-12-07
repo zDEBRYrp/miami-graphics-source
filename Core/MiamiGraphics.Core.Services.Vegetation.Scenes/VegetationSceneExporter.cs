@@ -1154,8 +1154,8 @@ public static class VegetationSceneExporter
 			vegSceneResult.SourceFiles = num2;
 			vegSceneResult.SourceBytes = num;
 			vegSceneResult.Entities = jsonArray.Count;
-			vegSceneResult.PlaceEntities = list4.Count((EntOut e) => !e.Horizon);
-			vegSceneResult.HorizonEntities = list4.Count((EntOut e) => e.Horizon);
+			vegSceneResult.PlaceEntities = Enumerable.Count(list4, (EntOut e) => !e.Horizon);
+			vegSceneResult.HorizonEntities = Enumerable.Count(list4, (EntOut e) => e.Horizon);
 			vegSceneResult.Archetypes = jsonObject2.Count;
 			vegSceneResult.Textures = textures.Count;
 			vegSceneResult.Batches = grassCollection.Batches.Count;

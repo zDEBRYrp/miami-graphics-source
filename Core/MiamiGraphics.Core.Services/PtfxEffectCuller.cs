@@ -28,9 +28,9 @@ public static class PtfxEffectCuller
 
 	public sealed class BuildResult
 	{
-		public bool Ok { get; init; } = true;
+		public bool Ok { get; set; } = true;
 
-		public string? Error { get; init; }
+		public string? Error { get; set; }
 
 		public List<(string TargetPath, byte[] Bytes, bool Import)> Files { get; } = new List<(string, byte[], bool)>();
 

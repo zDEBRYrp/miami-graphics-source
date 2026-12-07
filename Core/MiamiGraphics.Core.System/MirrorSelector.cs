@@ -43,6 +43,12 @@ public static class MirrorSelector
 
 	private const double StorageMinMbPerSecond = 0.25;
 
+	private const double StorageShareOfBest = 0.6;
+
+	private const double StorageFloorMbPerSecond = 0.03;
+
+	private const double SlowChannelMbPerSecond = 0.5;
+
 	private const double ZapretCfMinMbPerSecond = 0.25;
 
 	private const int ProbeAliveMaxMs = 2000;
@@ -82,6 +88,39 @@ public static class MirrorSelector
 	private static readonly ConcurrentDictionary<string, long> _storageDownUntil = new ConcurrentDictionary<string, long>(StringComparer.OrdinalIgnoreCase);
 
 	private static long _previewDownUntilTicks;
+
+	public static double? BestProbeMbps
+	{
+		get
+		{
+			if ((object)_manual == null)
+			{
+				Dictionary<string, double> probeMbps = _probeMbps;
+				if (probeMbps != null)
+				{
+					return BestMbps(probeMbps);
+				}
+			}
+			return null;
+		}
+	}
+
+	public static bool SlowChannel
+	{
+		get
+		{
+			double? bestProbeMbps = BestProbeMbps;
+			if (bestProbeMbps.HasValue)
+			{
+				double valueOrDefault = bestProbeMbps.GetValueOrDefault();
+				if (valueOrDefault > 0.0)
+				{
+					return valueOrDefault < 0.5;
+				}
+			}
+			return false;
+		}
+	}
 
 	public static int RuStorageAutoShareFv
 	{
@@ -195,11 +234,37 @@ public static class MirrorSelector
 			{
 				return false;
 			}
-			return value >= 0.25;
+			return StorageSpeedOk(value, BestMbps(probeMbps));
 		}
 	}
 
 	public static Uri FallbackBase => Fallback;
+
+	public static bool StorageSpeedOk(double mbps, double bestMbps)
+	{
+		if (!(mbps >= 0.25))
+		{
+			if (mbps >= 0.03 && bestMbps < 5.0 / 12.0)
+			{
+				return mbps >= bestMbps * 0.6;
+			}
+			return false;
+		}
+		return true;
+	}
+
+	private static double BestMbps(Dictionary<string, double> m)
+	{
+		double num = 0.0;
+		foreach (double value in m.Values)
+		{
+			if (value > num)
+			{
+				num = value;
+			}
+		}
+		return num;
+	}
 
 	public static int ClampRuShare(int fv)
 	{
@@ -254,7 +319,7 @@ public static class MirrorSelector
 		{
 			return true;
 		}
-		return value >= 0.25;
+		return StorageSpeedOk(value, BestMbps(probeMbps));
 	}
 
 	public static void ReportStorageFailure(string? host)

@@ -217,7 +217,7 @@ public static class RoadsPackBuilder
 			CustomRoadsDlc.Layout plan = CustomRoadsDlc.Plan(built.ToList());
 			string?[] streamPaths = new string[plan.Streams.Count];
 			int streamsDone = 0;
-			int streamsTotal = plan.Streams.Count((IReadOnlyList<string> s) => s.Count > 0);
+			int streamsTotal = Enumerable.Count(plan.Streams, (IReadOnlyList<string> s) => s.Count > 0);
 			progress("archives", 0.0, null);
 			Parallel.For(0, plan.Streams.Count, new ParallelOptions
 			{

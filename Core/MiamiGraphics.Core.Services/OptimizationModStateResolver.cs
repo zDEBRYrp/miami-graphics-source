@@ -382,7 +382,7 @@ public static class OptimizationModStateResolver
 			catch
 			{
 			}
-			return new Dictionary<string, object>
+			Dictionary<string, object> dictionary2 = new Dictionary<string, object>
 			{
 				["game"] = gtaRoot,
 				["groups"] = modGroups.Select((OptimizationGroup g) => new Dictionary<string, object>
@@ -400,12 +400,14 @@ public static class OptimizationModStateResolver
 							["value"] = e.Value
 						}).ToArray()
 					}).ToArray()
-				}).ToArray(),
-				["clean"] = cleanSourceFor?.ToDictionary((KeyValuePair<string, string> kv) => kv.Key, (KeyValuePair<string, string> kv) => kv.Value),
-				["live"] = ((dictionary.Count == 0) ? null : dictionary),
-				["redux"] = list.ToArray(),
-				["keys"] = value2
+				}).ToArray()
 			};
+			IReadOnlyDictionary<string, string>? readOnlyDictionary = cleanSourceFor;
+			dictionary2["clean"] = ((readOnlyDictionary != null) ? readOnlyDictionary.ToDictionary((KeyValuePair<string, string> kv) => kv.Key, (KeyValuePair<string, string> kv) => kv.Value) : null);
+			dictionary2["live"] = ((dictionary.Count == 0) ? null : dictionary);
+			dictionary2["redux"] = list.ToArray();
+			dictionary2["keys"] = value2;
+			return dictionary2;
 		}, (JsonElement r, string _) =>
 		{
 			if (!r.TryGetProperty("state", out var value2) || value2.ValueKind != JsonValueKind.Array)

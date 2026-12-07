@@ -162,7 +162,7 @@ public sealed class SupabaseCustomGunRepository
 
 	public async Task<int> SlotUsedAsync()
 	{
-		return (await MineAsync()).Count((CustomGunItem m) =>
+		return Enumerable.Count(await MineAsync(), (CustomGunItem m) =>
 		{
 			switch (m.Status)
 			{

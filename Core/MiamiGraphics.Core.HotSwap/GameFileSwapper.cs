@@ -688,11 +688,10 @@ public static class GameFileSwapper
 					}
 					HotSwapFileOps.MoveOverwriteWithRetry(item, text3);
 					HotSwapLog.Write("freeze", flag ? (relativePath + ": сирота прошлой заморозки, файла игры нет - вернул моды в игру") : (relativePath + ": сирота прошлой заморозки, в игре чистый файл - вернул моды в игру"));
-					goto end_IL_00de;
+					continue;
 					IL_019c:
 					File.Delete(item);
 					HotSwapLog.Write("freeze", relativePath + ": сирота прошлой заморозки (" + text + ") - удалил, в игре своя версия файла");
-					end_IL_00de:;
 				}
 				catch (Exception ex2)
 				{

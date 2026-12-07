@@ -15,13 +15,13 @@ public static class GunSoundSfxBuilder
 {
 	public sealed class Options
 	{
-		public Func<string, string?>? CleanSfx { get; init; }
+		public Func<string, string?>? CleanSfx { get; set; }
 
-		public Func<GunSoundArchiveRef, byte[]?>? CleanAwc { get; init; }
+		public Func<GunSoundArchiveRef, byte[]?>? CleanAwc { get; set; }
 
-		public long ResidentGrowth { get; init; }
+		public long ResidentGrowth { get; set; }
 
-		public Action<string>? Log { get; init; }
+		public Action<string>? Log { get; set; }
 	}
 
 	private static readonly int[] RateCaps = new int[5] { 0, 32000, 24000, 22050, 16000 };

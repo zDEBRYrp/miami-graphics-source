@@ -15,11 +15,11 @@ public sealed class NoTracerInstallService
 {
 	public sealed class Result
 	{
-		public bool Success { get; init; }
+		public bool Success { get; set; }
 
-		public string ErrorMessage { get; init; } = "";
+		public string ErrorMessage { get; set; } = "";
 
-		public int Patched { get; init; }
+		public int Patched { get; set; }
 	}
 
 	private sealed class DlcTarget

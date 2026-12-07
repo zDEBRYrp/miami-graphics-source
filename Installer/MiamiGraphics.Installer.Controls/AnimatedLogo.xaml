@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="MiamiGraphics.Installer.Controls.AnimatedLogo" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" IsHitTestVisible="False" Focusable="False" xmlns:controls="clr-namespace:MiamiGraphics.Installer.Controls;assembly=MiamiSetup">
+  <Grid>
+    <Ellipse Name="Glow" RenderTransformOrigin="0.5,0.5">
+      <UIElement.RenderTransform>
+        <ScaleTransform ScaleX="2.1" ScaleY="2.1" />
+      </UIElement.RenderTransform>
+      <Shape.Fill>
+        <RadialGradientBrush>
+          <GradientStop Offset="0.0" Color="#26FFFFFF" />
+          <GradientStop Offset="0.35" Color="#12FFFFFF" />
+          <GradientStop Offset="0.7" Color="#05FFFFFF" />
+          <GradientStop Offset="1.0" Color="#00FFFFFF" />
+        </RadialGradientBrush>
+      </Shape.Fill>
+    </Ellipse>
+    <Ellipse Name="Ripple" Opacity="0" StrokeThickness="1.5" Stroke="#C8C8C8" RenderTransformOrigin="0.5,0.5">
+      <UIElement.RenderTransform>
+        <ScaleTransform x:Name="RippleScale" ScaleX="1" ScaleY="1" />
+      </UIElement.RenderTransform>
+    </Ellipse>
+    <Viewbox Stretch="Uniform">
+      <Grid Name="Space" Width="512" Height="512" RenderOptions.BitmapScalingMode="HighQuality">
+        <UIElement.RenderTransform>
+          <TranslateTransform x:Name="Float" />
+        </UIElement.RenderTransform>
+        <Image Name="Glass" Source="/Assets/logo.png" Opacity="0" />
+        <Image Name="BackLiquid" Source="/Assets/logo.png" Opacity="0" />
+        <Grid Name="Solid">
+          <Image Name="PieceDrop" Source="/Assets/logo_drop.png" />
+          <Image Name="PieceArc" Source="/Assets/logo_arc.png" />
+          <Image Name="PieceStroke" Source="/Assets/logo_stroke.png" />
+        </Grid>
+        <Grid Name="MeniscusLayer" Opacity="0" Background="#00FFFFFF" ClipToBounds="True">
+          <UIElement.OpacityMask>
+            <ImageBrush ImageSource="/Assets/logo.png" Stretch="Fill" ViewportUnits="Absolute" Viewport="0,0,512,512" />
+          </UIElement.OpacityMask>
+          <Path Name="Meniscus" StrokeThickness="3.5" Stroke="#E6FFFFFF" StrokeLineJoin="Round" />
+        </Grid>
+      </Grid>
+    </Viewbox>
+  </Grid>
+</UserControl>

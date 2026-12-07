@@ -6,11 +6,11 @@ namespace MiamiGraphics.Core.Services;
 
 public sealed class TracerMixRequest
 {
-	public string PatchRootDirectory { get; init; } = "";
+	public string PatchRootDirectory { get; set; } = "";
 
-	public DiffManifest Manifest { get; init; }
+	public DiffManifest Manifest { get; set; }
 
-	public string? GtaRootPath { get; init; }
+	public string? GtaRootPath { get; set; }
 
 	public List<TracerMixDonor> Donors { get; } = new List<TracerMixDonor>();
 

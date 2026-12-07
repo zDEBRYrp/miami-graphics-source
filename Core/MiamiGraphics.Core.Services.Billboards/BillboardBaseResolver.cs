@@ -55,9 +55,9 @@ public sealed class BillboardBaseResolver
 
 	public string UpdateStamp { get; }
 
-	public long BuildMs { get; private init; }
+	public long BuildMs { get; private set; }
 
-	public bool FromCache { get; private init; }
+	public bool FromCache { get; private set; }
 
 	public IReadOnlyCollection<BillboardCandidate> All => _byName.Values.SelectMany((List<BillboardCandidate> x) => x).ToList();
 

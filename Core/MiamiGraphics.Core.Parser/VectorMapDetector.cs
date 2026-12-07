@@ -180,7 +180,7 @@ public static class VectorMapDetector
 			string text = LoadedHow(item.Path, enabled, inImagesMeta);
 			if (item.Readable || !(text == "not-enabled"))
 			{
-				int num = item.Tiles.Count(hashSet.Contains);
+				int num = Enumerable.Count(item.Tiles, hashSet.Contains);
 				if (item.Tiles.Count > 0 && num == item.Tiles.Count)
 				{
 					Console.WriteLine($"[VectorMap] {item.Path}: все {item.Tiles.Count} плиток ванильные - не карта");
@@ -462,7 +462,7 @@ public static class VectorMapDetector
 				list.Add(name);
 			}
 		}
-		int num2 = source.Count((string t) => t.Contains("scaleform_generic.rpf/", StringComparison.OrdinalIgnoreCase) && BigMapAnalyzer.CanonTiles.Any((string c) => t.EndsWith("/" + c, StringComparison.OrdinalIgnoreCase)));
+		int num2 = Enumerable.Count(source, (string t) => t.Contains("scaleform_generic.rpf/", StringComparison.OrdinalIgnoreCase) && BigMapAnalyzer.CanonTiles.Any((string c) => t.EndsWith("/" + c, StringComparison.OrdinalIgnoreCase)));
 		if (num2 > 0)
 		{
 			list.Add($"generic:{num2}");

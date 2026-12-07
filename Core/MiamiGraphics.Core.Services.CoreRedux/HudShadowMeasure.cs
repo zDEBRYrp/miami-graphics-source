@@ -1313,8 +1313,10 @@ internal static class HudShadowMeasure
 		SortedDictionary<string, List<string>> sortedDictionary2 = NormFns(mg, "MINIMAP", regLocals: true);
 		foreach (string item in new SortedSet<string>(sortedDictionary.Keys.Concat(sortedDictionary2.Keys), StringComparer.Ordinal))
 		{
-			int num = sortedDictionary.GetValueOrDefault(item)?.Count((string x) => x == "s:__MGTWEAK__") ?? 0;
-			int num2 = sortedDictionary2.GetValueOrDefault(item)?.Count((string x) => x == "s:__MGTWEAK__") ?? 0;
+			List<string>? valueOrDefault = sortedDictionary.GetValueOrDefault(item);
+			int num = ((valueOrDefault != null) ? Enumerable.Count(valueOrDefault, (string x) => x == "s:__MGTWEAK__") : 0);
+			List<string>? valueOrDefault2 = sortedDictionary2.GetValueOrDefault(item);
+			int num2 = ((valueOrDefault2 != null) ? Enumerable.Count(valueOrDefault2, (string x) => x == "s:__MGTWEAK__") : 0);
 			if (num != num2)
 			{
 				v.Diffs.Add("blocks:" + item);

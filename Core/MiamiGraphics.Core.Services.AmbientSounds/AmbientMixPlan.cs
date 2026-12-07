@@ -43,7 +43,8 @@ public sealed class AmbientMixPlan
 
 	public static AmbientMixPlan Build(RelFile sounds, IEnumerable<AmbientChannel>? channels = null)
 	{
-		List<RelSound> obj = sounds.RelDatas?.OfType<RelSound>().ToList() ?? new List<RelSound>();
+		RelData[] relDatas = sounds.RelDatas;
+		List<RelSound> obj = ((relDatas != null) ? relDatas.OfType<RelSound>().ToList() : null) ?? new List<RelSound>();
 		Dictionary<uint, RelSound> dictionary = new Dictionary<uint, RelSound>();
 		foreach (RelSound item in obj)
 		{
@@ -97,7 +98,7 @@ public sealed class AmbientMixPlan
 		HashSet<uint> finalSet = list.ToHashSet();
 		targetAncestorMemo.Clear();
 		targets = finalSet;
-		int reached = own.Count((uint h) => finalSet.Contains(h) || UnderTarget(h, new HashSet<uint> { h }));
+		int reached = Enumerable.Count(own, (uint h) => finalSet.Contains(h) || UnderTarget(h, new HashSet<uint> { h }));
 		return new AmbientChannelPlan(channel.Id, list, own.Count, reached);
 		bool HasLeak(uint h)
 		{

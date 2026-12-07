@@ -36,13 +36,15 @@ public sealed class HubLease : IAsyncDisposable
 		_ = 1;
 		try
 		{
+			using HttpClient h = HttpClientFactory.CreateFragmenting(TimeSpan.FromSeconds(5.0));
 			while (!ct.IsCancellationRequested)
 			{
 				await Task.Delay(5000, ct).ConfigureAwait(continueOnCapturedContext: false);
 				try
 				{
-					using HttpClient h = HttpClientFactory.CreateFragmenting(TimeSpan.FromSeconds(5.0));
-					await h.GetAsync(_hub + "/route/heartbeat?cid=" + _cid, ct).ConfigureAwait(continueOnCapturedContext: false);
+					using (await h.GetAsync(_hub + "/route/heartbeat?cid=" + _cid, ct).ConfigureAwait(continueOnCapturedContext: false))
+					{
+					}
 				}
 				catch
 				{

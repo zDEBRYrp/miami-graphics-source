@@ -6,15 +6,15 @@ namespace MiamiGraphics.Core.Services;
 
 public sealed class HitFxGraftRequest
 {
-	public string PatchRootDirectory { get; init; } = "";
+	public string PatchRootDirectory { get; set; } = "";
 
-	public DiffManifest Manifest { get; init; }
+	public DiffManifest Manifest { get; set; }
 
-	public string DonorReduxPath { get; init; } = "";
+	public string DonorReduxPath { get; set; } = "";
 
-	public string? DonorCorePath { get; init; }
+	public string? DonorCorePath { get; set; }
 
-	public string? GtaRootPath { get; init; }
+	public string? GtaRootPath { get; set; }
 
 	public HashSet<string> GraftedTextures { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 

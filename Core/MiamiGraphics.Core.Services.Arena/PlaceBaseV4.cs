@@ -31,17 +31,17 @@ public static class PlaceBaseV4
 
 	public sealed class Settings
 	{
-		public int PosBits { get; init; } = 12;
+		public int PosBits { get; set; } = 12;
 
-		public long GeoPackMaxBytes { get; init; } = 12582912L;
+		public long GeoPackMaxBytes { get; set; } = 12582912L;
 
-		public long TexPackMaxBytes { get; init; } = 33554432L;
+		public long TexPackMaxBytes { get; set; } = 33554432L;
 
-		public bool Meshopt { get; init; } = true;
+		public bool Meshopt { get; set; } = true;
 
-		public WebpFallback Fallback { get; init; } = WebpFallback.Rgtc;
+		public WebpFallback Fallback { get; set; } = WebpFallback.Rgtc;
 
-		public int WebpQuality { get; init; } = 82;
+		public int WebpQuality { get; set; } = 82;
 	}
 
 	internal sealed class MeshData

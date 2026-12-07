@@ -15,13 +15,13 @@ public sealed class PedGameFiles
 {
 	public sealed class Hit
 	{
-		public RpfFileEntry Entry { get; init; }
+		public RpfFileEntry Entry { get; set; }
 
-		public string Source { get; init; } = "";
+		public string Source { get; set; } = "";
 
-		public int Order { get; init; }
+		public int Order { get; set; }
 
-		public bool Patch { get; init; }
+		public bool Patch { get; set; }
 
 		internal bool Beats(Hit other)
 		{
@@ -220,7 +220,8 @@ public sealed class PedGameFiles
 
 	private static int ReadOrder(RpfFile dlc, string rel)
 	{
-		RpfFileEntry rpfFileEntry = dlc.AllEntries?.OfType<RpfFileEntry>().FirstOrDefault((RpfFileEntry e) => e.File == dlc && e.NameLower == "setup2.xml");
+		List<RpfEntry> allEntries = dlc.AllEntries;
+		RpfFileEntry rpfFileEntry = ((allEntries != null) ? allEntries.OfType<RpfFileEntry>().FirstOrDefault((RpfFileEntry e) => e.File == dlc && e.NameLower == "setup2.xml") : null);
 		if (rpfFileEntry == null)
 		{
 			return 0;

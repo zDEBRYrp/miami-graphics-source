@@ -4,25 +4,25 @@ namespace MiamiGraphics.Core.Services.CoreRedux;
 
 public sealed class TracerOwnCoreResult
 {
-	public bool Applied { get; init; }
+	public bool Applied { get; set; }
 
-	public string? Reason { get; init; }
+	public string? Reason { get; set; }
 
-	public string? Detail { get; init; }
+	public string? Detail { get; set; }
 
-	public int Written { get; init; }
+	public int Written { get; set; }
 
-	public List<string> Skipped { get; init; } = new List<string>();
+	public List<string> Skipped { get; set; } = new List<string>();
 
-	public TracerOwnService.State? State { get; init; }
+	public TracerOwnService.State? State { get; set; }
 
-	public long Ms { get; init; }
+	public long Ms { get; set; }
 
-	public long PrepareMs { get; init; }
+	public long PrepareMs { get; set; }
 
-	public long CoreMs { get; init; }
+	public long CoreMs { get; set; }
 
-	public long VerifyMs { get; init; }
+	public long VerifyMs { get; set; }
 
-	public bool UndoFailed { get; init; }
+	public bool UndoFailed { get; set; }
 }

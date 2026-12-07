@@ -8,15 +8,15 @@ public sealed class RpfToc
 {
 	private Dictionary<string, RpfItem>? _byPath;
 
-	public required string Name { get; init; }
+	public required string Name { get; set; }
 
-	public required long Start { get; init; }
+	public required long Start { get; set; }
 
-	public required long Length { get; init; }
+	public required long Length { get; set; }
 
-	public required bool Aes { get; init; }
+	public required bool Aes { get; set; }
 
-	public required IReadOnlyList<RpfItem> Items { get; init; }
+	public required IReadOnlyList<RpfItem> Items { get; set; }
 
 	public RpfItem? Find(string path)
 	{

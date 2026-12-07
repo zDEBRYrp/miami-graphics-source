@@ -5,19 +5,19 @@ namespace MiamiGraphics.Core.Services.Armor;
 
 public sealed class ArmorGenderPreview
 {
-	public char Gender { get; init; }
+	public char Gender { get; set; }
 
-	public string GlbRel { get; init; } = "";
+	public string GlbRel { get; set; } = "";
 
-	public string Folder { get; init; } = "";
+	public string Folder { get; set; } = "";
 
-	public int Drawable { get; init; }
+	public int Drawable { get; set; }
 
-	public string YddName { get; init; } = "";
+	public string YddName { get; set; } = "";
 
-	public bool HasCloth { get; init; }
+	public bool HasCloth { get; set; }
 
-	public bool UvOutOfRange { get; init; }
+	public bool UvOutOfRange { get; set; }
 
-	public IReadOnlyList<ArmorLetterPreview> Letters { get; init; } = Array.Empty<ArmorLetterPreview>();
+	public IReadOnlyList<ArmorLetterPreview> Letters { get; set; } = Array.Empty<ArmorLetterPreview>();
 }

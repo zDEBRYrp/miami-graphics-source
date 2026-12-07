@@ -145,19 +145,19 @@ public static class GameFontLib
 
 	private sealed class NametagSource
 	{
-		public required string Label { get; init; }
+		public required string Label { get; set; }
 
-		public required string Face { get; init; }
+		public required string Face { get; set; }
 
-		public required byte[] Tail { get; init; }
+		public required byte[] Tail { get; set; }
 
-		public required ushort Flags { get; init; }
+		public required ushort Flags { get; set; }
 
-		public required uint NumGlyphs { get; init; }
+		public required uint NumGlyphs { get; set; }
 
-		public required long Table { get; init; }
+		public required long Table { get; set; }
 
-		public required int NameLength { get; init; }
+		public required int NameLength { get; set; }
 
 		public static NametagSource From(GameFontBody src, string label)
 		{

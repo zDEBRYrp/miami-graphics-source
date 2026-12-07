@@ -465,6 +465,14 @@ public static class FxKillSignBuilder
 			byte[] head;
 			int bit;
 			int nb;
+			long Bits(int count)
+			{
+				long value = 0;
+				for (int i = 0; i < count; i++) { value = (value << 1) | (uint)((head[bit >> 3] >> (7 - (bit & 7))) & 1); bit++; }
+				return value;
+			}
+			long Signed() { long value = Bits(nb); return (value & (1L << (nb - 1))) == 0 ? value : value - (1L << nb); }
+
 			if (gfx.Length > 8 && gfx[0] == 67)
 			{
 				using ZLibStream zLibStream = new ZLibStream(new MemoryStream(gfx, 8, gfx.Length - 8), CompressionMode.Decompress);
@@ -477,32 +485,10 @@ public static class FxKillSignBuilder
 						break;
 					}
 				}
-
 			}
 			else
 			{
 				head = gfx.Skip(8).Take(32).ToArray();
-			}
-			long Bits(int count)
-			{
-				long num10 = 0L;
-				int num11 = 0;
-				while (num11 < count)
-				{
-					num10 = (num10 << 1) | (uint)((head[bit >> 3] >> 7 - (bit & 7)) & 1);
-					num11++;
-					bit++;
-				}
-				return num10;
-			}
-			long Signed()
-			{
-				long num10 = Bits(nb);
-				if ((num10 & (1L << nb - 1)) == 0L)
-				{
-					return num10;
-				}
-				return num10 - (1L << nb);
 			}
 			bit = 0;
 			nb = (int)Bits(5);
@@ -731,7 +717,7 @@ public static class FxKillSignBuilder
 
 	private static XElement Sprite(int id, List<XElement> sub)
 	{
-		int num = sub.Count((XElement e) => (string?)e.Attribute("type") == "ShowFrameTag");
+		int num = Enumerable.Count(sub, (XElement e) => (string?)e.Attribute("type") == "ShowFrameTag");
 		return Item("DefineSpriteTag", new XAttribute("forceWriteAsLong", "true"), new XAttribute("frameCount", num), new XAttribute("hasEndTag", "true"), new XAttribute("spriteId", id), new XElement("subTags", sub));
 	}
 

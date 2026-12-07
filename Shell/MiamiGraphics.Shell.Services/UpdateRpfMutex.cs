@@ -82,6 +82,13 @@ public static class UpdateRpfMutex
 			}
 			try
 			{
+				BackgroundSeal.OnWriterReleased(_holder);
+			}
+			catch (Exception)
+			{
+			}
+			try
+			{
 				WriterReleased?.Invoke(_holder);
 			}
 			catch (Exception)
@@ -145,6 +152,13 @@ public static class UpdateRpfMutex
 		if (holderName.StartsWith("probe:", StringComparison.Ordinal))
 		{
 			return;
+		}
+		try
+		{
+			BackgroundSeal.OnWriterEntering();
+		}
+		catch (Exception)
+		{
 		}
 		Func<Task> beforeWrite = BeforeWrite;
 		if (beforeWrite != null)

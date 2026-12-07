@@ -441,7 +441,7 @@ public static class VectorMapCreator
 				if (!(items[item5].F.Span < 120.0))
 				{
 					List<(double, double)> list3 = Points(tris, items[item5].Tris);
-					if ((double)list3.Count(((double X, double Y) p) => Inside(p.X, p.Y)) >= 0.75 * (double)list3.Count)
+					if ((double)Enumerable.Count(list3, ((double X, double Y) p) => Inside(p.X, p.Y)) >= 0.75 * (double)list3.Count)
 					{
 						kind[item5] = ZKind.Zone;
 					}
@@ -3599,11 +3599,11 @@ public static class VectorMapCreator
 			warnings.Add(Loc.T("mapCreator.warn.photoUnreadable", ("message", ex.Message)));
 			return;
 		}
-		bool Opaque(int px, int py) => rgba[(py * w + px) * 4 + 3] >= 128;
 		if (w < 2 || height < 2 || photo.Width <= 0f)
 		{
 			return;
 		}
+		bool Opaque(int x, int y) => rgba[(y * w + x) * 4 + 3] >= 128;
 		float num2 = photo.Width * (float)(height - 1) / (float)(w - 1);
 		float x = photo.RotationDeg * (float)Math.PI / 180f;
 		float num3 = MathF.Cos(x);

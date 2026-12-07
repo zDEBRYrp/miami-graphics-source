@@ -796,47 +796,45 @@ public static class MinimapBarFxService
 			defs.Write(MinimapHitBitmapService.BuildBitmapRectShape(num6, num5, (X0: num8, Y0: 0, X1: num8 + num7 * num3, Y1: item5), width, height));
 			List<List<byte[]>> list2 = new List<List<byte[]>>();
 			Frame? frame = null;
-			foreach (Frame item8 in Frames(layer, speed, hasValue))
+			foreach (Frame item10 in Frames(layer, speed, hasValue))
 			{
 				int[] array = null;
-				if (Math.Abs(item8.B - 1.0) > 1E-06 || item8.Ar != 0 || item8.Ag != 0 || item8.Ab != 0)
+				if (Math.Abs(item10.B - 1.0) > 1E-06 || item10.Ar != 0 || item10.Ag != 0 || item10.Ab != 0)
 				{
-					int num9 = (int)Math.Round(item8.B * 256.0);
+					int num9 = (int)Math.Round(item10.B * 256.0);
 					if (layer.Mode == Mode.Light)
 					{
-						int[] array2 = new int[8] { 256, 256, 256, 0, 0, 0, 0, 0 };
-						array2[3] = num9;
-						array = array2;
+						array = new int[8] { 256, 256, 256, num9, 0, 0, 0, 0 };
 					}
 					else
 					{
-						double num10 = ((layer.Mode == Mode.Map) ? (1.0 - item8.B) : 0.0);
+						double num10 = ((layer.Mode == Mode.Map) ? (1.0 - item10.B) : 0.0);
 						array = new int[8]
 						{
 							num9,
 							num9,
 							num9,
 							256,
-							(int)Math.Round(item3.Item1 * 255.0 * num10) + item8.Ar,
-							(int)Math.Round(item3.Item2 * 255.0 * num10) + item8.Ag,
-							(int)Math.Round(item3.Item3 * 255.0 * num10) + item8.Ab,
+							(int)Math.Round(item3.Item1 * 255.0 * num10) + item10.Ar,
+							(int)Math.Round(item3.Item2 * 255.0 * num10) + item10.Ag,
+							(int)Math.Round(item3.Item3 * 255.0 * num10) + item10.Ab,
 							0
 						};
 					}
 				}
 				List<byte[]> list3 = new List<byte[]>();
-				double tx = item8.Dx * (double)num7;
-				double ty = item8.Dy * 200.0;
+				double tx = item10.Dx * (double)num7;
+				double ty = item10.Dy * 200.0;
 				if (!frame.HasValue)
 				{
 					list3.Add(Po2(1, num6, tx, ty, array, null));
 				}
-				else if (frame.Value != item8)
+				else if (frame.Value != item10)
 				{
 					list3.Add(Po2(1, -1, tx, ty, array ?? Identity, null));
 				}
 				list2.Add(list3);
-				frame = item8;
+				frame = item10;
 			}
 			int num11 = nextId++;
 			defs.Write(Sprite(num11, list2));
@@ -846,35 +844,37 @@ public static class MinimapBarFxService
 		List<byte[]> list4 = new List<byte[]>();
 		for (int j = 0; j < list.Count; j++)
 		{
-			var (charId, num12) = list[j];
-			object obj;
-			if (!(num12 < 0.999))
+			(int, double) tuple3 = list[j];
+			int item7 = tuple3.Item1;
+			double item8 = tuple3.Item2;
+			int[] cx = ((item8 < 0.999) ? new int[8]
 			{
-				obj = null;
-			}
-			else
-			{
-				obj = new int[8] { 256, 256, 256, 0, 0, 0, 0, 0 };
-				((int[])obj)[3] = (int)Math.Round(num12 * 256.0);
-			}
-			int[] cx = (int[])obj;
-			list4.Add(Po2(j + 1, charId, 0.0, 0.0, cx, "l" + j));
+				256,
+				256,
+				256,
+				(int)Math.Round(item8 * 256.0),
+				0,
+				0,
+				0,
+				0
+			} : null);
+			list4.Add(Po2(j + 1, item7, 0.0, 0.0, cx, "l" + j));
 		}
 		if (hit)
 		{
+			int num12 = nextId++;
 			int num13 = nextId++;
-			int num14 = nextId++;
-			int item7 = (int)Math.Round(item2 * 200.0);
-			defs.Write(MinimapBarShadowService.BuildSolidRectShape3(num13, (X0: 0, Y0: 0, X1: item7, Y1: 200), byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue));
-			defs.Write(Sprite(num14, new List<List<byte[]>>
+			int item9 = (int)Math.Round(item2 * 200.0);
+			defs.Write(MinimapBarShadowService.BuildSolidRectShape3(num12, (X0: 0, Y0: 0, X1: item9, Y1: 200), byte.MaxValue, byte.MaxValue, byte.MaxValue, byte.MaxValue));
+			defs.Write(Sprite(num13, new List<List<byte[]>>
 			{
-				new List<byte[]> { Po2(1, num13, 0.0, 0.0, null, null) }
+				new List<byte[]> { Po2(1, num12, 0.0, 0.0, null, null) }
 			}));
-			list4.Add(Po2(20, num14, 0.0, 0.0, new int[8] { 256, 256, 256, 0, 0, 0, 0, 0 }, "mgHit"));
+			list4.Add(Po2(20, num13, 0.0, 0.0, new int[8] { 256, 256, 256, 0, 0, 0, 0, 0 }, "mgHit"));
 		}
-		int num15 = nextId++;
-		defs.Write(Sprite(num15, new List<List<byte[]>> { list4 }));
-		return num15;
+		int num14 = nextId++;
+		defs.Write(Sprite(num14, new List<List<byte[]>> { list4 }));
+		return num14;
 	}
 
 	public static byte[]? Apply(byte[] gfxBytes, MinimapTweaks t, out string? error, out int groups, List<string>? notes = null)

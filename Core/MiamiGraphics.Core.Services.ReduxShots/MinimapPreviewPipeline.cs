@@ -18,15 +18,15 @@ public static class MinimapPreviewPipeline
 
 	public sealed class Output
 	{
-		public required string Main { get; init; }
+		public required string Main { get; set; }
 
-		public required Dictionary<string, string> Variants { get; init; }
+		public required Dictionary<string, string> Variants { get; set; }
 
-		public required List<string> Notes { get; init; }
+		public required List<string> Notes { get; set; }
 
-		public bool NoDigits { get; init; }
+		public bool NoDigits { get; set; }
 
-		public bool RedStub { get; init; }
+		public bool RedStub { get; set; }
 	}
 
 	public sealed record HudShot(byte[] Png, MinimapPreviewRenderer.Rect Canvas, List<string> Notes);

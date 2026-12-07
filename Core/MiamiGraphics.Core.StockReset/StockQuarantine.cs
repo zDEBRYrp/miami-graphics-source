@@ -19,9 +19,9 @@ public sealed class StockQuarantine
 
 	public string Root { get; }
 
-	public Func<DateTime> Now { get; init; } = () => DateTime.UtcNow;
+	public Func<DateTime> Now { get; set; } = () => DateTime.UtcNow;
 
-	public Func<string, long> FreeBytes { get; init; } = DefaultFreeBytes;
+	public Func<string, long> FreeBytes { get; set; } = DefaultFreeBytes;
 
 	public StockQuarantine(string root)
 	{
@@ -410,7 +410,7 @@ public sealed class StockQuarantine
 			item.State = ((num > 0) ? "conflict" : "returned");
 			WriteLedger(text, quarantineLedger);
 		}
-		int num2 = quarantineLedger.Items.Count((QuarantineItem i) => KeptStates.Contains(i.State));
+		int num2 = Enumerable.Count(quarantineLedger.Items, (QuarantineItem i) => KeptStates.Contains(i.State));
 		if (num2 == 0 && (!Directory.Exists(text2) || FilesUnder(text2).Count == 0))
 		{
 			try

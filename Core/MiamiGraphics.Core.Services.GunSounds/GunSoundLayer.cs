@@ -5,11 +5,11 @@ namespace MiamiGraphics.Core.Services.GunSounds;
 
 public sealed class GunSoundLayer
 {
-	public string Id { get; init; } = "";
+	public string Id { get; set; } = "";
 
-	public uint Node { get; init; }
+	public uint Node { get; set; }
 
-	public string Part { get; init; } = "single";
+	public string Part { get; set; } = "single";
 
 	public List<List<GunSoundWaveKey>> Variations { get; } = new List<List<GunSoundWaveKey>>();
 
@@ -27,9 +27,9 @@ public sealed class GunSoundLayer
 		}
 	}
 
-	public int PathPitchCents { get; init; }
+	public int PathPitchCents { get; set; }
 
-	public double PathVolumeDb { get; init; }
+	public double PathVolumeDb { get; set; }
 
 	public int DurationMs { get; set; }
 

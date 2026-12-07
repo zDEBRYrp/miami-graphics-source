@@ -369,7 +369,7 @@ public static class FxState
 			HashSet<string> names = FxYptXml.EffectNames(core.Bytes);
 			hashSet.UnionWith(names);
 			bool ok = core.Version == 68 && names.Count > 0;
-			int slots = names.Count(FxSlotBuilder.IsSlotEntry);
+			int slots = Enumerable.Count(names, FxSlotBuilder.IsSlotEntry);
 			if (fxInstalled != null && fxInstalled.SlotOf.Count > 0 && fxInstalled.SlotOf.Values.Any((string v) => !names.Contains(v)))
 			{
 				value = false;

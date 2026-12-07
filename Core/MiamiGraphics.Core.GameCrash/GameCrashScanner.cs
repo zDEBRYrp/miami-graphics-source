@@ -14,21 +14,21 @@ public sealed class GameCrashScanner
 
 	private const int RecordsLimit = 30;
 
-	public Func<TimeSpan, CancellationToken, (List<WindowsCrash> Crashes, bool Ok)> ReadEventLog { get; init; } = WindowsCrashSource.ReadEventLog;
+	public Func<TimeSpan, CancellationToken, (List<WindowsCrash> Crashes, bool Ok)> ReadEventLog { get; set; } = WindowsCrashSource.ReadEventLog;
 
-	public Func<DateTime, CancellationToken, (List<WindowsCrash> Crashes, bool Ok)> ReadWerReports { get; init; } = (DateTime since, CancellationToken ct) => WindowsCrashSource.ReadReports(since, null, ct);
+	public Func<DateTime, CancellationToken, (List<WindowsCrash> Crashes, bool Ok)> ReadWerReports { get; set; } = (DateTime since, CancellationToken ct) => WindowsCrashSource.ReadReports(since, null, ct);
 
-	public Func<DateTime, List<ClientLogCrash>> ReadMajestic { get; init; } = (DateTime since) => ClientLogSource.ReadMajestic(since);
+	public Func<DateTime, List<ClientLogCrash>> ReadMajestic { get; set; } = (DateTime since) => ClientLogSource.ReadMajestic(since);
 
-	public Func<IEnumerable<string>, List<string>> FindRageRoots { get; init; } = (IEnumerable<string> hints) => ClientLogSource.RageRoots(hints);
+	public Func<IEnumerable<string>, List<string>> FindRageRoots { get; set; } = (IEnumerable<string> hints) => ClientLogSource.RageRoots(hints);
 
-	public Func<IEnumerable<string>, DateTime, List<ClientLogCrash>> ReadRage { get; init; } = ClientLogSource.ReadRage;
+	public Func<IEnumerable<string>, DateTime, List<ClientLogCrash>> ReadRage { get; set; } = ClientLogSource.ReadRage;
 
-	public Func<DateTime, List<GameChange>> ReadChanges { get; init; } = (DateTime since) => GameChangeJournal.Read(since);
+	public Func<DateTime, List<GameChange>> ReadChanges { get; set; } = (DateTime since) => GameChangeJournal.Read(since);
 
-	public Func<string?, List<GameChange>> ScanForeign { get; init; } = ForeignModScan.Scan;
+	public Func<string?, List<GameChange>> ScanForeign { get; set; } = ForeignModScan.Scan;
 
-	public Func<DateTime> UtcNow { get; init; } = () => DateTime.UtcNow;
+	public Func<DateTime> UtcNow { get; set; } = () => DateTime.UtcNow;
 
 	public Task<GameCrashScanResult> ScanAsync(int days, string? gameRoot, CancellationToken ct = default(CancellationToken))
 	{

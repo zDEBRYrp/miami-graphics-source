@@ -5,15 +5,15 @@ namespace MiamiGraphics.Core.Native;
 
 public sealed class MgCoreResult
 {
-	public bool Ok { get; init; }
+	public bool Ok { get; set; }
 
-	public int Code { get; init; }
+	public int Code { get; set; }
 
-	public JsonElement Result { get; init; }
+	public JsonElement Result { get; set; }
 
-	public MgCoreError? Error { get; init; }
+	public MgCoreError? Error { get; set; }
 
-	public string Json { get; init; } = "";
+	public string Json { get; set; } = "";
 
 	public T? ResultAs<T>(JsonSerializerOptions? options = null)
 	{

@@ -147,12 +147,30 @@ public static class GtaSettingsService
 			}
 			xDocument.Save(settingsPath);
 			Log("✓ settings.xml применён.");
+			string majesticProfileSettingsPath = GtaSettingsApplier.GetMajesticProfileSettingsPath();
+			if (majesticProfileSettingsPath != null)
+			{
+				try
+				{
+					if (File.Exists(majesticProfileSettingsPath))
+					{
+						Log("Бэкап профиля Majestic: " + MakeBackup(majesticProfileSettingsPath));
+						File.SetAttributes(majesticProfileSettingsPath, File.GetAttributes(majesticProfileSettingsPath) & ~FileAttributes.ReadOnly);
+					}
+					xDocument.Save(majesticProfileSettingsPath);
+					Log("✓ профиль Majestic: " + majesticProfileSettingsPath);
+				}
+				catch (Exception ex3)
+				{
+					Log("ВНИМАНИЕ: профиль Majestic не записан: " + ex3.Message);
+				}
+			}
 			return true;
 		}
-		catch (Exception ex3)
+		catch (Exception ex4)
 		{
 			Console.ForegroundColor = ConsoleColor.Red;
-			Console.WriteLine("[Settings] EXCEPTION: " + ex3);
+			Console.WriteLine("[Settings] EXCEPTION: " + ex4);
 			Console.ResetColor();
 			return false;
 		}

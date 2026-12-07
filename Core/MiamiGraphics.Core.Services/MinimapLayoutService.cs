@@ -135,35 +135,15 @@ public class MinimapLayoutService
 					{
 						if (IsMinimapGroup(e.Element))
 						{
+							decimal? sizeX3 = e.SizeX.HasValue ? R(e.SizeX.Value * sx) : null;
+							decimal? sizeY = e.SizeY.HasValue ? R(e.SizeY.Value * sy) : null;
 							MinimapLayoutElement minimapLayoutElement2 = e with
 							{
 								PosX = R(ax + (e.PosX - ax) * sx),
-								PosY = R(ay + (e.PosY - ay) * sy)
+								PosY = R(ay + (e.PosY - ay) * sy),
+								SizeX = sizeX3,
+								SizeY = sizeY
 							};
-							decimal? sizeX2 = e.SizeX;
-							decimal? sizeX3;
-							if (sizeX2.HasValue)
-							{
-								decimal valueOrDefault3 = sizeX2.GetValueOrDefault();
-								sizeX3 = R(valueOrDefault3 * sx);
-							}
-							else
-							{
-								sizeX3 = null;
-							}
-							minimapLayoutElement2 = minimapLayoutElement2 with { SizeX = sizeX3 };
-							sizeX2 = e.SizeY;
-							decimal? sizeY;
-							if (sizeX2.HasValue)
-							{
-								decimal valueOrDefault4 = sizeX2.GetValueOrDefault();
-								sizeY = R(valueOrDefault4 * sy);
-							}
-							else
-							{
-								sizeY = null;
-							}
-							minimapLayoutElement2 = minimapLayoutElement2 with { SizeY = sizeY };
 							return minimapLayoutElement2;
 						}
 						return e;

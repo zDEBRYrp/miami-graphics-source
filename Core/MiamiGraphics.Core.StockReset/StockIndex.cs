@@ -28,7 +28,7 @@ public sealed class StockIndex
 		{
 			throw new InvalidDataException("оглавление описей не того формата");
 		}
-		return stockIndex.Manifests.Where((StockIndexEntry e) => FileRe.IsMatch(e.File ?? "") && Hex64.IsMatch((e.ExeSha256 ?? "").ToLowerInvariant()) && StockManifest.Stores.Contains(e.Store) && StockManifest.Editions.Contains(e.Edition)).Select((StockIndexEntry e) =>
+		return stockIndex.Manifests.Where((StockIndexEntry e) => FileRe.IsMatch(e.File ?? "") && Hex64.IsMatch((e.ExeSha256 ?? "").ToLowerInvariant()) && Enumerable.Contains(StockManifest.Stores, e.Store) && Enumerable.Contains(StockManifest.Editions, e.Edition)).Select((StockIndexEntry e) =>
 		{
 			e.ExeSha256 = e.ExeSha256.ToLowerInvariant();
 			e.Sha256 = e.Sha256?.ToLowerInvariant();

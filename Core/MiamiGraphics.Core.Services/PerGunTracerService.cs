@@ -16,11 +16,11 @@ public sealed class PerGunTracerService
 {
 	public sealed class GunSetting
 	{
-		public string? EffectRule { get; init; }
+		public string? EffectRule { get; set; }
 
-		public float? ChanceSp { get; init; }
+		public float? ChanceSp { get; set; }
 
-		public float? ChanceMp { get; init; }
+		public float? ChanceMp { get; set; }
 
 		public bool IsEmpty
 		{
@@ -37,30 +37,30 @@ public sealed class PerGunTracerService
 
 	public sealed class GunState
 	{
-		public string WeaponName { get; init; } = "";
+		public string WeaponName { get; set; } = "";
 
-		public string EffectRule { get; init; } = "";
+		public string EffectRule { get; set; } = "";
 
-		public float? ChanceSp { get; init; }
+		public float? ChanceSp { get; set; }
 
-		public float? ChanceMp { get; init; }
+		public float? ChanceMp { get; set; }
 
-		public string SourcePath { get; init; } = "";
+		public string SourcePath { get; set; } = "";
 
-		public bool FromDlcPack { get; init; }
+		public bool FromDlcPack { get; set; }
 
-		public bool Assignable { get; init; }
+		public bool Assignable { get; set; }
 	}
 
 	public sealed class Result
 	{
-		public bool Success { get; init; }
+		public bool Success { get; set; }
 
-		public string ErrorMessage { get; init; } = "";
+		public string ErrorMessage { get; set; } = "";
 
-		public int Patched { get; init; }
+		public int Patched { get; set; }
 
-		public IReadOnlyList<string> NotFound { get; init; } = Array.Empty<string>();
+		public IReadOnlyList<string> NotFound { get; set; } = Array.Empty<string>();
 	}
 
 	private sealed class DlcTarget

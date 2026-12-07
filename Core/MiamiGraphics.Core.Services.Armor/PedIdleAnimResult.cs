@@ -2,25 +2,25 @@ namespace MiamiGraphics.Core.Services.Armor;
 
 public sealed class PedIdleAnimResult
 {
-	public char Gender { get; init; }
+	public char Gender { get; set; }
 
-	public string Dir { get; init; } = "";
+	public string Dir { get; set; } = "";
 
-	public string RelPath { get; init; } = "";
+	public string RelPath { get; set; } = "";
 
-	public bool CacheHit { get; init; }
+	public bool CacheHit { get; set; }
 
-	public string Dict { get; init; } = "";
+	public string Dict { get; set; } = "";
 
-	public string Clip { get; init; } = "";
+	public string Clip { get; set; } = "";
 
-	public string Source { get; init; } = "";
+	public string Source { get; set; } = "";
 
-	public float Duration { get; init; }
+	public float Duration { get; set; }
 
-	public int Keys { get; init; }
+	public int Keys { get; set; }
 
-	public int RotationChannels { get; init; }
+	public int RotationChannels { get; set; }
 
-	public int TranslationChannels { get; init; }
+	public int TranslationChannels { get; set; }
 }

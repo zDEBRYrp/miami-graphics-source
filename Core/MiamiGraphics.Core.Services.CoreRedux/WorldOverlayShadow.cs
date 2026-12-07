@@ -133,7 +133,8 @@ public static class WorldOverlayShadow
 				return null;
 			}
 			string op = ((spec == null) ? "world.climbs.set" : "world.climbs.build");
-			Dictionary<string, (byte[] Png, bool Hidden, int Scale, string Glow, double Emissive, string Back)> slots = spec?.Slots.ToDictionary((KeyValuePair<string, ClimbSlotLook> kv) => kv.Key, (KeyValuePair<string, ClimbSlotLook> kv) =>
+			ClimbLookSpec? climbLookSpec = spec;
+			Dictionary<string, (byte[] Png, bool Hidden, int Scale, string Glow, double Emissive, string Back)> slots = ((climbLookSpec != null) ? climbLookSpec.Slots.ToDictionary((KeyValuePair<string, ClimbSlotLook> kv) => kv.Key, (KeyValuePair<string, ClimbSlotLook> kv) =>
 			{
 				byte[] item = kv.Value.Png?.ToArray();
 				bool hidden2 = kv.Value.Hidden;
@@ -151,7 +152,7 @@ public static class WorldOverlayShadow
 					ClimbBack.None => "none", 
 					_ => "readable", 
 				});
-			});
+			}) : null);
 			bool fix = spec?.FixOverlaps ?? true;
 			int lod = spec?.LodDistance ?? 0;
 			List<int> hidden = spec?.HiddenPlaces.ToList();

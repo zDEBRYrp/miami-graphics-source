@@ -4,7 +4,7 @@ namespace MiamiGraphics.Core.Services.Vegetation.Formats;
 
 public sealed class GrassBatch
 {
-	public int Index { get; init; }
+	public int Index { get; set; }
 
 	public Vector3 Min { get; internal set; }
 
@@ -26,9 +26,9 @@ public sealed class GrassBatch
 
 	public int Capacity { get; internal set; }
 
-	internal long At { get; init; }
+	internal long At { get; set; }
 
-	internal ulong ListPointer { get; init; }
+	internal ulong ListPointer { get; set; }
 
 	public Vector3 WorldOf(in GrassInstance g)
 	{

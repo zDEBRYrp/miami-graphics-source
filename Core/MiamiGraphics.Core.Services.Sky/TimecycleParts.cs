@@ -55,7 +55,7 @@ public static class TimecycleParts
 		{
 			return null;
 		}
-		HashSet<string> set = new HashSet<string>(parts.Where(((IEnumerable<string>)All).Contains<string>), StringComparer.Ordinal);
+		HashSet<string> set = new HashSet<string>(parts.Where(All.Contains), StringComparer.Ordinal);
 		if (set.Count == 0 || set.Count == All.Count)
 		{
 			return null;

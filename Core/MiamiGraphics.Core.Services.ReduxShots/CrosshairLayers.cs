@@ -22,9 +22,9 @@ public sealed class CrosshairLayers
 
 	public sealed class Pass
 	{
-		public int Zoom { get; init; }
+		public int Zoom { get; set; }
 
-		public int Half { get; init; }
+		public int Half { get; set; }
 
 		public Dictionary<string, (ShotImage? Under, ShotImage? Ret)> Layers { get; } = new Dictionary<string, (ShotImage, ShotImage)>();
 

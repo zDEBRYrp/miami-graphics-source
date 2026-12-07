@@ -375,7 +375,7 @@ public static class FlagFabric
 				}
 			}
 		}
-		int num51 = list.Count((int num90) => !known[num90]);
+		int num51 = Enumerable.Count(list, (int num90) => !known[num90]);
 		for (int num52 = 0; num52 < 300; num52++)
 		{
 			foreach (int item11 in list)

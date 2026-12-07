@@ -6,29 +6,29 @@ namespace MiamiGraphics.Core.Services.Vegetation.Formats;
 
 public sealed class TexRef
 {
-	public string Name { get; init; } = "";
+	public string Name { get; set; } = "";
 
-	public TexFormat Format { get; init; }
+	public TexFormat Format { get; set; }
 
-	public uint FormatCode { get; init; }
+	public uint FormatCode { get; set; }
 
-	public int Width { get; init; }
+	public int Width { get; set; }
 
-	public int Height { get; init; }
+	public int Height { get; set; }
 
-	public int Levels { get; init; }
+	public int Levels { get; set; }
 
-	public int Stride { get; init; }
+	public int Stride { get; set; }
 
-	public long StructAt { get; init; } = -1L;
+	public long StructAt { get; set; } = -1L;
 
-	public long DataAt { get; init; } = -1L;
+	public long DataAt { get; set; } = -1L;
 
-	public int Bytes { get; init; }
+	public int Bytes { get; set; }
 
 	public int Writable { get; internal set; }
 
-	public IReadOnlyList<LevelSpan> Spans { get; init; } = Array.Empty<LevelSpan>();
+	public IReadOnlyList<LevelSpan> Spans { get; set; } = Array.Empty<LevelSpan>();
 
 	public ResourceTextures? Owner { get; internal set; }
 

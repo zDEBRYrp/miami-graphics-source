@@ -132,7 +132,7 @@ public static class GunSoundPayloadVerifier
 		{
 			GunSoundBankReport gunSoundBankReport = (payload.Banks.TryGetValue(g2, out GunSoundBankReport value3) ? value3 : null);
 			GunSoundWeaponTarget gunSoundWeaponTarget = targets.TryGet(g2);
-			rep.Check(g2 + ": банк в паке, в группе " + gunSoundBankReport?.Group, gunSoundBankReport != null && banks.Values.Count((OurBank x) => x.Key == g2) == 1 && banks.Values.Single((OurBank x) => x.Key == g2).Group == gunSoundBankReport.Group && gunSoundBankReport.Group == GunSoundGroups.Normalize(gunSoundWeaponTarget?.RegistrationGroup));
+			rep.Check(g2 + ": банк в паке, в группе " + gunSoundBankReport?.Group, gunSoundBankReport != null && Enumerable.Count(banks.Values, (OurBank x) => x.Key == g2) == 1 && banks.Values.Single((OurBank x) => x.Key == g2).Group == gunSoundBankReport.Group && gunSoundBankReport.Group == GunSoundGroups.Normalize(gunSoundWeaponTarget?.RegistrationGroup));
 		}
 		List<uint> list2 = ourSnd.Keys.Where(ix.Sounds.ContainsKey).ToList();
 		rep.Check("наши звуки не перекрывают ни одного ванильного", list2.Count == 0, string.Join(",", list2.Select((uint x) => $"0x{x:X8}")));
@@ -244,8 +244,8 @@ public static class GunSoundPayloadVerifier
 						uint hash = ((MetaHash)metaHashField.GetValue(rec)).Hash;
 						uint hash2 = ((MetaHash)metaHashField.GetValue(van)).Hash;
 						List<(uint, uint)> list5 = Leaves(hash, Get);
-						int num5 = list5.Count(((uint cont, uint id) l) => oldBank != 0 && l.cont == oldBank);
-						int num6 = list5.Count(((uint cont, uint id) l) => l.cont != ourCont && banks.ContainsKey(l.cont));
+						int num5 = Enumerable.Count(list5, ((uint cont, uint id) l) => oldBank != 0 && l.cont == oldBank);
+						int num6 = Enumerable.Count(list5, ((uint cont, uint id) l) => l.cont != ourCont && banks.ContainsKey(l.cont));
 						List<(uint, uint)> list6 = list5.Where(((uint cont, uint id) l) => l.cont == ourCont && (bank == null || !bank.Ids.Contains(l.id))).ToList();
 						List<string> list7 = (from x in OurNodes(hash, Get, ourSnd)
 							where x != br.Group

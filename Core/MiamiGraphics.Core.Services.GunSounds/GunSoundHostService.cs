@@ -719,7 +719,7 @@ public static class GunSoundHostService
 			xElement2 = new XElement("dataFiles");
 			xElement.AddFirst(xElement2);
 		}
-		List<string> list = GunSoundGroups.All.Where(groups.Contains<string>).ToList();
+		List<string> list = GunSoundGroups.All.Where(groups.Contains).ToList();
 		foreach (string item2 in list)
 		{
 			(string, string)[] array = GunSoundPackLayout.For(item2).DataFiles(host.Device);

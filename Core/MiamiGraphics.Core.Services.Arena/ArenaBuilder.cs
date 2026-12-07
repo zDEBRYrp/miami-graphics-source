@@ -3247,7 +3247,8 @@ public static class ArenaBuilder
 					flag = true;
 				}
 				string key = ((owner == null) ? tex.Name : (tex.Name + "@" + owner));
-				ArenaAtlasSplit arenaAtlasSplit = r.AtlasSplit?.FirstOrDefault((KeyValuePair<string, ArenaAtlasSplit> kv) => kv.Key.Equals(key, StringComparison.OrdinalIgnoreCase)).Value;
+				Dictionary<string, ArenaAtlasSplit>? atlasSplit = r.AtlasSplit;
+				ArenaAtlasSplit arenaAtlasSplit = ((atlasSplit != null) ? atlasSplit.FirstOrDefault((KeyValuePair<string, ArenaAtlasSplit> kv) => kv.Key.Equals(key, StringComparison.OrdinalIgnoreCase)).Value : null);
 				if (arenaAtlasSplit != null)
 				{
 					List<double[]> cells = arenaAtlasSplit.Cells;
@@ -5544,9 +5545,10 @@ public static class ArenaBuilder
 			{
 				continue;
 			}
-			foreach (XmlElement item3 in FindArchetype(docs.Edit(value.Ytyp), num2)?.SelectNodes(".//entities/Item").Cast<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+			XmlElement? xmlElement = FindArchetype(docs.Edit(value.Ytyp), num2);
+			foreach (XmlElement item3 in ((xmlElement != null) ? xmlElement.SelectNodes(".//entities/Item").Cast<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 			{
-				if (!(item3.SelectSingleNode("archetypeName") is XmlElement xmlElement))
+				if (!(item3.SelectSingleNode("archetypeName") is XmlElement xmlElement2))
 				{
 					continue;
 				}
@@ -5557,7 +5559,7 @@ public static class ArenaBuilder
 				}
 				global::System.Numerics.Vector3 valueOrDefault = vector.GetValueOrDefault();
 				global::System.Numerics.Vector3 value2 = arenaMlo.Position + global::System.Numerics.Vector3.Transform(valueOrDefault, arenaMlo.Orientation);
-				uint num3 = MetaHashOf(xmlElement.InnerText);
+				uint num3 = MetaHashOf(xmlElement2.InnerText);
 				if (docs.CloneOf.TryGetValue(num3, out var value3))
 				{
 					num3 = value3;
@@ -5566,7 +5568,7 @@ public static class ArenaBuilder
 				{
 					if (item4.Item3 == num3 && global::System.Numerics.Vector3.Distance(value2, item4.Item4) < 0.05f)
 					{
-						xmlElement.InnerText = target;
+						xmlElement2.InnerText = target;
 						hashSet.Add(item4.Item1);
 						if (notDoor)
 						{
@@ -5596,7 +5598,7 @@ public static class ArenaBuilder
 				}
 				foreach (XmlElement item6 in docs.Edit(item5, () => MetaXml.GetXml(ym, out var _)).SelectNodes("//entities/Item"))
 				{
-					if (item6.GetAttribute("type") == "CMloInstanceDef" || !(item6.SelectSingleNode("archetypeName") is XmlElement xmlElement3))
+					if (item6.GetAttribute("type") == "CMloInstanceDef" || !(item6.SelectSingleNode("archetypeName") is XmlElement xmlElement4))
 					{
 						continue;
 					}
@@ -5606,7 +5608,7 @@ public static class ArenaBuilder
 						continue;
 					}
 					global::System.Numerics.Vector3 valueOrDefault2 = vector.GetValueOrDefault();
-					uint num4 = MetaHashOf(xmlElement3.InnerText);
+					uint num4 = MetaHashOf(xmlElement4.InnerText);
 					if (docs.CloneOf.TryGetValue(num4, out var value4))
 					{
 						num4 = value4;
@@ -5615,7 +5617,7 @@ public static class ArenaBuilder
 					{
 						if (item7.arch == num4 && global::System.Numerics.Vector3.Distance(valueOrDefault2, item7.pos) < 0.05f)
 						{
-							xmlElement3.InnerText = target;
+							xmlElement4.InnerText = target;
 							hashSet.Add(item7.key);
 							if (notDoor)
 							{
@@ -5867,7 +5869,7 @@ public static class ArenaBuilder
 						goto IL_01cd;
 					}
 				}
-				goto end_IL_002f;
+				continue;
 				IL_04ae:
 				bool flag2;
 				uint num2;
@@ -5884,7 +5886,7 @@ public static class ArenaBuilder
 				{
 					num++;
 				}
-				goto end_IL_002f;
+				continue;
 				IL_02e5:
 				byte[] array;
 				if (array == null)
@@ -5937,7 +5939,7 @@ public static class ArenaBuilder
 				{
 					goto IL_04ae;
 				}
-				goto end_IL_002f;
+				continue;
 				IL_01cd:
 				flag2 = b.Has(arenaObjectEdit.Arch + ".ydr");
 				if (flag2)
@@ -5957,7 +5959,6 @@ public static class ArenaBuilder
 					goto IL_02e5;
 				}
 				rep.Warnings.Add(arenaObjectEdit.Arch + ": модели нет в основе - предмет не изменить");
-				end_IL_002f:;
 			}
 			catch (Exception ex)
 			{
@@ -6683,7 +6684,7 @@ public static class ArenaBuilder
 		}
 		XmlElement? xmlElement4 = FindArchetype(ytyps.Edit(archetype2.Ytyp), num2);
 		int num3 = 0;
-		foreach (XmlElement item in xmlElement4?.SelectNodes(".//archetypeName").Cast<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+		foreach (XmlElement item in ((xmlElement4 != null) ? xmlElement4.SelectNodes(".//archetypeName").Cast<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 		{
 			if (MetaHashOf(item.InnerText) == num)
 			{
@@ -7957,10 +7958,9 @@ public static class ArenaBuilder
 					modelMesh.Groups.Add((array2, item2));
 					list.Add((num4 < layer.Textures.Count) ? layer.Textures[num4] : "");
 				}
-				goto end_IL_00a6;
+				continue;
 				IL_00cd:
 				warnings?.Add(text + ": нет сетки наклейки");
-				end_IL_00a6:;
 			}
 			catch (Exception ex)
 			{
@@ -8415,7 +8415,7 @@ public static class ArenaBuilder
 			return false;
 		}
 		XmlElement xmlElement = FindArchetype(docs.Edit(value.Ytyp), num);
-		foreach (XmlElement item in xmlElement?.SelectNodes(".//entities/Item").Cast<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+		foreach (XmlElement item in ((xmlElement != null) ? xmlElement.SelectNodes(".//entities/Item").Cast<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 		{
 			if (!(item.SelectSingleNode("archetypeName") is XmlElement xmlElement2))
 			{
@@ -9035,7 +9035,8 @@ public static class ArenaBuilder
 	internal static void SyncBucketFlags(XmlElement dr)
 	{
 		List<int> list = new List<int>();
-		foreach (XmlElement item in dr.SelectNodes("ShaderGroup/Shaders/Item")?.OfType<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+		XmlNodeList? xmlNodeList = dr.SelectNodes("ShaderGroup/Shaders/Item");
+		foreach (XmlElement item in ((xmlNodeList != null) ? xmlNodeList.OfType<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 		{
 			list.Add(int.TryParse((item.SelectSingleNode("RenderBucket") as XmlElement)?.GetAttribute("value"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var result) ? result : 0);
 		}
@@ -9054,7 +9055,8 @@ public static class ArenaBuilder
 				continue;
 			}
 			int num = 0;
-			foreach (XmlElement item2 in xmlElement.SelectNodes("Item/Geometries/Item/ShaderIndex")?.OfType<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+			XmlNodeList? xmlNodeList2 = xmlElement.SelectNodes("Item/Geometries/Item/ShaderIndex");
+			foreach (XmlElement item2 in ((xmlNodeList2 != null) ? xmlNodeList2.OfType<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 			{
 				if (int.TryParse(item2.GetAttribute("value"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var result2) && result2 >= 0 && result2 < list.Count)
 				{
@@ -9166,7 +9168,8 @@ public static class ArenaBuilder
 			XmlElement xmlElement = xmlDocument.DocumentElement ?? throw new InvalidDataException(Loc.T("error.arena.modelEmpty"));
 			XmlElement xmlElement2 = (xmlElement.SelectSingleNode("DrawableModelsHigh/Item/Geometries/Item") as XmlElement) ?? throw new InvalidDataException(Loc.T("error.arena.modelNoGeometry"));
 			XmlElement xmlElement3 = xmlElement2.SelectSingleNode("VertexBuffer/Layout") as XmlElement;
-			string[] array = xmlElement3?.ChildNodes.OfType<XmlElement>().Select((XmlElement e) => e.Name).ToArray();
+			string[] array = ((xmlElement3 != null) ? (from e in xmlElement3.ChildNodes.OfType<XmlElement>()
+				select e.Name).ToArray() : null);
 			if (array == null || !Enumerable.SequenceEqual(array, new string[4] { "Position", "Normal", "TexCoord0", "Tangent" }))
 			{
 				throw new InvalidDataException(Loc.T("error.arena.modelVertexFormat", ("layout", string.Join(",", array ?? Array.Empty<string>()))));
@@ -9848,7 +9851,9 @@ public static class ArenaBuilder
 
 	private static void WriteMeshGeometry(XmlElement geo, List<(TextMesh m, Func<float[], int, string> colour0)> parts, string what)
 	{
-		string[] array = geo.SelectSingleNode("VertexBuffer/Layout")?.ChildNodes.OfType<XmlElement>().Select((XmlElement e) => e.Name).ToArray() ?? throw new InvalidDataException(what + ": у геометрии нет слоя вершин");
+		XmlNode? xmlNode = geo.SelectSingleNode("VertexBuffer/Layout");
+		string[] array = ((xmlNode != null) ? (from e in xmlNode.ChildNodes.OfType<XmlElement>()
+			select e.Name).ToArray() : null) ?? throw new InvalidDataException(what + ": у геометрии нет слоя вершин");
 		if (parts.Sum(((TextMesh m, Func<float[], int, string> colour0) p) => p.m.Count) > 65535)
 		{
 			throw new InvalidDataException(what + " слишком сложная - короче текст или другой шрифт");
@@ -9924,15 +9929,15 @@ public static class ArenaBuilder
 			num += item.Count;
 		}
 		XmlDocument ownerDocument = geo.OwnerDocument;
-		XmlNode xmlNode = geo.SelectSingleNode("VertexBuffer");
-		(xmlNode.SelectSingleNode("Data") ?? xmlNode.AppendChild(ownerDocument.CreateElement("Data"))).InnerText = stringBuilder.ToString();
-		XmlNode xmlNode2 = xmlNode.SelectSingleNode("Data2");
-		if (xmlNode2 != null)
+		XmlNode xmlNode2 = geo.SelectSingleNode("VertexBuffer");
+		(xmlNode2.SelectSingleNode("Data") ?? xmlNode2.AppendChild(ownerDocument.CreateElement("Data"))).InnerText = stringBuilder.ToString();
+		XmlNode xmlNode3 = xmlNode2.SelectSingleNode("Data2");
+		if (xmlNode3 != null)
 		{
-			xmlNode.RemoveChild(xmlNode2);
+			xmlNode2.RemoveChild(xmlNode3);
 		}
-		XmlNode xmlNode3 = geo.SelectSingleNode("IndexBuffer") ?? geo.AppendChild(ownerDocument.CreateElement("IndexBuffer"));
-		(xmlNode3.SelectSingleNode("Data") ?? xmlNode3.AppendChild(ownerDocument.CreateElement("Data"))).InnerText = stringBuilder2.ToString().TrimEnd();
+		XmlNode xmlNode4 = geo.SelectSingleNode("IndexBuffer") ?? geo.AppendChild(ownerDocument.CreateElement("IndexBuffer"));
+		(xmlNode4.SelectSingleNode("Data") ?? xmlNode4.AppendChild(ownerDocument.CreateElement("Data"))).InnerText = stringBuilder2.ToString().TrimEnd();
 		SetVec(geo, "BoundingBoxMin", array2, w: true);
 		SetVec(geo, "BoundingBoxMax", array3, w: true);
 		static string F(float x)
@@ -10274,7 +10279,9 @@ public static class ArenaBuilder
 
 	private static int DropTrianglesInBox(XmlElement g, float[] box)
 	{
-		string[] array = g.SelectSingleNode("VertexBuffer/Layout")?.ChildNodes.OfType<XmlElement>().Select((XmlElement e) => e.Name).ToArray();
+		XmlNode? xmlNode = g.SelectSingleNode("VertexBuffer/Layout");
+		string[] array = ((xmlNode != null) ? (from e in xmlNode.ChildNodes.OfType<XmlElement>()
+			select e.Name).ToArray() : null);
 		if (array == null || array.Length == 0 || array[0] != "Position")
 		{
 			return 0;
@@ -10299,12 +10306,12 @@ public static class ArenaBuilder
 				return float.Parse(c[k], NumberStyles.Float, CultureInfo.InvariantCulture);
 			}
 		}
-		XmlNode xmlNode = g.SelectSingleNode("IndexBuffer/Data");
-		if (xmlNode == null)
+		XmlNode xmlNode2 = g.SelectSingleNode("IndexBuffer/Data");
+		if (xmlNode2 == null)
 		{
 			return 0;
 		}
-		List<int> idx = xmlNode.InnerText.Split(new char[4] { ' ', '\n', '\r', '\t' }, StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
+		List<int> idx = xmlNode2.InnerText.Split(new char[4] { ' ', '\n', '\r', '\t' }, StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
 		StringBuilder stringBuilder = new StringBuilder();
 		int num5 = 0;
 		int t;
@@ -10324,7 +10331,7 @@ public static class ArenaBuilder
 		}
 		if (num5 > 0)
 		{
-			xmlNode.InnerText = stringBuilder.ToString().TrimEnd();
+			xmlNode2.InnerText = stringBuilder.ToString().TrimEnd();
 		}
 		return num5;
 		bool In(int k)
@@ -14430,7 +14437,30 @@ public static class ArenaBuilder
 				}
 				XmlDocument xmlDocument = new XmlDocument();
 				xmlDocument.LoadXml(MetaXml.GetXml(ymapFile, out var _));
-				List<XmlElement> list2 = (xmlDocument.DocumentElement?.SelectSingleNode("entities")?.SelectNodes("Item")?.Cast<XmlElement>() ?? Enumerable.Empty<XmlElement>()).ToList();
+				XmlElement? documentElement = xmlDocument.DocumentElement;
+				object obj;
+				if (documentElement == null)
+				{
+					obj = null;
+				}
+				else
+				{
+					XmlNode? xmlNode = documentElement.SelectSingleNode("entities");
+					if (xmlNode == null)
+					{
+						obj = null;
+					}
+					else
+					{
+						XmlNodeList? xmlNodeList = xmlNode.SelectNodes("Item");
+						obj = ((xmlNodeList != null) ? xmlNodeList.Cast<XmlElement>() : null);
+					}
+				}
+				if (obj == null)
+				{
+					obj = Enumerable.Empty<XmlElement>();
+				}
+				List<XmlElement> list2 = ((IEnumerable<XmlElement>)obj).ToList();
 				if (list2.Count != array.Length)
 				{
 					rep.Warnings.Add($"{item}: сущностей в XML {list2.Count} из {array.Length} - дальность интерьера не поднята");
@@ -16853,7 +16883,9 @@ public static class ArenaBuilder
 
 	private static string? MeanColour0(XmlElement g)
 	{
-		int num = (g.SelectSingleNode("VertexBuffer/Layout")?.ChildNodes.OfType<XmlElement>().Select((XmlElement e) => e.Name).ToList())?.IndexOf("Colour0") ?? (-1);
+		XmlNode? xmlNode = g.SelectSingleNode("VertexBuffer/Layout");
+		int num = ((xmlNode != null) ? (from e in xmlNode.ChildNodes.OfType<XmlElement>()
+			select e.Name).ToList() : null)?.IndexOf("Colour0") ?? (-1);
 		if (num < 0)
 		{
 			return null;
@@ -18427,7 +18459,24 @@ public static class ArenaBuilder
 		}
 		static IEnumerable<XmlElement> Timecycles(XmlElement? mlo)
 		{
-			return mlo?.SelectNodes("rooms/Item/timecycleName")?.Cast<XmlElement>().Where((XmlElement t) => !string.IsNullOrWhiteSpace(t.InnerText)) ?? Enumerable.Empty<XmlElement>();
+			object obj;
+			if (mlo == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				XmlNodeList? xmlNodeList = mlo.SelectNodes("rooms/Item/timecycleName");
+				obj = ((xmlNodeList != null) ? (from XmlElement t in xmlNodeList
+					where !string.IsNullOrWhiteSpace(t.InnerText)
+					select t) : null);
+			}
+			if (obj == null)
+			{
+				IEnumerable<XmlElement> enumerable = Enumerable.Empty<XmlElement>();
+				obj = enumerable;
+			}
+			return (IEnumerable<XmlElement>)obj;
 		}
 	}
 

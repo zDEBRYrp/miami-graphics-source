@@ -456,7 +456,7 @@ public static class MappingSections
 			select x.Id).FirstOrDefault();
 		int Files(string s)
 		{
-			return files.Values.Count((Classified c) => !c.Own && c.Site == s);
+			return Enumerable.Count(files.Values, (Classified c) => !c.Own && c.Site == s);
 		}
 	}
 

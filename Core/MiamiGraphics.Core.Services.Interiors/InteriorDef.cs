@@ -7,23 +7,23 @@ namespace MiamiGraphics.Core.Services.Interiors;
 
 public sealed class InteriorDef
 {
-	public string Id { get; init; } = "";
+	public string Id { get; set; } = "";
 
-	public string Mlo { get; init; } = "";
+	public string Mlo { get; set; } = "";
 
-	public string Ytyp { get; init; } = "";
+	public string Ytyp { get; set; } = "";
 
-	public string Category { get; init; } = "stores";
+	public string Category { get; set; } = "stores";
 
-	public Vector3 Preview { get; init; }
+	public Vector3 Preview { get; set; }
 
-	public float Radius { get; init; } = 28f;
+	public float Radius { get; set; } = 28f;
 
-	public int Places { get; init; }
+	public int Places { get; set; }
 
-	public string[] Featured { get; init; } = Array.Empty<string>();
+	public string[] Featured { get; set; } = Array.Empty<string>();
 
-	public string? Pack { get; init; }
+	public string? Pack { get; set; }
 
 	public string PackId => Pack ?? Id;
 

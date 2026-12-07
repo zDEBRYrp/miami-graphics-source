@@ -22,21 +22,21 @@ public static class MappingMall
 
 	public sealed class Placed
 	{
-		public string Name { get; init; } = "";
+		public string Name { get; set; } = "";
 
-		public global::System.Numerics.Vector3 Min { get; init; }
+		public global::System.Numerics.Vector3 Min { get; set; }
 
-		public global::System.Numerics.Vector3 Max { get; init; }
+		public global::System.Numerics.Vector3 Max { get; set; }
 
-		public float LodDist { get; init; }
+		public float LodDist { get; set; }
 
-		public uint Txd { get; init; }
+		public uint Txd { get; set; }
 
 		public List<(global::System.Numerics.Vector3 p, global::System.Numerics.Quaternion stored)> At { get; } = new List<(global::System.Numerics.Vector3, global::System.Numerics.Quaternion)>();
 
-		public CBaseArchetypeDef? Like { get; init; }
+		public CBaseArchetypeDef? Like { get; set; }
 
-		public string? Replaces { get; init; }
+		public string? Replaces { get; set; }
 	}
 
 	public const string LocId = "megamall";
@@ -799,7 +799,8 @@ public static class MappingMall
 			}, text));
 			XmlElement xmlElement = xmlDocument.DocumentElement ?? throw new InvalidDataException("пустая модель");
 			CultureInfo invariantCulture = CultureInfo.InvariantCulture;
-			List<XmlElement> list = xmlElement.SelectNodes("ShaderGroup/Shaders/Item")?.OfType<XmlElement>().ToList() ?? new List<XmlElement>();
+			XmlNodeList? xmlNodeList = xmlElement.SelectNodes("ShaderGroup/Shaders/Item");
+			List<XmlElement> list = ((xmlNodeList != null) ? xmlNodeList.OfType<XmlElement>().ToList() : null) ?? new List<XmlElement>();
 			HashSet<int> hashSet = new HashSet<int>();
 			int num = 0;
 			int dropped = 0;
@@ -811,10 +812,25 @@ public static class MappingMall
 					continue;
 				}
 				List<XmlElement> list2 = new List<XmlElement>();
-				foreach (XmlElement item in xmlElement2.SelectNodes("Item")?.OfType<XmlElement>().ToList() ?? new List<XmlElement>())
+				XmlNodeList? xmlNodeList2 = xmlElement2.SelectNodes("Item");
+				foreach (XmlElement item in ((xmlNodeList2 != null) ? xmlNodeList2.OfType<XmlElement>().ToList() : null) ?? new List<XmlElement>())
 				{
 					XmlElement xmlElement3 = item.SelectSingleNode("Geometries") as XmlElement;
-					foreach (XmlElement item2 in xmlElement3?.SelectNodes("Item")?.OfType<XmlElement>().ToList() ?? new List<XmlElement>())
+					object obj;
+					if (xmlElement3 == null)
+					{
+						obj = null;
+					}
+					else
+					{
+						XmlNodeList? xmlNodeList3 = xmlElement3.SelectNodes("Item");
+						obj = ((xmlNodeList3 != null) ? xmlNodeList3.OfType<XmlElement>().ToList() : null);
+					}
+					if (obj == null)
+					{
+						obj = new List<XmlElement>();
+					}
+					foreach (XmlElement item2 in (List<XmlElement>)obj)
 					{
 						if (!TrimToRegion(item2, at, region, null, ref dropped))
 						{
@@ -850,14 +866,18 @@ public static class MappingMall
 				xmlElement5 = xmlDocument.CreateElement("TextureDictionary");
 				xmlElement4.PrependChild(xmlElement5);
 			}
-			HashSet<string> hashSet2 = new HashSet<string>(xmlElement5.SelectNodes("Item/Name")?.OfType<XmlElement>().Select((XmlElement e) => e.InnerText) ?? Enumerable.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+			XmlNodeList? xmlNodeList4 = xmlElement5.SelectNodes("Item/Name");
+			HashSet<string> hashSet2 = new HashSet<string>(((xmlNodeList4 != null) ? (from e in xmlNodeList4.OfType<XmlElement>()
+				select e.InnerText) : null) ?? Enumerable.Empty<string>(), StringComparer.OrdinalIgnoreCase);
 			foreach (int item3 in hashSet)
 			{
 				if (item3 < 0 || item3 >= list.Count)
 				{
 					continue;
 				}
-				foreach (string item4 in list[item3].SelectNodes("Parameters/Item/Name")?.OfType<XmlElement>().Select((XmlElement e) => e.InnerText) ?? Enumerable.Empty<string>())
+				XmlNodeList? xmlNodeList5 = list[item3].SelectNodes("Parameters/Item/Name");
+				foreach (string item4 in ((xmlNodeList5 != null) ? (from e in xmlNodeList5.OfType<XmlElement>()
+					select e.InnerText) : null) ?? Enumerable.Empty<string>())
 				{
 					if (!string.IsNullOrEmpty(item4) && !hashSet2.Contains(item4))
 					{
@@ -991,7 +1011,8 @@ public static class MappingMall
 		XmlElement documentElement = xmlDocument.DocumentElement;
 		XmlElement xmlElement = (XmlElement)root.SelectSingleNode("ShaderGroup/Shaders");
 		int num5 = xmlElement.ChildNodes.OfType<XmlElement>().Count();
-		foreach (XmlElement item2 in documentElement.SelectNodes("ShaderGroup/Shaders/Item")?.OfType<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+		XmlNodeList? xmlNodeList = documentElement.SelectNodes("ShaderGroup/Shaders/Item");
+		foreach (XmlElement item2 in ((xmlNodeList != null) ? xmlNodeList.OfType<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 		{
 			xmlElement.AppendChild(doc.ImportNode(item2, deep: true));
 		}
@@ -1002,13 +1023,15 @@ public static class MappingMall
 			xmlElement3 = doc.CreateElement("TextureDictionary");
 			xmlElement2.PrependChild(xmlElement3);
 		}
-		foreach (XmlElement item3 in documentElement.SelectNodes("ShaderGroup/TextureDictionary/Item")?.OfType<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+		XmlNodeList? xmlNodeList2 = documentElement.SelectNodes("ShaderGroup/TextureDictionary/Item");
+		foreach (XmlElement item3 in ((xmlNodeList2 != null) ? xmlNodeList2.OfType<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 		{
 			xmlElement3.AppendChild(doc.ImportNode(item3, deep: true));
 		}
 		XmlElement xmlElement4 = (root.SelectSingleNode("DrawableModelsHigh/Item/Geometries") as XmlElement) ?? throw new InvalidDataException("у дальней модели нет геометрии");
 		CultureInfo inv = CultureInfo.InvariantCulture;
-		foreach (XmlElement item4 in documentElement.SelectNodes("DrawableModelsHigh/Item/Geometries/Item")?.OfType<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+		XmlNodeList? xmlNodeList3 = documentElement.SelectNodes("DrawableModelsHigh/Item/Geometries/Item");
+		foreach (XmlElement item4 in ((xmlNodeList3 != null) ? xmlNodeList3.OfType<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 		{
 			XmlElement xmlElement5 = (XmlElement)doc.ImportNode(item4, deep: true);
 			if (xmlElement5.SelectSingleNode("ShaderIndex") is XmlElement xmlElement6 && int.TryParse(xmlElement6.GetAttribute("value"), NumberStyles.Integer, inv, out var result))
@@ -1016,7 +1039,18 @@ public static class MappingMall
 				xmlElement6.SetAttribute("value", (result + num5).ToString(inv));
 			}
 			XmlElement obj = xmlElement5.SelectSingleNode("VertexBuffer") as XmlElement;
-			List<string> list2 = obj?.SelectSingleNode("Layout")?.ChildNodes.OfType<XmlElement>().Select((XmlElement e) => e.Name).ToList();
+			object obj2;
+			if (obj == null)
+			{
+				obj2 = null;
+			}
+			else
+			{
+				XmlNode? xmlNode = obj.SelectSingleNode("Layout");
+				obj2 = ((xmlNode != null) ? (from e in xmlNode.ChildNodes.OfType<XmlElement>()
+					select e.Name).ToList() : null);
+			}
+			List<string> list2 = (List<string>)obj2;
 			if (obj?.SelectSingleNode("Data") is XmlElement xmlElement7 && list2 != null)
 			{
 				int num6 = list2.IndexOf("Position");
@@ -1402,7 +1436,8 @@ public static class MappingMall
 		foreach (KeyValuePair<string, List<(global::System.Numerics.Vector2, global::System.Numerics.Vector2, global::System.Numerics.Vector2)>> item10 in dictionary)
 		{
 			var (tex, list4) = item10;
-			string text3 = (td.SelectNodes("Item")?.OfType<XmlElement>().FirstOrDefault((XmlElement it) => string.Equals(it.SelectSingleNode("Name")?.InnerText, tex, StringComparison.OrdinalIgnoreCase)))?.SelectSingleNode("FileName")?.InnerText;
+			XmlNodeList? xmlNodeList = td.SelectNodes("Item");
+			string text3 = ((xmlNodeList != null) ? xmlNodeList.OfType<XmlElement>().FirstOrDefault((XmlElement it) => string.Equals(it.SelectSingleNode("Name")?.InnerText, tex, StringComparison.OrdinalIgnoreCase)) : null)?.SelectSingleNode("FileName")?.InnerText;
 			if (string.IsNullOrEmpty(text3) || !File.Exists(Path.Combine(tmp, text3)))
 			{
 				continue;
@@ -1551,7 +1586,18 @@ public static class MappingMall
 	private static bool TrimToRegion(XmlElement g, global::System.Numerics.Vector3 at, (global::System.Numerics.Vector3 lo, global::System.Numerics.Vector3 hi)? region, Func<global::System.Numerics.Vector3, global::System.Numerics.Vector3, global::System.Numerics.Vector3, bool>? drop, ref int dropped)
 	{
 		XmlElement obj = g.SelectSingleNode("VertexBuffer") as XmlElement;
-		List<string> list = obj?.SelectSingleNode("Layout")?.ChildNodes.OfType<XmlElement>().Select((XmlElement e) => e.Name).ToList();
+		object obj2;
+		if (obj == null)
+		{
+			obj2 = null;
+		}
+		else
+		{
+			XmlNode? xmlNode = obj.SelectSingleNode("Layout");
+			obj2 = ((xmlNode != null) ? (from e in xmlNode.ChildNodes.OfType<XmlElement>()
+				select e.Name).ToList() : null);
+		}
+		List<string> list = (List<string>)obj2;
 		XmlElement xmlElement = obj?.SelectSingleNode("Data") as XmlElement;
 		XmlElement xmlElement2 = g.SelectSingleNode("IndexBuffer/Data") as XmlElement;
 		if (list == null || xmlElement == null || xmlElement2 == null)
@@ -2958,13 +3004,15 @@ public static class MappingMall
 				min = new global::System.Numerics.Vector3(valueOrDefault.bbMin.X, valueOrDefault.bbMin.Y, valueOrDefault.bbMin.Z) - new global::System.Numerics.Vector3(0.1f);
 				max = new global::System.Numerics.Vector3(valueOrDefault.bbMax.X, valueOrDefault.bbMax.Y, valueOrDefault.bbMax.Z) + new global::System.Numerics.Vector3(0.1f);
 			}
-			float? num = cBaseArchetypeDef?.lodDist;
 			Placed placed = new Placed
 			{
-				Name = text3, Min = min, Max = max,
-				LodDist = num.HasValue && num.Value > 0f ? num.Value : ArenaBuilder.ModelLodDist(min, max),
-				Txd = cBaseArchetypeDef?.textureDictionary.Hash ?? 0
+				Name = text3,
+				Min = min,
+				Max = max
 			};
+			float? num = cBaseArchetypeDef?.lodDist;
+			placed.LodDist = ((num.HasValue && num.GetValueOrDefault() > 0f) ? cBaseArchetypeDef.Value.lodDist : ArenaBuilder.ModelLodDist(min, max));
+			placed.Txd = cBaseArchetypeDef?.textureDictionary.Hash ?? 0;
 			Placed placed2 = placed;
 			foreach (ArenaEntity item2 in b.Outside.Where((ArenaEntity arenaEntity2) => arenaEntity2.ArchetypeHash == h))
 			{
@@ -3001,10 +3049,12 @@ public static class MappingMall
 			xmlDocument.LoadXml(YdrXml.GetXml(ydrFile, text));
 			XmlElement xmlElement = xmlDocument.DocumentElement ?? throw new InvalidDataException("пустая модель");
 			List<string> list = new List<string>();
-			foreach (XmlElement item2 in xmlElement.SelectNodes("ShaderGroup/Shaders/Item")?.OfType<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+			XmlNodeList? xmlNodeList = xmlElement.SelectNodes("ShaderGroup/Shaders/Item");
+			foreach (XmlElement item2 in ((xmlNodeList != null) ? xmlNodeList.OfType<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 			{
 				string item = null;
-				foreach (XmlElement item3 in item2.SelectNodes("Parameters/Item")?.OfType<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+				XmlNodeList? xmlNodeList2 = item2.SelectNodes("Parameters/Item");
+				foreach (XmlElement item3 in ((xmlNodeList2 != null) ? xmlNodeList2.OfType<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 				{
 					if (item3.GetAttribute("name").Equals("DiffuseSampler", StringComparison.OrdinalIgnoreCase))
 					{
@@ -3024,10 +3074,25 @@ public static class MappingMall
 					continue;
 				}
 				List<XmlElement> list2 = new List<XmlElement>();
-				foreach (XmlElement item4 in xmlElement2.SelectNodes("Item")?.OfType<XmlElement>().ToList() ?? new List<XmlElement>())
+				XmlNodeList? xmlNodeList3 = xmlElement2.SelectNodes("Item");
+				foreach (XmlElement item4 in ((xmlNodeList3 != null) ? xmlNodeList3.OfType<XmlElement>().ToList() : null) ?? new List<XmlElement>())
 				{
 					XmlElement xmlElement3 = item4.SelectSingleNode("Geometries") as XmlElement;
-					foreach (XmlElement item5 in xmlElement3?.SelectNodes("Item")?.OfType<XmlElement>().ToList() ?? new List<XmlElement>())
+					object obj;
+					if (xmlElement3 == null)
+					{
+						obj = null;
+					}
+					else
+					{
+						XmlNodeList? xmlNodeList4 = xmlElement3.SelectNodes("Item");
+						obj = ((xmlNodeList4 != null) ? xmlNodeList4.OfType<XmlElement>().ToList() : null);
+					}
+					if (obj == null)
+					{
+						obj = new List<XmlElement>();
+					}
+					foreach (XmlElement item5 in (List<XmlElement>)obj)
 					{
 						int num2 = (int.TryParse((item5.SelectSingleNode("ShaderIndex") as XmlElement)?.GetAttribute("value"), out var result) ? result : (-1));
 						string text2 = ((num2 >= 0 && num2 < list.Count) ? list[num2] : null);
@@ -3064,21 +3129,25 @@ public static class MappingMall
 				return null;
 			}
 			HashSet<string> hashSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-			List<XmlElement> list3 = xmlElement.SelectNodes("ShaderGroup/Shaders/Item")?.OfType<XmlElement>().ToList() ?? new List<XmlElement>();
-			foreach (XmlElement item6 in xmlElement.SelectNodes("*/Item/Geometries/Item")?.OfType<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+			XmlNodeList? xmlNodeList5 = xmlElement.SelectNodes("ShaderGroup/Shaders/Item");
+			List<XmlElement> list3 = ((xmlNodeList5 != null) ? xmlNodeList5.OfType<XmlElement>().ToList() : null) ?? new List<XmlElement>();
+			XmlNodeList? xmlNodeList6 = xmlElement.SelectNodes("*/Item/Geometries/Item");
+			foreach (XmlElement item6 in ((xmlNodeList6 != null) ? xmlNodeList6.OfType<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 			{
 				if (!int.TryParse((item6.SelectSingleNode("ShaderIndex") as XmlElement)?.GetAttribute("value"), out var result2) || result2 < 0 || result2 >= list3.Count)
 				{
 					continue;
 				}
-				foreach (XmlElement item7 in list3[result2].SelectNodes("Parameters/Item/Name")?.OfType<XmlElement>() ?? Enumerable.Empty<XmlElement>())
+				XmlNodeList? xmlNodeList7 = list3[result2].SelectNodes("Parameters/Item/Name");
+				foreach (XmlElement item7 in ((xmlNodeList7 != null) ? xmlNodeList7.OfType<XmlElement>() : null) ?? Enumerable.Empty<XmlElement>())
 				{
 					hashSet.Add(item7.InnerText);
 				}
 			}
 			if (xmlElement.SelectSingleNode("ShaderGroup/TextureDictionary") is XmlElement xmlElement4)
 			{
-				foreach (XmlElement item8 in xmlElement4.SelectNodes("Item")?.OfType<XmlElement>().ToList() ?? new List<XmlElement>())
+				XmlNodeList? xmlNodeList8 = xmlElement4.SelectNodes("Item");
+				foreach (XmlElement item8 in ((xmlNodeList8 != null) ? xmlNodeList8.OfType<XmlElement>().ToList() : null) ?? new List<XmlElement>())
 				{
 					if (!hashSet.Contains(item8.SelectSingleNode("Name")?.InnerText ?? ""))
 					{
@@ -3243,7 +3312,18 @@ public static class MappingMall
 		foreach (XmlElement geom in geoms)
 		{
 			XmlElement obj = geom.SelectSingleNode("VertexBuffer") as XmlElement;
-			List<string> list2 = obj?.SelectSingleNode("Layout")?.ChildNodes.OfType<XmlElement>().Select((XmlElement xmlElement3) => xmlElement3.Name).ToList();
+			object obj2;
+			if (obj == null)
+			{
+				obj2 = null;
+			}
+			else
+			{
+				XmlNode? xmlNode = obj.SelectSingleNode("Layout");
+				obj2 = ((xmlNode != null) ? (from xmlElement3 in xmlNode.ChildNodes.OfType<XmlElement>()
+					select xmlElement3.Name).ToList() : null);
+			}
+			List<string> list2 = (List<string>)obj2;
 			XmlElement xmlElement = obj?.SelectSingleNode("Data") as XmlElement;
 			XmlElement xmlElement2 = geom.SelectSingleNode("IndexBuffer/Data") as XmlElement;
 			if (list2 == null || xmlElement == null || xmlElement2 == null)

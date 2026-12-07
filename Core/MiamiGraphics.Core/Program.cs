@@ -780,9 +780,24 @@ internal class Program
 		Console.WriteLine($"Найдено редуксов: {availableReduxes.Count}");
 		foreach (ReduxPatchInfo item in availableReduxes)
 		{
-			string text = item.ComponentMap?.Components?.Where((KeyValuePair<string, ComponentInfo> kv) => kv.Value != null && kv.Value.IsFound).Select((KeyValuePair<string, ComponentInfo> kv) => kv.Key).OrderBy((string x) => x, StringComparer.OrdinalIgnoreCase)
-				.DefaultIfEmpty("нет компонентов")
-				.Aggregate((string left, string right) => left + ", " + right) ?? "нет компонентов";
+			ResolvedComponentMap? componentMap = item.ComponentMap;
+			object obj;
+			if (componentMap == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				Dictionary<string, ComponentInfo> components = componentMap.Components;
+				obj = ((components != null) ? (from kv in components
+					where kv.Value != null && kv.Value.IsFound
+					select kv.Key).OrderBy((string x) => x, StringComparer.OrdinalIgnoreCase).DefaultIfEmpty("нет компонентов").Aggregate((string left, string right) => left + ", " + right) : null);
+			}
+			if (obj == null)
+			{
+				obj = "нет компонентов";
+			}
+			string text = (string)obj;
 			Console.WriteLine($"- {item.ReduxName} | {item.FolderName} | {item.ParsedAt:yyyy-MM-dd HH:mm:ss}");
 			Console.WriteLine("  Путь: " + item.FolderPath);
 			Console.WriteLine("  Компоненты: " + text);

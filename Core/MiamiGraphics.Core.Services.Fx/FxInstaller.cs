@@ -543,7 +543,7 @@ public static class FxInstaller
 				}
 			}
 			FxLiveBase.Invalidate();
-			int num = files.Count((KeyValuePair<string, byte[]> f) => FxPlanner.IsCorePath(f.Key));
+			int num = Enumerable.Count(files, (KeyValuePair<string, byte[]> f) => FxPlanner.IsCorePath(f.Key));
 			int num2 = p.MuzzleJournal.Select((FxMuzzleJournalEntry j) => j.Weapon).Distinct(StringComparer.Ordinal).Count();
 			int num3 = p.Plan.Guns.Select((FxPlanGun g) => g.Id).Concat(p.MuzzleJournal.Select((FxMuzzleJournalEntry j) => j.Weapon)).Distinct(StringComparer.Ordinal)
 				.Count();

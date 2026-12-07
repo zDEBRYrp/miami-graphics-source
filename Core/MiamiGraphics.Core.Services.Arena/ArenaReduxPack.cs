@@ -17,19 +17,19 @@ public static class ArenaReduxPack
 {
 	public sealed class Result
 	{
-		public string Hash { get; init; } = "";
+		public string Hash { get; set; } = "";
 
-		public int Files { get; init; }
+		public int Files { get; set; }
 
-		public long Bytes { get; init; }
+		public long Bytes { get; set; }
 
-		public int OverlayFiles { get; init; }
+		public int OverlayFiles { get; set; }
 
-		public int ChangedGeo { get; init; }
+		public int ChangedGeo { get; set; }
 
-		public int ChangedTex { get; init; }
+		public int ChangedTex { get; set; }
 
-		public IReadOnlyList<string> Warnings { get; init; } = Array.Empty<string>();
+		public IReadOnlyList<string> Warnings { get; set; } = Array.Empty<string>();
 	}
 
 	public static List<string> Check(string scenePath, IReadOnlyCollection<string> overlayNames)

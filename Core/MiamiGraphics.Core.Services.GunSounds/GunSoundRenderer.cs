@@ -52,7 +52,7 @@ public sealed class GunSoundRenderer
 
 	public int MixRate { get; }
 
-	public bool RetriggerReleaseTail { get; init; } = true;
+	public bool RetriggerReleaseTail { get; set; } = true;
 
 	public IReadOnlyDictionary<GunSoundWaveKey, WavPcm>? WaveOverrides
 	{

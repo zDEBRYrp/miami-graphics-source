@@ -1392,7 +1392,7 @@ public sealed class LegitCheckService
 						legitFileFinding.Note = Loc.T("legit.noteResavedValuesMatch");
 						return legitFileFinding;
 					}
-					int num = list.Count((LegitFieldDiff d) => d.IsRed);
+					int num = Enumerable.Count(list, (LegitFieldDiff d) => d.IsRed);
 					if (num > 0)
 					{
 						legitFileFinding.Severity = LegitSeverity.Danger;
@@ -1917,11 +1917,11 @@ public sealed class LegitCheckService
 			select g.First() into f
 			orderby f.Severity descending
 			select f).ThenBy((LegitFileFinding f) => f.Path, StringComparer.OrdinalIgnoreCase).ToList();
-		report.DangerCount = report.Findings.Count((LegitFileFinding f) => f.Severity == LegitSeverity.Danger);
-		report.WarningCount = report.Findings.Count((LegitFileFinding f) => f.Severity == LegitSeverity.Warning);
-		report.ChangedCount = report.Findings.Count((LegitFileFinding f) => f.Change == "changed");
-		report.AddedCount = report.Findings.Count((LegitFileFinding f) => f.Change == "added");
-		report.DeletedCount = report.Findings.Count((LegitFileFinding f) => f.Change == "deleted");
+		report.DangerCount = Enumerable.Count(report.Findings, (LegitFileFinding f) => f.Severity == LegitSeverity.Danger);
+		report.WarningCount = Enumerable.Count(report.Findings, (LegitFileFinding f) => f.Severity == LegitSeverity.Warning);
+		report.ChangedCount = Enumerable.Count(report.Findings, (LegitFileFinding f) => f.Change == "changed");
+		report.AddedCount = Enumerable.Count(report.Findings, (LegitFileFinding f) => f.Change == "added");
+		report.DeletedCount = Enumerable.Count(report.Findings, (LegitFileFinding f) => f.Change == "deleted");
 		List<string> verdictReasons = report.VerdictReasons;
 		List<LegitFileFinding> list = report.Findings.Where((LegitFileFinding f) => f.Severity == LegitSeverity.Danger).ToList();
 		if (list.Count > 0)
@@ -1988,9 +1988,9 @@ public sealed class LegitCheckService
 		{
 			report.Verdict = LegitVerdictKind.Safe;
 			report.VerdictTitle = Loc.T("legit.verdictSafeTitle");
-			int num = report.Findings.Count((LegitFileFinding f) => f.Severity == LegitSeverity.Visual);
-			int num2 = report.Findings.Count((LegitFileFinding f) => f.FormatOnly);
-			int num3 = report.Findings.Count((LegitFileFinding f) => f.Severity == LegitSeverity.Neutral && f.WeaponRelated);
+			int num = Enumerable.Count(report.Findings, (LegitFileFinding f) => f.Severity == LegitSeverity.Visual);
+			int num2 = Enumerable.Count(report.Findings, (LegitFileFinding f) => f.FormatOnly);
+			int num3 = Enumerable.Count(report.Findings, (LegitFileFinding f) => f.Severity == LegitSeverity.Neutral && f.WeaponRelated);
 			if (num > 0)
 			{
 				verdictReasons.Add(Loc.T("legit.reasonVisualOnly", ("count", num)));

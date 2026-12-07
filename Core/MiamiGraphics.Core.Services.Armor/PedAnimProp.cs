@@ -6,17 +6,17 @@ namespace MiamiGraphics.Core.Services.Armor;
 
 public sealed class PedAnimProp
 {
-	public string Name { get; init; } = "";
+	public string Name { get; set; } = "";
 
-	public DrawableBase Drawable { get; init; }
+	public DrawableBase Drawable { get; set; }
 
 	public List<Texture> Textures { get; } = new List<Texture>();
 
-	public int Bone { get; init; }
+	public int Bone { get; set; }
 
-	public Vector3 Position { get; init; }
+	public Vector3 Position { get; set; }
 
-	public Quaternion Rotation { get; init; } = Quaternion.Identity;
+	public Quaternion Rotation { get; set; } = Quaternion.Identity;
 
-	public PedAnimClip? Anim { get; init; }
+	public PedAnimClip? Anim { get; set; }
 }

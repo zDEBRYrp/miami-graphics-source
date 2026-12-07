@@ -132,9 +132,9 @@ public sealed class SelectedGunsInstaller : ISelectedGunsInstaller
 		{
 			flag5 = true;
 		}
-		else if (!string.IsNullOrEmpty(state.LastInjectedSha256))
+		else
 		{
-			string.Equals(TargetDlcEditor.ComputeEmbeddedRpfSha256(text2, "miami_weapon.rpf") ?? TargetDlcEditor.ComputeEmbeddedRpfSha256(text2, "miami_guns_selected.rpf"), state.LastInjectedSha256, StringComparison.OrdinalIgnoreCase);
+			string.IsNullOrEmpty(state.LastInjectedSha256);
 		}
 		if (!flag5)
 		{
@@ -293,7 +293,7 @@ public sealed class SelectedGunsInstaller : ISelectedGunsInstaller
 
 	public async Task SetVanillaSlotsAsync(string? packId, IReadOnlyCollection<string>? internalNames)
 	{
-		List<string> list = internalNames?.Where((string n) => !string.IsNullOrWhiteSpace(n)).Distinct(StringComparer.OrdinalIgnoreCase).ToList() ?? new List<string>();
+		List<string> list = ((internalNames != null) ? internalNames.Where((string n) => !string.IsNullOrWhiteSpace(n)).Distinct(StringComparer.OrdinalIgnoreCase).ToList() : null) ?? new List<string>();
 		await MutateStateAsync((SelectedGunsState s) =>
 		{
 			s.VanillaSlotsPackId = ((list.Count > 0) ? packId : null);
@@ -2098,11 +2098,6 @@ public sealed class SelectedGunsInstaller : ISelectedGunsInstaller
 		using SHA256 sHA = SHA256.Create();
 		using FileStream inputStream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1048576, useAsync: false);
 		return Convert.ToHexString(sHA.ComputeHash(inputStream)).ToLowerInvariant();
-	}
-
-	private static void _markUnused()
-	{
-		_ = new Func<string, string>(ComputeFileSha256);
 	}
 
 	private async Task<bool> TrySeedTemplateFromR2Async(string destPath, CancellationToken ct)

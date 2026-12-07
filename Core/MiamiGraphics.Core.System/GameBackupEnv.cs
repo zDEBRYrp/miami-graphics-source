@@ -6,13 +6,13 @@ namespace MiamiGraphics.Core.System;
 
 public sealed class GameBackupEnv
 {
-	public required string ThisVersion { get; init; }
+	public required string ThisVersion { get; set; }
 
-	public Func<bool> OtherBranchInstalled { get; init; } = () => Directory.Exists(AppDataRoot.OtherBranchDataRoot);
+	public Func<bool> OtherBranchInstalled { get; set; } = () => Directory.Exists(AppDataRoot.OtherBranchDataRoot);
 
-	public Func<string?> BootOkVersion { get; init; } = () => BootTrial.ReadBootOk()?.Version;
+	public Func<string?> BootOkVersion { get; set; } = () => BootTrial.ReadBootOk()?.Version;
 
-	public Func<DateTime> UtcNow { get; init; } = () => DateTime.UtcNow;
+	public Func<DateTime> UtcNow { get; set; } = () => DateTime.UtcNow;
 
 	public static GameBackupEnv Current(string version)
 	{

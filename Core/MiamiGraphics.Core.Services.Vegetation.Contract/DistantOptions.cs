@@ -2,11 +2,11 @@ namespace MiamiGraphics.Core.Services.Vegetation.Contract;
 
 public sealed record DistantOptions
 {
-	public bool Greens { get; init; }
+	public bool Greens { get; set; }
 
-	public bool Sand { get; init; } = true;
+	public bool Sand { get; set; } = true;
 
-	public double Albedo { get; init; } = 0.2;
+	public double Albedo { get; set; } = 0.2;
 
-	public double? Gain { get; init; }
+	public double? Gain { get; set; }
 }

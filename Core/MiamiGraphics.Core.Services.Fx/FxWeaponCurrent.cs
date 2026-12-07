@@ -2,11 +2,11 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxWeaponCurrent
 {
-	public string? TracerFx { get; init; }
+	public string? TracerFx { get; set; }
 
-	public double? Sp { get; init; }
+	public double? Sp { get; set; }
 
-	public double? Mp { get; init; }
+	public double? Mp { get; set; }
 
-	public string Owner { get; init; } = "vanilla";
+	public string Owner { get; set; } = "vanilla";
 }

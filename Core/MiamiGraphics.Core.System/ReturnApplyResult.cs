@@ -4,13 +4,13 @@ namespace MiamiGraphics.Core.System;
 
 public sealed class ReturnApplyResult
 {
-	public bool Ok { get; init; }
+	public bool Ok { get; set; }
 
-	public bool NeedConfirm { get; init; }
+	public bool NeedConfirm { get; set; }
 
-	public List<ReturnConflict> Conflicts { get; init; } = new List<ReturnConflict>();
+	public List<ReturnConflict> Conflicts { get; set; } = new List<ReturnConflict>();
 
-	public int Restored { get; init; }
+	public int Restored { get; set; }
 
-	public int Removed { get; init; }
+	public int Removed { get; set; }
 }

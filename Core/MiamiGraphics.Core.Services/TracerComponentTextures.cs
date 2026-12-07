@@ -33,21 +33,21 @@ public static class TracerComponentTextures
 
 	public sealed class DumpedTexture
 	{
-		public string Name { get; init; } = "";
+		public string Name { get; set; } = "";
 
-		public string? DdsPath { get; init; }
+		public string? DdsPath { get; set; }
 
-		public int Width { get; init; }
+		public int Width { get; set; }
 
-		public int Height { get; init; }
+		public int Height { get; set; }
 
-		public int MipMapLevels { get; init; }
+		public int MipMapLevels { get; set; }
 
-		public int Stride { get; init; }
+		public int Stride { get; set; }
 
-		public TextureFormat Format { get; init; }
+		public TextureFormat Format { get; set; }
 
-		public byte[] RawData { get; init; } = Array.Empty<byte>();
+		public byte[] RawData { get; set; } = Array.Empty<byte>();
 	}
 
 	public const string ComponentKey = "tracers";

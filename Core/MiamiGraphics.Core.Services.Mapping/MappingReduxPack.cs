@@ -628,7 +628,7 @@ public static class MappingReduxPack
 				CheckTex(text2, jsonArray[num3], (string?)jsonArray2[num3]["key"]);
 			}
 		}
-		int num4 = jsonObject.Count((KeyValuePair<string, JsonNode> kv) => !nA.ContainsKey(kv.Key));
+		int num4 = Enumerable.Count(jsonObject, (KeyValuePair<string, JsonNode> kv) => !nA.ContainsKey(kv.Key));
 		if (num4 > 0)
 		{
 			res.Notes.Add($"убрано предметов основы: {num4}");

@@ -181,8 +181,8 @@ public static class ReduxPresence
 		List<(string, string, string)> list = (from m in markers.Replaced.Distinct(cmp)
 			where !added.Any(((string m, string live, string clean) x) => cmp.Equals(x.m, m))
 			select (m: m, live: liveSig(m), clean: cleanSig(m))).ToList();
-		int num = added.Count(((string m, string live, string clean) x) => x.live != null);
-		int num2 = list.Count(((string m, string live, string clean) x) => x.live != null && !string.Equals(x.live, x.clean, StringComparison.Ordinal));
+		int num = Enumerable.Count(added, ((string m, string live, string clean) x) => x.live != null);
+		int num2 = Enumerable.Count(list, ((string m, string live, string clean) x) => x.live != null && !string.Equals(x.live, x.clean, StringComparison.Ordinal));
 		int num3 = added.Count + list.Count;
 		return new ReduxPresenceResult((num3 < 3) ? ReduxPresenceVerdict.Unknown : ((num <= 0) ? ((num2 <= LeftoverAllowed(list.Count)) ? ReduxPresenceVerdict.Missing : ReduxPresenceVerdict.Present) : ReduxPresenceVerdict.Present), num3, num + num2);
 	}

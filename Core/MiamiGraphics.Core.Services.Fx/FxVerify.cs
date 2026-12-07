@@ -123,7 +123,7 @@ public static class FxVerify
 						}
 					}
 				}
-				Add("lampFx", list9.Count == 0, (list9.Count == 0) ? $"{p.LampFxExpect.Values.Count((bool result) => result)}" : string.Join("; ", list9.Take(3)));
+				Add("lampFx", list9.Count == 0, (list9.Count == 0) ? $"{Enumerable.Count(p.LampFxExpect.Values, (bool result) => result)}" : string.Join("; ", list9.Take(3)));
 			}
 			if (p.MuzzleExpect.Values.Any((List<string> v) => v.Count > 0))
 			{

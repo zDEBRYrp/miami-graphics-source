@@ -27,7 +27,7 @@ public sealed class ElevatedBroker
 
 	public static Action<string>? Log { get; set; }
 
-	public TimeSpan ConnectTimeout { get; init; } = TimeSpan.FromSeconds(20.0);
+	public TimeSpan ConnectTimeout { get; set; } = TimeSpan.FromSeconds(20.0);
 
 	public ElevatedBroker(Func<bool> isElevated, BrokerOps ops, Func<string, int, int> launchHelper)
 	{

@@ -6,21 +6,21 @@ namespace MiamiGraphics.Core.Services.CoreRedux;
 
 public sealed class ReduxCleanSetIo
 {
-	public required Func<Task<string?>> Rules { get; init; }
+	public required Func<Task<string?>> Rules { get; set; }
 
-	public required Func<string, string, CancellationToken, Task> FetchSmall { get; init; }
+	public required Func<string, string, CancellationToken, Task> FetchSmall { get; set; }
 
-	public required Func<string, string, CancellationToken, Task> FetchPatch { get; init; }
+	public required Func<string, string, CancellationToken, Task> FetchPatch { get; set; }
 
-	public required Func<CancellationToken, Task<string>> SourceManifest { get; init; }
+	public required Func<CancellationToken, Task<string>> SourceManifest { get; set; }
 
-	public required Func<string, string, string, Task<ReduxCleanVerify>> Verify { get; init; }
+	public required Func<string, string, string, Task<ReduxCleanVerify>> Verify { get; set; }
 
-	public Action<string>? Stage { get; init; }
+	public Action<string>? Stage { get; set; }
 
-	public Action<string>? Sub { get; init; }
+	public Action<string>? Sub { get; set; }
 
-	public Action? OnCacheHit { get; init; }
+	public Action? OnCacheHit { get; set; }
 
-	public Action<string>? Log { get; init; }
+	public Action<string>? Log { get; set; }
 }

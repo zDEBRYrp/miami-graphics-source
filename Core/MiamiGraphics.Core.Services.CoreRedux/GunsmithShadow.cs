@@ -542,8 +542,8 @@ public static class GunsmithShadow
 				{
 					list.Add(item + ": тяжёлый у C#, ядро не трогало");
 				}
-				rec.Mg = $"тяжёлых {items.Count}, ужато {items.Count((KeyValuePair<string, (bool Changed, long Before, long After)> i) => i.Value.Changed)}";
-				rec.Core = $"тяжёлых {core.Count}, ужато {core.Count((KeyValuePair<string, (bool Changed, long After, bool Unsupported)> i) => i.Value.Changed)}, unsupported {core.Count((KeyValuePair<string, (bool Changed, long After, bool Unsupported)> i) => i.Value.Unsupported)}";
+				rec.Mg = $"тяжёлых {items.Count}, ужато {Enumerable.Count(items, (KeyValuePair<string, (bool Changed, long Before, long After)> i) => i.Value.Changed)}";
+				rec.Core = $"тяжёлых {core.Count}, ужато {Enumerable.Count(core, (KeyValuePair<string, (bool Changed, long After, bool Unsupported)> i) => i.Value.Changed)}, unsupported {Enumerable.Count(core, (KeyValuePair<string, (bool Changed, long After, bool Unsupported)> i) => i.Value.Unsupported)}";
 				rec.Note = ((num > 0) ? $"не скопированы C# (сняты или заменены): {num}" : null);
 				return list;
 			});
@@ -763,8 +763,8 @@ public static class GunsmithShadow
 						list.Add($"{item5}: уменьшена C# {(value6 ? "да" : "нет")}, ядро {(value7.Item1 ? "да" : "нет")}" + ((value7.Item2 == null) ? "" : (" (" + value7.Item2 + ")")));
 					}
 				}
-				rec.Mg = $"изменено {hashSet.Count}, ужато {shrunk.Count((KeyValuePair<string, (bool Changed, long Before, long After)> s) => s.Value.Changed)} из {shrunk.Count}, уменьшено {scaled.Count((KeyValuePair<string, bool> s) => s.Value)} из {scaled.Count}";
-				rec.Core = $"изменено {dictionary.Count}, ужато {dictionary2.Count((KeyValuePair<string, (bool Changed, long After, bool Unsupported)> s) => s.Value.Changed)} из {dictionary2.Count}, уменьшено {dictionary3.Count((KeyValuePair<string, (bool Changed, string Why)> s) => s.Value.Changed)} из {dictionary3.Count}";
+				rec.Mg = $"изменено {hashSet.Count}, ужато {Enumerable.Count(shrunk, (KeyValuePair<string, (bool Changed, long Before, long After)> s) => s.Value.Changed)} из {shrunk.Count}, уменьшено {Enumerable.Count(scaled, (KeyValuePair<string, bool> s) => s.Value)} из {scaled.Count}";
+				rec.Core = $"изменено {dictionary.Count}, ужато {Enumerable.Count(dictionary2, (KeyValuePair<string, (bool Changed, long After, bool Unsupported)> s) => s.Value.Changed)} из {dictionary2.Count}, уменьшено {Enumerable.Count(dictionary3, (KeyValuePair<string, (bool Changed, string Why)> s) => s.Value.Changed)} из {dictionary3.Count}";
 				rec.Note = "содержимое: ужатых - res.shrink, уменьшенных - model.scale (поштучные тени)";
 				return list;
 			});

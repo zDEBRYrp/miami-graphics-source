@@ -12,7 +12,7 @@ public sealed record TtfInfo(string Family, bool IsCff, int Glyphs, int Latin, i
 
 	public bool HasDigits => Digits == 10;
 
-	public int FsType { get; init; }
+	public int FsType { get; set; }
 
 	public bool RestrictedLicense
 	{

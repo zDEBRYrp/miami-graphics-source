@@ -1069,8 +1069,8 @@ public static class FxPlanner
 				Keys = (p.Vs?.Keys ?? 0)
 			};
 		}
-		int num = p.SignBase.Keys.Count((string x) => !p.SignUpToDate.Contains(x)) + p.SignRestore.Count;
-		int num2 = p.HudBase.Keys.Count((string x) => !p.HudUpToDate.Contains(x)) + p.HudRestore.Count;
+		int num = Enumerable.Count(p.SignBase.Keys, (string x) => !p.SignUpToDate.Contains(x)) + p.SignRestore.Count;
+		int num2 = Enumerable.Count(p.HudBase.Keys, (string x) => !p.HudUpToDate.Contains(x)) + p.HudRestore.Count;
 		if (p.Doc.KillSign != null && num + num2 > 0)
 		{
 			plan.KillSign = new FxPlanKillSign
@@ -1117,7 +1117,7 @@ public static class FxPlanner
 			plan.Fire = new FxPlanFire
 			{
 				Targets = p.FireOrders.Select((FxFireOrder o) => o.Target).Distinct(StringComparer.Ordinal).Count(),
-				Effects = p.FireOrders.Count((FxFireOrder o) => liveFx.Contains(o.Effect)),
+				Effects = Enumerable.Count(p.FireOrders, (FxFireOrder o) => liveFx.Contains(o.Effect)),
 				Missing = (from o in p.FireOrders
 					where !liveFx.Contains(o.Effect)
 					select o.Effect).ToList()
@@ -1170,7 +1170,7 @@ public static class FxPlanner
 		{
 			Warn("oldStudio", W("oldStudio", Array.Empty<(string, object)>()));
 		}
-		int num3 = plan.Guns.Count((FxPlanGun fxPlanGun) => FxWeaponMetas.OwnerOf(fxPlanGun.From, live.Vanilla.Get(fxPlanGun.Id)?.TracerFx) == "redux");
+		int num3 = Enumerable.Count(plan.Guns, (FxPlanGun fxPlanGun) => FxWeaponMetas.OwnerOf(fxPlanGun.From, live.Vanilla.Get(fxPlanGun.Id)?.TracerFx) == "redux");
 		if (num3 > 0)
 		{
 			Warn("donorWeapons", W("donorWeapons", new (string, object)[1] { ("count", num3) }));

@@ -863,7 +863,7 @@ public static class MappingBaseBuilder
 		File.WriteAllText(Path.Combine(lodDir, "lods.json"), JsonSerializer.Serialize(lodIndex));
 		coreList.Add("lod/lods.json");
 		SaveList();
-		log($"lod {loc.Id}: дальних моделей {lodIndex.Lods.Count} (LOD {lodIndex.Lods.Count((MappingLodBaker.LodRef r) => r.Level == 1)}, SLOD1 {lodIndex.Lods.Count((MappingLodBaker.LodRef r) => r.Level == 2)}, SLOD2 {lodIndex.Lods.Count((MappingLodBaker.LodRef r) => r.Level == 3)}), файлов {taken.Count} ({(double)bytes / 1048576.0:F1} МБ)");
+		log($"lod {loc.Id}: дальних моделей {lodIndex.Lods.Count} (LOD {Enumerable.Count(lodIndex.Lods, (MappingLodBaker.LodRef r) => r.Level == 1)}, SLOD1 {Enumerable.Count(lodIndex.Lods, (MappingLodBaker.LodRef r) => r.Level == 2)}, SLOD2 {Enumerable.Count(lodIndex.Lods, (MappingLodBaker.LodRef r) => r.Level == 3)}), файлов {taken.Count} ({(double)bytes / 1048576.0:F1} МБ)");
 		return lodIndex.Lods.Count;
 		static int LevelOf(rage__eLodType t)
 		{

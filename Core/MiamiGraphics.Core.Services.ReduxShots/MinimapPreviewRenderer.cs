@@ -16,62 +16,62 @@ public static class MinimapPreviewRenderer
 {
 	public sealed class Source
 	{
-		public required string GfxXml { get; init; }
+		public required string GfxXml { get; set; }
 
-		public required string AsText { get; init; }
+		public required string AsText { get; set; }
 
-		public required XDocument FontLib { get; init; }
+		public required XDocument FontLib { get; set; }
 
-		public string? TtfDir { get; init; }
+		public string? TtfDir { get; set; }
 
-		public required IReadOnlyList<string> TexDirs { get; init; }
+		public required IReadOnlyList<string> TexDirs { get; set; }
 
-		public string? RadarPng { get; init; }
+		public string? RadarPng { get; set; }
 	}
 
 	public sealed class Options
 	{
-		public double Zoom { get; init; } = 6.0;
+		public double Zoom { get; set; } = 6.0;
 
-		public int Hp { get; init; } = 75;
+		public int Hp { get; set; } = 75;
 
-		public int Ar { get; init; }
+		public int Ar { get; set; }
 
-		public bool Anim { get; init; }
+		public bool Anim { get; set; }
 
-		public bool LoopAuto { get; init; }
+		public bool LoopAuto { get; set; }
 
-		public Rect? Canvas { get; init; }
+		public Rect? Canvas { get; set; }
 
-		public bool AutoCanvas { get; init; }
+		public bool AutoCanvas { get; set; }
 
-		public double ArrowScale { get; init; } = 0.7;
+		public double ArrowScale { get; set; } = 0.7;
 
-		public double ArrowY { get; init; } = 0.69;
+		public double ArrowY { get; set; } = 0.69;
 
-		public bool Big { get; init; }
+		public bool Big { get; set; }
 
-		public double BigK { get; init; } = 2.43;
+		public double BigK { get; set; } = 2.43;
 
-		public double? HitAlpha { get; init; }
+		public double? HitAlpha { get; set; }
 
-		public bool WindowStd { get; init; } = true;
+		public bool WindowStd { get; set; } = true;
 
-		public double BigPad { get; init; }
+		public double BigPad { get; set; }
 
-		public bool ClipStage { get; init; } = true;
+		public bool ClipStage { get; set; } = true;
 
-		public int Step { get; init; } = 15;
+		public int Step { get; set; } = 15;
 
-		public int MinHp { get; init; } = 30;
+		public int MinHp { get; set; } = 30;
 
-		public double Every { get; init; } = 1.0;
+		public double Every { get; set; } = 1.0;
 
-		public double Lead { get; init; } = 0.6;
+		public double Lead { get; set; } = 0.6;
 
-		public double Tail { get; init; } = 1.8;
+		public double Tail { get; set; } = 1.8;
 
-		public double Fps { get; init; } = 30.0;
+		public double Fps { get; set; } = 30.0;
 	}
 
 	public readonly record struct Rect(double X0, double Y0, double X1, double Y1);
@@ -93,33 +93,33 @@ public static class MinimapPreviewRenderer
 
 	public sealed class Result
 	{
-		public required string Out { get; init; }
+		public required string Out { get; set; }
 
-		public bool Multi { get; init; }
+		public bool Multi { get; set; }
 
-		public int Frames { get; init; }
+		public int Frames { get; set; }
 
-		public double Fps { get; init; }
+		public double Fps { get; set; }
 
-		public Rect Canvas { get; init; }
+		public Rect Canvas { get; set; }
 
-		public Rect Radar { get; init; }
+		public Rect Radar { get; set; }
 
-		public required List<HitEvent> Events { get; init; }
+		public required List<HitEvent> Events { get; set; }
 
-		public required Hits Hits { get; init; }
+		public required Hits Hits { get; set; }
 
-		public int Cycle { get; init; }
+		public int Cycle { get; set; }
 
-		public bool NoDigits { get; init; }
+		public bool NoDigits { get; set; }
 
-		public bool RedStub { get; init; }
+		public bool RedStub { get; set; }
 
-		public Rect Stage { get; init; }
+		public Rect Stage { get; set; }
 
-		public double StageOverflow { get; init; }
+		public double StageOverflow { get; set; }
 
-		public required List<string> Notes { get; init; }
+		public required List<string> Notes { get; set; }
 	}
 
 	private sealed record AsInfoT(double MpMod, double DepthX, double DepthY, bool Numbers);
@@ -1090,7 +1090,7 @@ public static class MinimapPreviewRenderer
 		}
 		static int RankLe(List<int> depths, int v)
 		{
-			return depths.Count((int x) => x <= v) - 1;
+			return Enumerable.Count(depths, (int x) => x <= v) - 1;
 		}
 	}
 

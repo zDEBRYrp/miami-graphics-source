@@ -238,7 +238,7 @@ internal static class FxMuzzlePlanning
 				});
 				Dictionary<string, Dictionary<string, string>> before = FxMuzzleMetas.Tokens(text);
 				Dictionary<string, Dictionary<string, string>> after = FxMuzzleMetas.Tokens(text2);
-				p.MuzzleRestored += list.Count((FxMuzzleJournalEntry j) => before.TryGetValue(j.Weapon, out Dictionary<string, string> value6) && after.TryGetValue(j.Weapon, out Dictionary<string, string> value7) && value6.TryGetValue(j.Field, out var value8) && value7.TryGetValue(j.Field, out var value9) && value8 != value9);
+				p.MuzzleRestored += Enumerable.Count(list, (FxMuzzleJournalEntry j) => before.TryGetValue(j.Weapon, out Dictionary<string, string> value6) && after.TryGetValue(j.Weapon, out Dictionary<string, string> value7) && value6.TryGetValue(j.Field, out var value8) && value7.TryGetValue(j.Field, out var value9) && value8 != value9);
 				text = text2;
 			}
 		}

@@ -2,19 +2,19 @@ namespace MiamiGraphics.Core.Services.Vegetation.Contract;
 
 public sealed record LeafOptions
 {
-	public CompiledEffect? Compiled { get; init; }
+	public CompiledEffect? Compiled { get; set; }
 
-	public double Species { get; init; } = 0.5;
+	public double Species { get; set; } = 0.5;
 
-	public double Foliage { get; init; } = 100.0;
+	public double Foliage { get; set; } = 100.0;
 
-	public bool Card { get; init; }
+	public bool Card { get; set; }
 
-	public bool LeafOnly { get; init; }
+	public bool LeafOnly { get; set; }
 
-	public int Level { get; init; }
+	public int Level { get; set; }
 
-	public int Salt { get; init; }
+	public int Salt { get; set; }
 
-	public bool Opaque { get; init; }
+	public bool Opaque { get; set; }
 }

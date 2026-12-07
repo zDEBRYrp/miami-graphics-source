@@ -165,8 +165,17 @@ public static class OptCoreShadow
 			}
 			ShadowRpfSnapshot.Node snap = Snapshot(root, contentName, contentRaw, restore);
 			string[] editPaths = t.Edits.SelectMany(((string Kind, string[] Paths) e) => e.Paths).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-			List<KeyValuePair<string, byte[]>> packs = ((t.Kind == "redux") ? redux : ((t.Kind == "my") ? my : null))?.ToList();
-			List<KeyValuePair<string, byte[]>> top = restore?.Top.ToList();
+			object obj;
+			if (t.Kind == "redux")
+			{
+				obj = redux;
+			}
+			else
+			{
+				obj = ((t.Kind == "my") ? my : null);
+			}
+			List<KeyValuePair<string, byte[]>> packs = ((obj != null) ? ((IEnumerable<KeyValuePair<string, byte[]>>)obj).ToList() : null);
+			List<KeyValuePair<string, byte[]>> top = (((object)restore != null) ? restore.Top.ToList() : null);
 			byte[] restorePack = restore?.Pack;
 			t.Core = Task.Run(async () =>
 			{

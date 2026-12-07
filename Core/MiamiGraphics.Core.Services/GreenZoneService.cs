@@ -43,12 +43,17 @@ public static class GreenZoneService
 	internal static byte[] SolidDxt1(byte r, byte g, byte b)
 	{
 		ushort num = (ushort)(((r * 31 + 127) / 255 << 11) | ((g * 63 + 127) / 255 << 5) | ((b * 31 + 127) / 255));
-		byte[] array = new byte[8] { 0, 0, 0, 0, 170, 170, 170, 170 };
-		array[0] = (byte)num;
-		array[1] = (byte)(num >> 8);
-		array[2] = (byte)num;
-		array[3] = (byte)(num >> 8);
-		return array;
+		return new byte[8]
+		{
+			(byte)num,
+			(byte)(num >> 8),
+			(byte)num,
+			(byte)(num >> 8),
+			170,
+			170,
+			170,
+			170
+		};
 	}
 
 	public static byte[] Recolor(byte[] pack, string? hex, double? opacity = null, double? glow = null)

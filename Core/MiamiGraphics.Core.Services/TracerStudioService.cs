@@ -58,17 +58,17 @@ public sealed class TracerStudioService
 
 	public sealed class Result
 	{
-		public bool Success { get; init; }
+		public bool Success { get; set; }
 
-		public string ErrorMessage { get; init; } = "";
+		public string ErrorMessage { get; set; } = "";
 
-		public int PatchedMetas { get; init; }
+		public int PatchedMetas { get; set; }
 
-		public int PatchedCores { get; init; }
+		public int PatchedCores { get; set; }
 
-		public IReadOnlyList<string> NotFound { get; init; } = Array.Empty<string>();
+		public IReadOnlyList<string> NotFound { get; set; } = Array.Empty<string>();
 
-		public IReadOnlyList<string> Warnings { get; init; } = Array.Empty<string>();
+		public IReadOnlyList<string> Warnings { get; set; } = Array.Empty<string>();
 	}
 
 	public const string CodecTag = "MGTS1";

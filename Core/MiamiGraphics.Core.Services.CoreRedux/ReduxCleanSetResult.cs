@@ -2,19 +2,19 @@ namespace MiamiGraphics.Core.Services.CoreRedux;
 
 public sealed class ReduxCleanSetResult
 {
-	public bool Used { get; init; }
+	public bool Used { get; set; }
 
-	public string? Reason { get; init; }
+	public string? Reason { get; set; }
 
-	public string? Detail { get; init; }
+	public string? Detail { get; set; }
 
-	public string? Rules { get; init; }
+	public string? Rules { get; set; }
 
-	public string? PatchSource { get; init; }
+	public string? PatchSource { get; set; }
 
-	public string? SetDir { get; init; }
+	public string? SetDir { get; set; }
 
-	public ReduxCleanPassport? Passport { get; init; }
+	public ReduxCleanPassport? Passport { get; set; }
 
 	internal static ReduxCleanSetResult Original(string reason, string? detail = null, string? rules = null)
 	{

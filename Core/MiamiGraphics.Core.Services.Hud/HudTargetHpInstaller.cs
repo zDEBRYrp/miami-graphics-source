@@ -14,13 +14,13 @@ public static class HudTargetHpInstaller
 {
 	public sealed class Io
 	{
-		public Func<string, string, byte[]?> Extract { get; init; } = PatchCustomizationSupport.TryExtractLiveFileBytes;
+		public Func<string, string, byte[]?> Extract { get; set; } = PatchCustomizationSupport.TryExtractLiveFileBytes;
 
-		public Func<string, IReadOnlyList<KeyValuePair<string, byte[]>>, bool> Write { get; init; } = (string rpf, IReadOnlyList<KeyValuePair<string, byte[]>> files) => PatchCustomizationSupport.ReplaceFilesInLiveArchive(rpf, files, out int _, out List<string> skippedPaths) && skippedPaths.Count == 0;
+		public Func<string, IReadOnlyList<KeyValuePair<string, byte[]>>, bool> Write { get; set; } = (string rpf, IReadOnlyList<KeyValuePair<string, byte[]>> files) => PatchCustomizationSupport.ReplaceFilesInLiveArchive(rpf, files, out int _, out List<string> skippedPaths) && skippedPaths.Count == 0;
 
-		public Func<string, List<string>> Find { get; init; } = (string rpf) => PatchCustomizationSupport.FindFilesByContentInLiveArchive(rpf, (string n) => n.Equals("mp_gamer_info.gfx", StringComparison.OrdinalIgnoreCase), HudTargetHpGfx.LooksLikeGamerInfo);
+		public Func<string, List<string>> Find { get; set; } = (string rpf) => PatchCustomizationSupport.FindFilesByContentInLiveArchive(rpf, (string n) => n.Equals("mp_gamer_info.gfx", StringComparison.OrdinalIgnoreCase), HudTargetHpGfx.LooksLikeGamerInfo);
 
-		public Func<byte[], HudTargetHpPart, Task<byte[]>>? Build { get; init; }
+		public Func<byte[], HudTargetHpPart, Task<byte[]>>? Build { get; set; }
 	}
 
 	internal static string? DirOverride;

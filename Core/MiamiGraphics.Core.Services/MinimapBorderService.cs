@@ -471,6 +471,7 @@ public static class MinimapBorderService
 					if (size <= 0.05) { count = 1; size = length; }
 					for (int i = 0; i < count; i++) { double pos = s0 + i * (size + g); res.Add(horiz ? RectC(bi, pos, c0, pos + size, c1) : RectC(bi, c0, pos, c1, pos + size)); }
 				}
+
 				if (minimapBorderSides.Top)
 				{
 					Split(horiz: true, num12, num13, num9, num5);
@@ -499,6 +500,7 @@ public static class MinimapBorderService
 					double step = length / (count - 1);
 					for (int i = 0; i < count; i++) { if ((i == 0 && dropFirst) || (i == count - 1 && dropLast)) continue; double pos = s0 + i * step; res.Add(horiz ? CircleC(bi, pos, c, rad) : CircleC(bi, c, pos, rad)); }
 				}
+
 				double s = (minimapBorderSides.Left ? num8 : num4) + rad;
 				double s2 = (minimapBorderSides.Right ? num10 : num6) - rad;
 				double s3 = (minimapBorderSides.Top ? num9 : num5) + rad;
@@ -1071,9 +1073,17 @@ public static class MinimapBorderService
 
 	private static int[] Alpha(double a)
 	{
-		int[] array = new int[8] { 256, 256, 256, 0, 0, 0, 0, 0 };
-		array[3] = (int)Math.Round(Math.Clamp(a, 0.0, 1.0) * 256.0);
-		return array;
+		return new int[8]
+		{
+			256,
+			256,
+			256,
+			(int)Math.Round(Math.Clamp(a, 0.0, 1.0) * 256.0),
+			0,
+			0,
+			0,
+			0
+		};
 	}
 
 	private static int[] Tint((double R, double G, double B) c, double a)
@@ -1250,9 +1260,7 @@ public static class MinimapBorderService
 			for (int num10 = 0; num10 < num8; num10++)
 			{
 				int num11 = (int)Math.Round(AlphaAt(b.Anim, (double)num10 / (double)num8) * 256.0);
-				int[] array2 = new int[8] { 256, 256, 256, 0, 0, 0, 0, 0 };
-				array2[3] = num11;
-				int[] cx = array2;
+				int[] cx = new int[8] { 256, 256, 256, num11, 0, 0, 0, 0 };
 				List<byte[]> list6 = new List<byte[]>();
 				if (num10 == 0)
 				{
@@ -1306,12 +1314,12 @@ public static class MinimapBorderService
 						num3 = nextId;
 						nextId = num3 + 1;
 						int num15 = num3;
-						byte[] array3 = Shape3(num15, list, new FillDef[1]
+						byte[] array2 = Shape3(num15, list, new FillDef[1]
 						{
 							new BitmapFill(num12, valueOrDefault)
 						}, null);
-						baked += array3.Length;
-						defs.Write(array3);
+						baked += array2.Length;
+						defs.Write(array2);
 						shapes2[num14] = num15;
 					}
 				}
@@ -1347,7 +1355,7 @@ public static class MinimapBorderService
 			for (int num20 = 0; num20 < num19; num20++)
 			{
 				List<byte[]> list10 = new List<byte[]>();
-				int[] array4 = num20 switch
+				int[] array3 = num20 switch
 				{
 					0 => Tint((R: 1.0, G: 0.13, B: 0.15), 0.9), 
 					6 => Tint((R: 1.0, G: 0.13, B: 0.15), 0.0), 
@@ -1357,11 +1365,11 @@ public static class MinimapBorderService
 				};
 				if (num20 == 0)
 				{
-					list10.Add(Po2(1, charId5, null, array4, null));
+					list10.Add(Po2(1, charId5, null, array3, null));
 				}
-				else if (array4 != null)
+				else if (array3 != null)
 				{
-					list10.Add(Po2(1, -1, null, array4, null));
+					list10.Add(Po2(1, -1, null, array3, null));
 				}
 				list9.Add(list10);
 			}
@@ -1405,12 +1413,12 @@ public static class MinimapBorderService
 				{
 					Mat valueOrDefault2 = mat2.GetValueOrDefault();
 					int num26 = nextId++;
-					byte[] array5 = Shape3(num26, contours, new FillDef[1]
+					byte[] array4 = Shape3(num26, contours, new FillDef[1]
 					{
 						new BitmapFill(bitmapId2, valueOrDefault2)
 					}, null);
-					baked += array5.Length;
-					defs.Write(array5);
+					baked += array4.Length;
+					defs.Write(array4);
 					frameShapes[i] = num26;
 				}
 			}

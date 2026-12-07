@@ -58,7 +58,7 @@ public static class InteriorPatchBuilder
 				Sha256 = Convert.ToHexString(SHA256.HashData(result.Data)).ToLowerInvariant(),
 				IsWholeReplaceNestedRpf = false
 			});
-			int value2 = readOnlyList2.Count((uint h) => names.ContainsKey(h));
+			int value2 = Enumerable.Count(readOnlyList2, (uint h) => names.ContainsKey(h));
 			list.Add($"{item}: объектов {result.Before} -> {result.After}, имён развёрнуто {value2}/{readOnlyList2.Count}");
 		}
 		if (list3.Count == 0)

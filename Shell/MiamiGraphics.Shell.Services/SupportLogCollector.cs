@@ -117,16 +117,7 @@ internal static class SupportLogCollector
 		catch (Exception ex2)
 		{
 			RpfScan rpfScan = Note(updateRpf, "не проверено: " + ex2.Message);
-			RpfScan rpfScan2;
-			if (tuple.Item1 != null)
-			{
-				rpfScan2 = rpfScan with { TreeLines = tuple.Item1, TreeSummary = tuple.Item2 };
-			}
-			else
-			{
-				rpfScan2 = rpfScan;
-			}
-			return rpfScan2;
+			return tuple.Item1 != null ? rpfScan with { TreeLines = tuple.Item1, TreeSummary = tuple.Item2 } : rpfScan;
 		}
 		finally
 		{

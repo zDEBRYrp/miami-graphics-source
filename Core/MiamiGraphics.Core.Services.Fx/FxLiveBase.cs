@@ -15,13 +15,13 @@ public sealed class FxLiveBase
 {
 	public sealed class LivePack
 	{
-		public JsonElement Pack { get; init; }
+		public JsonElement Pack { get; set; }
 
-		public Dictionary<string, string> Tex { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
+		public Dictionary<string, string> Tex { get; set; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
-		public string Label { get; init; } = "";
+		public string Label { get; set; } = "";
 
-		public JsonElement? Donors { get; init; }
+		public JsonElement? Donors { get; set; }
 	}
 
 	public const string CodeVersion = "fxlive-1";
@@ -32,19 +32,19 @@ public sealed class FxLiveBase
 
 	private static readonly object Lock = new object();
 
-	public string GtaRoot { get; private init; } = "";
+	public string GtaRoot { get; private set; } = "";
 
-	public string UpdateRpf { get; private init; } = "";
+	public string UpdateRpf { get; private set; } = "";
 
-	public string Edition { get; private init; } = "unknown";
+	public string Edition { get; private set; } = "unknown";
 
-	public string? GameBuild { get; private init; }
+	public string? GameBuild { get; private set; }
 
-	public FxWeaponMetas.UpdateIndex Index { get; private init; } = new FxWeaponMetas.UpdateIndex();
+	public FxWeaponMetas.UpdateIndex Index { get; private set; } = new FxWeaponMetas.UpdateIndex();
 
-	public FxVanillaTable Vanilla { get; private init; } = new FxVanillaTable();
+	public FxVanillaTable Vanilla { get; private set; } = new FxVanillaTable();
 
-	public FxMetaScan Metas { get; private init; } = new FxMetaScan();
+	public FxMetaScan Metas { get; private set; } = new FxMetaScan();
 
 	public List<FxLiveCore> Cores { get; } = new List<FxLiveCore>();
 

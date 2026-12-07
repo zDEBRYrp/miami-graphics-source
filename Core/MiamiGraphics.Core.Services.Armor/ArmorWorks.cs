@@ -1044,8 +1044,8 @@ public static class ArmorWorks
 		{
 			return null;
 		}
-		ReadOnlySpan<byte> other = new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 };
-		if (!png.AsSpan(0, 8).SequenceEqual(other) || png[12] != 73 || png[13] != 72 || png[14] != 68 || png[15] != 82)
+		ReadOnlySpan<byte> signature = new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 };
+		if (!png.AsSpan(0, 8).SequenceEqual(signature) || png[12] != 73 || png[13] != 72 || png[14] != 68 || png[15] != 82)
 		{
 			return null;
 		}

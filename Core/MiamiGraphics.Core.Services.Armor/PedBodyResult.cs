@@ -5,11 +5,11 @@ namespace MiamiGraphics.Core.Services.Armor;
 
 public sealed class PedBodyResult
 {
-	public char Gender { get; init; }
+	public char Gender { get; set; }
 
-	public string Dir { get; init; } = "";
+	public string Dir { get; set; } = "";
 
-	public IReadOnlyList<PedBodyPart> Parts { get; init; } = Array.Empty<PedBodyPart>();
+	public IReadOnlyList<PedBodyPart> Parts { get; set; } = Array.Empty<PedBodyPart>();
 
-	public bool CacheHit { get; init; }
+	public bool CacheHit { get; set; }
 }

@@ -26,59 +26,59 @@ public static class OtherTweaksService
 
 	public sealed class Tweak
 	{
-		public required string Id { get; init; }
+		public required string Id { get; set; }
 
-		public required TweakArchive Archive { get; init; }
+		public required TweakArchive Archive { get; set; }
 
-		public required IReadOnlyList<string> Paths { get; init; }
+		public required IReadOnlyList<string> Paths { get; set; }
 
-		public string PayloadVersion { get; init; } = "v1";
+		public string PayloadVersion { get; set; } = "v1";
 
-		public Func<string, byte[], bool?>? Effect { get; init; }
+		public Func<string, byte[], bool?>? Effect { get; set; }
 
-		public bool EffectInAll { get; init; } = true;
+		public bool EffectInAll { get; set; } = true;
 
-		public Func<string, byte[], byte[]?, byte[]>? Patch { get; init; }
+		public Func<string, byte[], byte[]?, byte[]>? Patch { get; set; }
 
-		public bool PatchNeedsPayload { get; init; }
+		public bool PatchNeedsPayload { get; set; }
 
-		public Func<string, byte[], byte[]?, byte[]?>? Unpatch { get; init; }
+		public Func<string, byte[], byte[]?, byte[]?>? Unpatch { get; set; }
 
-		public IReadOnlyDictionary<string, string[]>? KnownEffectSha { get; init; }
+		public IReadOnlyDictionary<string, string[]>? KnownEffectSha { get; set; }
 
-		public IReadOnlyDictionary<string, string[]>? VanillaSha { get; init; }
+		public IReadOnlyDictionary<string, string[]>? VanillaSha { get; set; }
 
-		public IReadOnlyDictionary<string, string[]>? ForeignCompanions { get; init; }
+		public IReadOnlyDictionary<string, string[]>? ForeignCompanions { get; set; }
 
-		public Func<Func<string, byte[]?>, IReadOnlyList<string>>? ExtraPaths { get; init; }
+		public Func<Func<string, byte[]?>, IReadOnlyList<string>>? ExtraPaths { get; set; }
 
-		public Func<string, byte[], bool>? VanillaLike { get; init; }
+		public Func<string, byte[], bool>? VanillaLike { get; set; }
 
-		public Func<string, byte[], byte[], bool>? VanillaExcept { get; init; }
+		public Func<string, byte[], byte[], bool>? VanillaExcept { get; set; }
 
-		public IReadOnlyList<string>? Levels { get; init; }
+		public IReadOnlyList<string>? Levels { get; set; }
 
-		public Func<string, byte[], string?, byte[]>? LevelPatch { get; init; }
+		public Func<string, byte[], string?, byte[]>? LevelPatch { get; set; }
 
-		public Func<string, byte[], byte[]?, string?, byte[]>? LevelPatchFrom { get; init; }
+		public Func<string, byte[], byte[]?, string?, byte[]>? LevelPatchFrom { get; set; }
 
-		public Func<string, byte[], string?>? LevelOf { get; init; }
+		public Func<string, byte[], string?>? LevelOf { get; set; }
 
-		public string? DefaultLevel { get; init; }
+		public string? DefaultLevel { get; set; }
 
-		public bool VanillaInCommon { get; init; }
+		public bool VanillaInCommon { get; set; }
 
-		public IReadOnlyList<string>? NotInVanilla { get; init; }
+		public IReadOnlyList<string>? NotInVanilla { get; set; }
 
-		public bool SkipMissing { get; init; }
+		public bool SkipMissing { get; set; }
 
-		public string? With { get; init; }
+		public string? With { get; set; }
 
-		public Func<string, byte[], byte[], bool?>? EffectVs { get; init; }
+		public Func<string, byte[], byte[], bool?>? EffectVs { get; set; }
 
-		public bool FromVanilla { get; init; }
+		public bool FromVanilla { get; set; }
 
-		public bool RebaseOnRewrite { get; init; }
+		public bool RebaseOnRewrite { get; set; }
 
 		public bool NeedsPayload
 		{
@@ -130,7 +130,7 @@ public static class OtherTweaksService
 
 	public sealed record Probe(string Id, string State, bool Present, string? Detail, bool Ours, bool VanillaKnown, IReadOnlyList<string> Changed, bool ReduxOwned, bool Readable = true)
 	{
-		public string? Level { get; init; }
+		public string? Level { get; set; }
 	}
 
 	private sealed class Prepared
@@ -971,7 +971,7 @@ public static class OtherTweaksService
 						goto IL_00e3;
 					}
 					dictionary[path2] = array;
-					goto end_IL_00b4;
+					continue;
 					IL_00e3:
 					if (seen != null && seen.TryGetValue(path2, out byte[] value) && value != null && IsKnownVanilla(t, path2, Sha(value)))
 					{
@@ -979,7 +979,6 @@ public static class OtherTweaksService
 						WriteAtomic(text2, value);
 						dictionary[path2] = value;
 					}
-					end_IL_00b4:;
 				}
 				catch
 				{

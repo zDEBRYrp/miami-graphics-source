@@ -2,13 +2,13 @@ namespace MiamiGraphics.Core.Services.GunSounds;
 
 public sealed class GunSoundSfxBankReport
 {
-	public string Container { get; init; } = "";
+	public string Container { get; set; } = "";
 
-	public int VanillaBytes { get; init; }
+	public int VanillaBytes { get; set; }
 
 	public int Bytes { get; set; }
 
-	public long Limit { get; init; }
+	public long Limit { get; set; }
 
 	public int RateCap { get; set; }
 

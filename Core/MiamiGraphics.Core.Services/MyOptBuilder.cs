@@ -22,7 +22,7 @@ public static class MyOptBuilder
 
 	public sealed class ItemStat
 	{
-		public string Key { get; init; } = "";
+		public string Key { get; set; } = "";
 
 		public bool FromBase { get; set; }
 

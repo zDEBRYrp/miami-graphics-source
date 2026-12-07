@@ -487,7 +487,11 @@ public static class MgCoreOps
 
 	private static List<Dictionary<string, object?>>? Files(IEnumerable<(string Name, string File)>? files)
 	{
-		return files?.Select(((string Name, string File) f) =>
+		if (files == null)
+		{
+			return null;
+		}
+		return files.Select(((string Name, string File) f) =>
 		{
 			Dictionary<string, object> dictionary = new Dictionary<string, object>();
 			(dictionary["name"], dictionary["file"]) = f;

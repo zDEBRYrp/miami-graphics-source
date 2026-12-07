@@ -51,12 +51,51 @@ public sealed class GtaSettingsApplier
 
 	private ApplyResult ApplyEdited(string presetXml, string presetId, IReadOnlyDictionary<string, string>? overrides)
 	{
-		ApplyResult applyResult = ApplyEdited(GetSettingsPath(), presetXml, presetId, overrides, GtaSettingsPresetMark.LoadState(), out GtaSettingsPresetMark.Mark mark);
+		string settingsPath = GetSettingsPath();
+		GtaSettingsPresetMark.Mark state = GtaSettingsPresetMark.LoadState();
+		ApplyResult applyResult = ApplyEdited(settingsPath, presetXml, presetId, overrides, state, out GtaSettingsPresetMark.Mark mark);
 		if (applyResult.Success)
 		{
 			GtaSettingsPresetMark.SaveState(mark);
+			ForMajesticProfile("пресет с правками", (string p) => ApplyEdited(p, presetXml, presetId, overrides, state, out GtaSettingsPresetMark.Mark _));
 		}
 		return applyResult;
+	}
+
+	public static string? GetMajesticProfileSettingsPath()
+	{
+		try
+		{
+			string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+			if (string.IsNullOrEmpty(folderPath))
+			{
+				return null;
+			}
+			string text = Path.Combine(folderPath, "majestic-launcher", "Multiplayer", "profile");
+			return Directory.Exists(text) ? Path.Combine(text, "settings.xml") : null;
+		}
+		catch
+		{
+			return null;
+		}
+	}
+
+	private static void ForMajesticProfile(string what, Func<string, ApplyResult> step)
+	{
+		string majesticProfileSettingsPath = GetMajesticProfileSettingsPath();
+		if (majesticProfileSettingsPath == null)
+		{
+			return;
+		}
+		try
+		{
+			ApplyResult applyResult = step(majesticProfileSettingsPath);
+			FeatureLog.Write("настройки", applyResult.Success ? ("профиль Majestic (" + what + "): " + majesticProfileSettingsPath) : ("профиль Majestic (" + what + ") не записан: " + applyResult.ErrorMessage));
+		}
+		catch (Exception ex)
+		{
+			FeatureLog.Write("настройки", $"профиль Majestic ({what}) не записан: {ex.GetType().Name}: {ex.Message}");
+		}
 	}
 
 	internal static ApplyResult ApplyEdited(string targetPath, string presetXml, string presetId, IReadOnlyDictionary<string, string>? overrides, GtaSettingsPresetMark.Mark? state, out GtaSettingsPresetMark.Mark? mark)
@@ -87,10 +126,13 @@ public sealed class GtaSettingsApplier
 
 	private ApplyResult Apply(string presetXml, string? presetId)
 	{
-		ApplyResult applyResult = Apply(GetSettingsPath(), presetXml, presetId, edited: false, (presetId == null) ? null : GtaSettingsPresetMark.LoadState(), out GtaSettingsPresetMark.Mark mark);
+		string settingsPath = GetSettingsPath();
+		GtaSettingsPresetMark.Mark state = ((presetId == null) ? null : GtaSettingsPresetMark.LoadState());
+		ApplyResult applyResult = Apply(settingsPath, presetXml, presetId, edited: false, state, out GtaSettingsPresetMark.Mark mark);
 		if (applyResult.Success)
 		{
 			GtaSettingsPresetMark.SaveState(mark);
+			ForMajesticProfile(presetId ?? "настройки", (string p) => Apply(p, presetXml, presetId, edited: false, state, out GtaSettingsPresetMark.Mark _));
 		}
 		return applyResult;
 	}
@@ -585,10 +627,12 @@ public sealed class GtaSettingsApplier
 		{
 			try
 			{
-				ApplyResult applyResult = RestoreOwn(GetSettingsPath(), GtaSettingsPresetMark.LoadState());
+				GtaSettingsPresetMark.Mark state = GtaSettingsPresetMark.LoadState();
+				ApplyResult applyResult = RestoreOwn(GetSettingsPath(), state);
 				if (applyResult.Success)
 				{
 					GtaSettingsPresetMark.SaveState(null);
+					ForMajesticProfile("свои настройки", (string p) => RestoreOwn(p, state));
 				}
 				return applyResult;
 			}
@@ -657,10 +701,12 @@ public sealed class GtaSettingsApplier
 		{
 			try
 			{
-				ApplyResult applyResult = ResetToStock(GetSettingsPath(), GtaSettingsPresetMark.LoadState());
+				GtaSettingsPresetMark.Mark state = GtaSettingsPresetMark.LoadState();
+				ApplyResult applyResult = ResetToStock(GetSettingsPath(), state);
 				if (applyResult.Success)
 				{
 					GtaSettingsPresetMark.SaveState(null);
+					ForMajesticProfile("стандартные", (string p) => ResetToStock(p, state));
 				}
 				return applyResult;
 			}

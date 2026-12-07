@@ -41,7 +41,7 @@ public sealed class RoadsInventory
 
 	public int Count(RoadPart part)
 	{
-		return Dicts.Sum((RoadsInventoryDict d) => d.Sheets.Count((RoadsInventorySheet s) => s.Part == part));
+		return Dicts.Sum((RoadsInventoryDict d) => Enumerable.Count(d.Sheets, (RoadsInventorySheet s) => s.Part == part));
 	}
 
 	private static string CachePath(string gameKey)

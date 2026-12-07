@@ -194,13 +194,7 @@ public sealed class GunpackInstaller
 		{
 			flag4 = true;
 		}
-		else if (stateClaimsInstalled && !flag3 && !string.IsNullOrEmpty(state.WeaponsRpfSha256))
-		{
-			if (string.Equals(TargetDlcEditor.ComputeEmbeddedRpfSha256(target, "miami_weapon.rpf"), state.WeaponsRpfSha256, StringComparison.OrdinalIgnoreCase))
-			{
-			}
-		}
-		else
+		else if (!stateClaimsInstalled || flag3 || string.IsNullOrEmpty(state.WeaponsRpfSha256))
 		{
 			_ = stateClaimsInstalled & flag3;
 		}

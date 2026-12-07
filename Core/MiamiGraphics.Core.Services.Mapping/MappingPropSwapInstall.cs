@@ -372,7 +372,7 @@ public static class MappingPropSwapInstall
 				}
 			}
 		}
-		plan.Missing = swaps.Count((Swap s) => !hit.Contains(s));
+		plan.Missing = Enumerable.Count(swaps, (Swap s) => !hit.Contains(s));
 		foreach (IGrouping<string, Swap> item5 in (from s in swaps
 			where !hit.Contains(s)
 			group s by s.Label).Take(20))

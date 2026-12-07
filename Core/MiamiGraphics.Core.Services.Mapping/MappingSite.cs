@@ -5,19 +5,19 @@ namespace MiamiGraphics.Core.Services.Mapping;
 
 public sealed class MappingSite
 {
-	public string Id { get; init; } = "";
+	public string Id { get; set; } = "";
 
-	public Vector3 Center { get; init; }
+	public Vector3 Center { get; set; }
 
-	public float Radius { get; init; }
+	public float Radius { get; set; }
 
-	public float OverlayRadius { get; init; }
+	public float OverlayRadius { get; set; }
 
-	public float EditRadius { get; init; }
+	public float EditRadius { get; set; }
 
-	public Vector3 Eye { get; init; }
+	public Vector3 Eye { get; set; }
 
-	public Vector3 Look { get; init; }
+	public Vector3 Look { get; set; }
 
-	public string[] Prefixes { get; init; } = Array.Empty<string>();
+	public string[] Prefixes { get; set; } = Array.Empty<string>();
 }
