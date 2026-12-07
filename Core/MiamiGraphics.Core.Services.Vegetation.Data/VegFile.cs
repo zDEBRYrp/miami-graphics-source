@@ -5,35 +5,35 @@ namespace MiamiGraphics.Core.Services.Vegetation.Data;
 
 public sealed class VegFile
 {
-	public required string Name { get; init; }
+	public required string Name { get; set; }
 
-	public required string At { get; init; }
+	public required string At { get; set; }
 
-	public string? District { get; init; }
+	public string? District { get; set; }
 
-	public string? Zone { get; init; }
+	public string? Zone { get; set; }
 
-	public VegKind Kinds { get; init; }
+	public VegKind Kinds { get; set; }
 
-	public string? Species { get; init; }
+	public string? Species { get; set; }
 
-	public IReadOnlyList<string> Leaves { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> Leaves { get; set; } = Array.Empty<string>();
 
-	public IReadOnlyList<string> Cards { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> Cards { get; set; } = Array.Empty<string>();
 
-	public IReadOnlyList<string> Hedge { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> Hedge { get; set; } = Array.Empty<string>();
 
-	public IReadOnlyList<string> HedgePalettes { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> HedgePalettes { get; set; } = Array.Empty<string>();
 
-	public IReadOnlyList<VegGreenTexture> Green { get; init; } = Array.Empty<VegGreenTexture>();
+	public IReadOnlyList<VegGreenTexture> Green { get; set; } = Array.Empty<VegGreenTexture>();
 
-	public IReadOnlyList<string> Lawns { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> Lawns { get; set; } = Array.Empty<string>();
 
-	public IReadOnlyList<string> Palettes { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> Palettes { get; set; } = Array.Empty<string>();
 
-	public IReadOnlyList<string> Plants { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> Plants { get; set; } = Array.Empty<string>();
 
-	public VegPlace? Place { get; init; }
+	public VegPlace? Place { get; set; }
 
 	public string Archive => VegetationInventory.SplitAt(At).Archive;
 

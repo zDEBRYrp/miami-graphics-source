@@ -167,7 +167,7 @@ public static class ProstrelPaint
 		ArgumentNullException.ThrowIfNull(packNg, "packNg");
 		ProstrelLook prostrelLook = Normalize(look);
 		List<(string, byte[])> list = ReadPack(packNg);
-		int num = list.Count(((string Name, byte[] Bytes) f) => IsShell(f.Name));
+		int num = Enumerable.Count(list, ((string Name, byte[] Bytes) f) => IsShell(f.Name));
 		if (num == 0)
 		{
 			throw new InvalidDataException(Loc.T("errors.prostrel.noShells"));

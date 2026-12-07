@@ -45,12 +45,12 @@ public static class RpfReader
 		{
 			throw new InvalidDataException(name + ": не RPF7.");
 		}
-		Span<byte> reference = span;
-		uint num = BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(4, reference.Length - 4));
-		reference = span;
-		uint num2 = BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(8, reference.Length - 8));
-		reference = span;
-		uint num3 = BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(12, reference.Length - 12));
+		ref Span<byte> reference = ref span;
+		uint num = BinaryPrimitives.ReadUInt32LittleEndian(span.Slice(4, span.Length - 4));
+		reference = ref span;
+		uint num2 = BinaryPrimitives.ReadUInt32LittleEndian(span.Slice(8, span.Length - 8));
+		reference = ref span;
+		uint num3 = BinaryPrimitives.ReadUInt32LittleEndian(span.Slice(12, span.Length - 12));
 		if (num == 0 || num > 2000000 || num2 > 67108864)
 		{
 			throw new InvalidDataException($"{name}: оглавление не то ({num} записей).");
@@ -82,16 +82,16 @@ public static class RpfReader
 		for (int i = 0; i < num; i++)
 		{
 			Span<byte> span2 = array.AsSpan(i * 16, 16);
-			reference = span2;
-			uint num4 = BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(4, reference.Length - 4));
+			
+			uint num4 = BinaryPrimitives.ReadUInt32LittleEndian(span2.Slice(4, reference.Length - 4));
 			if (num4 == 2147483392)
 			{
 				int num5 = i;
 				uint item = BinaryPrimitives.ReadUInt32LittleEndian(span2);
-				reference = span2;
-				uint item2 = BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(8, reference.Length - 8));
-				reference = span2;
-				array2[num5] = (item, 0, item2, BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(12, reference.Length - 12)), 0u, 0u);
+				
+				uint item2 = BinaryPrimitives.ReadUInt32LittleEndian(span2.Slice(8, reference.Length - 8));
+				
+				array2[num5] = (item, 0, item2, BinaryPrimitives.ReadUInt32LittleEndian(span2.Slice(12, reference.Length - 12)), 0u, 0u);
 			}
 			else if ((num4 & 0x80000000u) == 0)
 			{
@@ -100,10 +100,10 @@ public static class RpfReader
 				uint item3 = (uint)(num6 & 0xFFFF);
 				uint item4 = (uint)((num6 >> 16) & 0xFFFFFF);
 				uint item5 = (uint)((num6 >> 40) & 0xFFFFFF);
-				reference = span2;
-				uint item6 = BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(8, reference.Length - 8));
-				reference = span2;
-				array2[num7] = (item3, 1, item4, item5, item6, BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(12, reference.Length - 12)));
+				
+				uint item6 = BinaryPrimitives.ReadUInt32LittleEndian(span2.Slice(8, reference.Length - 8));
+				
+				array2[num7] = (item3, 1, item4, item5, item6, BinaryPrimitives.ReadUInt32LittleEndian(span2.Slice(12, reference.Length - 12)));
 			}
 			else
 			{
@@ -111,10 +111,10 @@ public static class RpfReader
 				uint item8 = (uint)((span2[5] | (span2[6] << 8) | (span2[7] << 16)) & 0x7FFFFF);
 				int num8 = i;
 				ushort item9 = BinaryPrimitives.ReadUInt16LittleEndian(span2);
-				reference = span2;
-				uint item10 = BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(8, reference.Length - 8));
-				reference = span2;
-				array2[num8] = (item9, 2, item7, item8, item10, BinaryPrimitives.ReadUInt32LittleEndian(reference.Slice(12, reference.Length - 12)));
+				
+				uint item10 = BinaryPrimitives.ReadUInt32LittleEndian(span2.Slice(8, reference.Length - 8));
+				
+				array2[num8] = (item9, 2, item7, item8, item10, BinaryPrimitives.ReadUInt32LittleEndian(span2.Slice(12, reference.Length - 12)));
 			}
 		}
 		if (array2[0].Item2 != 0)

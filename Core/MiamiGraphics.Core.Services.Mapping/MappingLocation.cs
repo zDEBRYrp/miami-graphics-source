@@ -10,7 +10,7 @@ public sealed class MappingLocation
 
 	public const float ExtraParkDepth = 400f;
 
-	public string Id { get; init; } = "";
+	public string Id { get; set; } = "";
 
 	public string R2Id
 	{
@@ -24,39 +24,39 @@ public sealed class MappingLocation
 		}
 	}
 
-	public string? SiteId { get; init; }
+	public string? SiteId { get; set; }
 
-	public string ShipKey { get; init; } = "";
+	public string ShipKey { get; set; } = "";
 
-	public string View { get; init; } = "world";
+	public string View { get; set; } = "world";
 
-	public string[] Core { get; init; } = Array.Empty<string>();
+	public string[] Core { get; set; } = Array.Empty<string>();
 
-	public Regex Signature { get; init; } = new Regex("^$");
+	public Regex Signature { get; set; } = new Regex("^$");
 
-	public MappingSite[] Sites { get; init; } = Array.Empty<MappingSite>();
+	public MappingSite[] Sites { get; set; } = Array.Empty<MappingSite>();
 
-	public string? Mlo { get; init; }
+	public string? Mlo { get; set; }
 
-	public (string Token, string View)[] ViewTokens { get; init; } = Array.Empty<(string, string)>();
+	public (string Token, string View)[] ViewTokens { get; set; } = Array.Empty<(string, string)>();
 
-	public string[] HiddenOutside { get; init; } = Array.Empty<string>();
+	public string[] HiddenOutside { get; set; } = Array.Empty<string>();
 
-	public bool Lods { get; init; }
+	public bool Lods { get; set; }
 
-	public bool TexturesOnly { get; init; }
+	public bool TexturesOnly { get; set; }
 
-	public bool PackOverVanilla { get; init; }
+	public bool PackOverVanilla { get; set; }
 
-	public bool GraftInMlo { get; init; }
+	public bool GraftInMlo { get; set; }
 
-	public MappingLodBaker.LodRef[] LodStandIns { get; init; } = Array.Empty<MappingLodBaker.LodRef>();
+	public MappingLodBaker.LodRef[] LodStandIns { get; set; } = Array.Empty<MappingLodBaker.LodRef>();
 
-	public string[] LodDaySigns { get; init; } = Array.Empty<string>();
+	public string[] LodDaySigns { get; set; } = Array.Empty<string>();
 
-	public bool LodStrict { get; init; }
+	public bool LodStrict { get; set; }
 
-	public string[] ExtraArchetypes { get; init; } = Array.Empty<string>();
+	public string[] ExtraArchetypes { get; set; } = Array.Empty<string>();
 
 	public bool IsSignature(string fileName)
 	{

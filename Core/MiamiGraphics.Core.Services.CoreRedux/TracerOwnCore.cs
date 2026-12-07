@@ -50,7 +50,7 @@ public static class TracerOwnCore
 				At = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
 				Journal = staging.Journal
 			};
-			int changed = staging.Cores.Count((TracerOwnService.StagedCore c) => c.Changed);
+			int changed = Enumerable.Count(staging.Cores, (TracerOwnService.StagedCore c) => c.Changed);
 			if (changed == 0)
 			{
 				return new TracerOwnCoreResult

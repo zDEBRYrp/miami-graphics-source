@@ -10,13 +10,13 @@ public static class GameCrashAnalyzer
 {
 	public sealed class Item
 	{
-		public DateTime AtUtc { get; init; }
+		public DateTime AtUtc { get; set; }
 
-		public WindowsCrash? Wer { get; init; }
+		public WindowsCrash? Wer { get; set; }
 
-		public ClientLogCrash? Majestic { get; init; }
+		public ClientLogCrash? Majestic { get; set; }
 
-		public ClientLogCrash? Rage { get; init; }
+		public ClientLogCrash? Rage { get; set; }
 	}
 
 	public static readonly TimeSpan Attach = TimeSpan.FromMinutes(2.0);
@@ -283,8 +283,8 @@ public static class GameCrashAnalyzer
 					list2.Add("changed-before");
 					num = 1;
 				}
-				int num2 = allCrashes.Count((DateTime t) => t < ch.AtUtc && t >= windowStartUtc);
-				int crashesAfter = allCrashes.Count((DateTime t) => t >= ch.AtUtc);
+				int num2 = Enumerable.Count(allCrashes, (DateTime t) => t < ch.AtUtc && t >= windowStartUtc);
+				int crashesAfter = Enumerable.Count(allCrashes, (DateTime t) => t >= ch.AtUtc);
 				if (flag2 && num2 == 0 && ch.AtUtc - windowStartUtc >= TimeSpan.FromDays(1.0))
 				{
 					list2.Add("crashes-began-after");

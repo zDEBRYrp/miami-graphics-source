@@ -125,7 +125,7 @@ public static class FxStructShadow
 			byte[] mg = mgCore?.ToArray();
 			List<string> built = rep?.Built.OrderBy((string x) => x, StringComparer.Ordinal).ToList();
 			List<string> missing = rep?.Missing.OrderBy((string x) => x, StringComparer.Ordinal).ToList();
-			Dictionary<string, string> greys = rep?.Greys.ToDictionary((KeyValuePair<string, string> kv) => kv.Key, (KeyValuePair<string, string> kv) => kv.Value, StringComparer.Ordinal);
+			Dictionary<string, string> greys = ((rep != null) ? rep.Greys.ToDictionary((KeyValuePair<string, string> kv) => kv.Key, (KeyValuePair<string, string> kv) => kv.Value, StringComparer.Ordinal) : null);
 			Dictionary<string, object?> tuneArg = new Dictionary<string, object>
 			{
 				["body"] = HitLayer(tune.Body),
@@ -200,11 +200,11 @@ public static class FxStructShadow
 				select o.DonorKey into k
 				where k != null
 				select k).Distinct().ToList();
-			Dictionary<string, byte[]> donorCopy = donors?.Where((KeyValuePair<string, byte[]> kv) => keys.Contains(kv.Key)).ToDictionary((KeyValuePair<string, byte[]> kv) => kv.Key, (KeyValuePair<string, byte[]> kv) => kv.Value.ToArray());
+			Dictionary<string, byte[]> donorCopy = ((donors != null) ? donors.Where((KeyValuePair<string, byte[]> kv) => keys.Contains(kv.Key)).ToDictionary((KeyValuePair<string, byte[]> kv) => kv.Key, (KeyValuePair<string, byte[]> kv) => kv.Value.ToArray()) : null);
 			List<string> built = rep?.Built.OrderBy((string x) => x, StringComparer.Ordinal).ToList();
 			List<string> missing = rep?.Missing.OrderBy((string x) => x, StringComparer.Ordinal).ToList();
-			Dictionary<string, string> greys = rep?.Greys.ToDictionary((KeyValuePair<string, string> kv) => kv.Key, (KeyValuePair<string, string> kv) => kv.Value, StringComparer.Ordinal);
-			Dictionary<string, string> donorTex = rep?.DonorTextures.ToDictionary((KeyValuePair<string, string> kv) => kv.Key, (KeyValuePair<string, string> kv) => kv.Value, StringComparer.Ordinal);
+			Dictionary<string, string> greys = ((rep != null) ? rep.Greys.ToDictionary((KeyValuePair<string, string> kv) => kv.Key, (KeyValuePair<string, string> kv) => kv.Value, StringComparer.Ordinal) : null);
+			Dictionary<string, string> donorTex = ((rep != null) ? rep.DonorTextures.ToDictionary((KeyValuePair<string, string> kv) => kv.Key, (KeyValuePair<string, string> kv) => kv.Value, StringComparer.Ordinal) : null);
 			Launch("fx.fire_core", where, mgMs, mgError, (string dir) =>
 			{
 				Dictionary<string, object> dictionary = new Dictionary<string, object>
@@ -436,7 +436,8 @@ public static class FxStructShadow
 			{
 				dictionary["explosion"] = Put(dir, "explosionfx.dat", Encoding.Latin1.GetBytes(explosionFx));
 			}
-			List<KeyValuePair<string, byte[]>> list = donors?.Where((KeyValuePair<string, byte[]> kv) => keys.Contains(kv.Key)).ToList();
+			IReadOnlyDictionary<string, byte[]>? readOnlyDictionary = donors;
+			List<KeyValuePair<string, byte[]>> list = ((readOnlyDictionary != null) ? readOnlyDictionary.Where((KeyValuePair<string, byte[]> kv) => keys.Contains(kv.Key)).ToList() : null);
 			if (list != null && list.Count > 0)
 			{
 				dictionary["donor_cores"] = list.Select((KeyValuePair<string, byte[]> kv, int i) => (Key: kv.Key, Put(dir, $"donor{i}.ypt", kv.Value))).ToDictionary(((string Key, string) x) => x.Key, ((string Key, string) x) => x.Item2);
@@ -771,9 +772,9 @@ public static class FxStructShadow
 		}
 		FxCoreDigest a = FxCoreDigest.Compute(FxYptXml.Export(mg, Path.Combine(dir, "x_mg"), "fx-shadow-mg", new TracerGraftService.Report()), Path.Combine(dir, "x_mg"), (string _) => false);
 		FxCoreDigest b = FxCoreDigest.Compute(FxYptXml.Export(core, Path.Combine(dir, "x_core"), "fx-shadow-core", new TracerGraftService.Report()), Path.Combine(dir, "x_core"), (string _) => false);
-		int num = a.Entries.Count((KeyValuePair<string, string> kv) => b.Entries.TryGetValue(kv.Key, out string value) && value != kv.Value);
-		int num2 = a.Entries.Keys.Count((string k) => !b.Entries.ContainsKey(k));
-		int num3 = b.Entries.Keys.Count((string k) => !a.Entries.ContainsKey(k));
+		int num = Enumerable.Count(a.Entries, (KeyValuePair<string, string> kv) => b.Entries.TryGetValue(kv.Key, out string value) && value != kv.Value);
+		int num2 = Enumerable.Count(a.Entries.Keys, (string k) => !b.Entries.ContainsKey(k));
+		int num3 = Enumerable.Count(b.Entries.Keys, (string k) => !a.Entries.ContainsKey(k));
 		if (num + num2 + num3 == 0)
 		{
 			return null;

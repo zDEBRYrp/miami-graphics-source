@@ -34,9 +34,9 @@ public static class MappingSharedDefs
 
 		public HashSet<uint> PlaceMlos { get; } = new HashSet<uint>();
 
-		public Func<string, byte[]?>? Vanilla { get; init; }
+		public Func<string, byte[]?>? Vanilla { get; set; }
 
-		public List<string>? Notes { get; init; }
+		public List<string>? Notes { get; set; }
 
 		public Context(MappingLocation loc, ArenaBase plain, IReadOnlyDictionary<string, byte[]> overlay, HashSet<uint> inPlace)
 		{

@@ -217,7 +217,8 @@ public static class SmoothMotionController
 				{
 					return new SmoothMotionStatus(Supported: true, Enabled: false, Detectable: false, "GTA V NVIDIA profile not found");
 				}
-				int num2 = SetSettingU32(s, p, 2966652096u, enabled ? 1u : 0u);
+				uint value = (enabled ? 1u : 0u);
+				int num2 = SetSettingU32(s, p, 2966652096u, value);
 				if (num2 != 0)
 				{
 					return new SmoothMotionStatus(Supported: true, Enabled: false, Detectable: false, $"NvAPI_DRS_SetSetting failed ({num2})");

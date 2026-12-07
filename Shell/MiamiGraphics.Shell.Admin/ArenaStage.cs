@@ -189,8 +189,11 @@ public sealed class ArenaStage
 			{
 				return new List<string>();
 			}
-			return (JsonNode.Parse(File.ReadAllText(path))?["arena_majestic"] as JsonArray)?.Select((JsonNode x) => (string?)x).Where((string x) => !string.IsNullOrEmpty(x)).Select((string x) => x)
-				.ToList() ?? new List<string>();
+			JsonArray obj = JsonNode.Parse(File.ReadAllText(path))?["arena_majestic"] as JsonArray;
+			return ((obj != null) ? (from x in obj
+				select (string?)x into x
+				where !string.IsNullOrEmpty(x)
+				select (x)).ToList() : null) ?? new List<string>();
 		}
 		catch
 		{

@@ -6,41 +6,41 @@ namespace MiamiGraphics.Core.StockReset;
 
 public sealed class StockScanReport
 {
-	public string GameRoot { get; init; } = "";
+	public string GameRoot { get; set; } = "";
 
-	public string Mode { get; init; } = "quick";
+	public string Mode { get; set; } = "quick";
 
-	public DateTime ScannedAtUtc { get; init; }
+	public DateTime ScannedAtUtc { get; set; }
 
-	public string ManifestStatus { get; init; } = "missing";
+	public string ManifestStatus { get; set; } = "missing";
 
-	public string? ManifestId { get; init; }
+	public string? ManifestId { get; set; }
 
-	public string? ManifestSource { get; init; }
+	public string? ManifestSource { get; set; }
 
-	public string? ManifestError { get; init; }
+	public string? ManifestError { get; set; }
 
-	public bool Trusted { get; init; }
+	public bool Trusted { get; set; }
 
-	public string Edition { get; init; } = "Legacy";
+	public string Edition { get; set; } = "Legacy";
 
-	public string Store { get; init; } = "Rockstar";
+	public string Store { get; set; } = "Rockstar";
 
-	public string? ExeVersion { get; init; }
+	public string? ExeVersion { get; set; }
 
-	public string? ExeSha256 { get; init; }
+	public string? ExeSha256 { get; set; }
 
-	public StockScanTotals Totals { get; init; } = new StockScanTotals(0, 0, 0, 0, 0, 0, 0, 0L, 0, 0, 0, 0);
+	public StockScanTotals Totals { get; set; } = new StockScanTotals(0, 0, 0, 0, 0, 0, 0, 0L, 0, 0, 0, 0);
 
-	public List<StockModified> Modified { get; init; } = new List<StockModified>();
+	public List<StockModified> Modified { get; set; } = new List<StockModified>();
 
-	public List<StockMissing> Missing { get; init; } = new List<StockMissing>();
+	public List<StockMissing> Missing { get; set; } = new List<StockMissing>();
 
-	public List<StockExtra> Extras { get; init; } = new List<StockExtra>();
-
-	[JsonIgnore]
-	public List<StockExtra> AllExtras { get; init; } = new List<StockExtra>();
+	public List<StockExtra> Extras { get; set; } = new List<StockExtra>();
 
 	[JsonIgnore]
-	public List<StockModified> AllModified { get; init; } = new List<StockModified>();
+	public List<StockExtra> AllExtras { get; set; } = new List<StockExtra>();
+
+	[JsonIgnore]
+	public List<StockModified> AllModified { get; set; } = new List<StockModified>();
 }

@@ -578,7 +578,11 @@ public static class MappingLodMerge
 			select g).ToList();
 		if (list.Count > 0)
 		{
-			return list.All((DrawableGeometry g) => (g.IndexBuffer?.Indices)?.All((ushort i) => i == 0) ?? false);
+			return list.All((DrawableGeometry g) =>
+			{
+				ushort[] array = g.IndexBuffer?.Indices;
+				return array?.All((ushort i) => i == 0) ?? false;
+			});
 		}
 		return false;
 	}

@@ -668,7 +668,13 @@ public static class PcDiagSnapshotService
 			{
 				ManagementObject current = enumerator.Current;
 				bool vbsRunning = ToInt(current["VirtualizationBasedSecurityStatus"]) == 2;
-				bool hvciRunning = ((current["SecurityServicesRunning"] as IEnumerable<object>) ?? (current["SecurityServicesRunning"] as Array)?.Cast<object>() ?? Enumerable.Empty<object>()).Any((object v) => ToInt(v) == 2);
+				object obj = current["SecurityServicesRunning"] as IEnumerable<object>;
+				if (obj == null)
+				{
+					Array obj2 = current["SecurityServicesRunning"] as Array;
+					obj = ((obj2 != null) ? obj2.Cast<object>() : null) ?? Enumerable.Empty<object>();
+				}
+				bool hvciRunning = ((IEnumerable<object>)obj).Any((object v) => ToInt(v) == 2);
 				return new SecurityInfo(vbsRunning, hvciRunning);
 			}
 		}

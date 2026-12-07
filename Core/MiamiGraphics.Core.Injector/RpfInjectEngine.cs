@@ -302,7 +302,7 @@ public class RpfInjectEngine
 
 	private void CreateNestedRpfFromImports(IArchiveDirectory destDir, string name, string nestedPrefix, Dictionary<string, PatchAction> actionMap, string patchDirectory)
 	{
-		int num = actionMap.Count((KeyValuePair<string, PatchAction> x) => x.Key.StartsWith(nestedPrefix, StringComparison.OrdinalIgnoreCase) && x.Value.Type == ActionType.Import);
+		int num = Enumerable.Count(actionMap, (KeyValuePair<string, PatchAction> x) => x.Key.StartsWith(nestedPrefix, StringComparison.OrdinalIgnoreCase) && x.Value.Type == ActionType.Import);
 		if (num == 0)
 		{
 			return;

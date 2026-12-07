@@ -121,7 +121,7 @@ internal static class SupportPlaceRecipes
 		}
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.Append("Файлы рецептов мест (arena_works\\img): ").Append(list5.Count).Append(", на диске ")
-			.Append(list5.Count(((string Id, FileInfo File) x) => x.File != null))
+			.Append(Enumerable.Count(list5, ((string Id, FileInfo File) x) => x.File != null))
 			.Append(", в архиве ")
 			.Append(hashSet.Count)
 			.Append(withAssets ? $" (бюджет {assetBudget >> 20} МБ, сетки .mesh первыми)" : " (без файлов: архив больше потолка)")

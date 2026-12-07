@@ -121,6 +121,8 @@ public interface IAppBridge
 
 	Task<bool> BetaEnabledAsync();
 
+	Task<List<string>> AnnouncementsActiveAsync();
+
 	Task<bool> ActivityLogAsync(string eventType, string detail);
 
 	Task<bool> ActivityLogAsync(string eventType, string detail, string? itemId);

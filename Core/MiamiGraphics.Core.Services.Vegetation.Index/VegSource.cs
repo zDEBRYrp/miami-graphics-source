@@ -7,29 +7,29 @@ public sealed class VegSource
 {
 	private string? _identity;
 
-	public required string Name { get; init; }
+	public required string Name { get; set; }
 
-	public required string ArchivePath { get; init; }
+	public required string ArchivePath { get; set; }
 
-	public required string InnerPath { get; init; }
+	public required string InnerPath { get; set; }
 
-	public required VegLayer Layer { get; init; }
+	public required VegLayer Layer { get; set; }
 
-	public string Origin { get; init; } = "";
+	public string Origin { get; set; } = "";
 
-	public long Rank { get; init; }
+	public long Rank { get; set; }
 
-	public long At { get; init; }
+	public long At { get; set; }
 
-	public long Size { get; init; }
+	public long Size { get; set; }
 
-	public bool Resource { get; init; }
+	public bool Resource { get; set; }
 
-	public uint SystemFlags { get; init; }
+	public uint SystemFlags { get; set; }
 
-	public uint GraphicsFlags { get; init; }
+	public uint GraphicsFlags { get; set; }
 
-	public string ArchiveStamp { get; init; } = "";
+	public string ArchiveStamp { get; set; } = "";
 
 	internal VegetationGameIndex? Owner { get; set; }
 

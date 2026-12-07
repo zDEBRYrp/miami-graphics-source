@@ -316,7 +316,7 @@ public static class BbCorePrimary
 		report.Glow = Int(e2, "glow");
 		report.Frames = Int(e2, "frames");
 		report.Files = billboardBuild.Files.Count;
-		report.Copies = billboardBuild.Files.Count((BbBuiltFile x) => x.Route == BillboardRoute.Txds);
+		report.Copies = Enumerable.Count(billboardBuild.Files, (BbBuiltFile x) => x.Route == BillboardRoute.Txds);
 		foreach (string item7 in report.Bases.Keys.ToList())
 		{
 			if (!dictionary2.ContainsKey(item7))

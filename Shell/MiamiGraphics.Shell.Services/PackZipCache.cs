@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -14,6 +15,8 @@ namespace MiamiGraphics.Shell.Services;
 public sealed class PackZipCache
 {
 	private readonly SemaphoreSlim _ioLock = new SemaphoreSlim(1, 1);
+
+	private static readonly ConcurrentDictionary<string, (long Size, long MtimeTicks)> _verified = new ConcurrentDictionary<string, (long, long)>(StringComparer.OrdinalIgnoreCase);
 
 	private static string CacheDir => ModCacheSettings.Dir("packzips");
 
@@ -31,6 +34,19 @@ public sealed class PackZipCache
 		return text;
 	}
 
+	private static (long Size, long MtimeTicks)? StampOf(string path)
+	{
+		try
+		{
+			FileInfo fileInfo = new FileInfo(path);
+			return fileInfo.Exists ? new (long, long)?((fileInfo.Length, fileInfo.LastWriteTimeUtc.Ticks)) : (((long, long)?)null);
+		}
+		catch
+		{
+			return null;
+		}
+	}
+
 	public async Task<string> EnsurePackZipAsync(string url, string expectedSha256, long? expectedSize, IProgress<(long received, long total)>? bytesProgress, CancellationToken ct)
 	{
 		if (string.IsNullOrWhiteSpace(url))
@@ -46,11 +62,27 @@ public sealed class PackZipCache
 		await _ioLock.WaitAsync(ct);
 		try
 		{
-			if (ModCacheSettings.ReuseEnabled && File.Exists(dst) && (!expectedSize.HasValue || new FileInfo(dst).Length == expectedSize.Value) && string.Equals(await Task.Run(() => ComputeFileSha256(dst), ct), sha, StringComparison.OrdinalIgnoreCase))
+			(long Size, long MtimeTicks)? stamp;
+			int num;
+			if (ModCacheSettings.ReuseEnabled && File.Exists(dst) && (!expectedSize.HasValue || new FileInfo(dst).Length == expectedSize.Value))
 			{
-				DataQuota.Touch(dst);
-				return dst;
+				stamp = StampOf(dst);
+				if (stamp.HasValue)
+				{
+					(long, long) valueOrDefault = stamp.GetValueOrDefault();
+					if (_verified.TryGetValue(dst, out (long, long) value))
+					{
+						(long, long) tuple = value;
+						(long, long) tuple2 = valueOrDefault;
+						num = ((tuple.Item1 == tuple2.Item1 && tuple.Item2 == tuple2.Item2) ? 1 : 0);
+						goto IL_024b;
+					}
+				}
+				num = 0;
+				goto IL_024b;
 			}
+			goto IL_03d4;
+			IL_03d4:
 			QuotaReservation quotaReservation = await Task.Run(() => DataQuota.TryReserve(expectedSize.GetValueOrDefault(), Loc.T("misc.gunpackDownload")), ct);
 			if (!quotaReservation.Ok)
 			{
@@ -100,6 +132,20 @@ public sealed class PackZipCache
 			}
 			File.Move(part, dst);
 			return dst;
+			IL_024b:
+			bool verified = (byte)num != 0;
+			string a = ((!verified) ? (await Task.Run(() => ComputeFileSha256(dst), ct)) : sha);
+			if (string.Equals(a, sha, StringComparison.OrdinalIgnoreCase))
+			{
+				if (!verified && stamp.HasValue)
+				{
+					(long, long) valueOrDefault2 = stamp.GetValueOrDefault();
+					_verified[dst] = valueOrDefault2;
+				}
+				DataQuota.Touch(dst);
+				return dst;
+			}
+			goto IL_03d4;
 		}
 		finally
 		{

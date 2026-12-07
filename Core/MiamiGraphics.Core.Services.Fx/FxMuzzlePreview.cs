@@ -12,56 +12,56 @@ public static class FxMuzzlePreview
 {
 	public sealed class Weapon
 	{
-		public string FlashFx { get; init; } = "";
+		public string FlashFx { get; set; } = "";
 
-		public string FlashFxAlt { get; init; } = "";
+		public string FlashFxAlt { get; set; } = "";
 
-		public double AltChance { get; init; }
+		public double AltChance { get; set; }
 
-		public string FlashFxFp { get; init; } = "";
+		public string FlashFxFp { get; set; } = "";
 
-		public string SmokeFx { get; init; } = "";
+		public string SmokeFx { get; set; } = "";
 
-		public string SmokeFxFp { get; init; } = "";
+		public string SmokeFxFp { get; set; } = "";
 
-		public string ShellFx { get; init; } = "";
+		public string ShellFx { get; set; } = "";
 
-		public string ShellFxFp { get; init; } = "";
+		public string ShellFxFp { get; set; } = "";
 
-		public double Scale { get; init; } = 1.0;
+		public double Scale { get; set; } = 1.0;
 
-		public bool LightOn { get; init; }
+		public bool LightOn { get; set; }
 
-		public double[] LightMin { get; init; } = new double[3];
+		public double[] LightMin { get; set; } = new double[3];
 
-		public double[] LightMax { get; init; } = new double[3];
+		public double[] LightMax { get; set; } = new double[3];
 
-		public double[] LightIntensity { get; init; } = new double[2];
+		public double[] LightIntensity { get; set; } = new double[2];
 
-		public double[] LightRange { get; init; } = new double[2];
+		public double[] LightRange { get; set; } = new double[2];
 
-		public double SmokeMin { get; init; }
+		public double SmokeMin { get; set; }
 
-		public double SmokeInc { get; init; }
+		public double SmokeInc { get; set; }
 
-		public double SmokeDec { get; init; }
+		public double SmokeDec { get; set; }
 
-		public bool Ours { get; init; }
+		public bool Ours { get; set; }
 	}
 
 	public sealed class Result
 	{
-		public JsonElement Fx { get; init; }
+		public JsonElement Fx { get; set; }
 
-		public Dictionary<string, string> Tex { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
+		public Dictionary<string, string> Tex { get; set; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
-		public List<string> Flashes { get; init; } = new List<string>();
+		public List<string> Flashes { get; set; } = new List<string>();
 
-		public List<string> Smokes { get; init; } = new List<string>();
+		public List<string> Smokes { get; set; } = new List<string>();
 
-		public List<string> Shells { get; init; } = new List<string>();
+		public List<string> Shells { get; set; } = new List<string>();
 
-		public Dictionary<string, Weapon> Weapons { get; init; } = new Dictionary<string, Weapon>(StringComparer.Ordinal);
+		public Dictionary<string, Weapon> Weapons { get; set; } = new Dictionary<string, Weapon>(StringComparer.Ordinal);
 	}
 
 	public static HashSet<string> CommonEffects(IEnumerable<byte[]> cores)

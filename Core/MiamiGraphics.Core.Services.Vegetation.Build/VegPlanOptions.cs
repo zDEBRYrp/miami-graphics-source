@@ -2,5 +2,5 @@ namespace MiamiGraphics.Core.Services.Vegetation.Build;
 
 public sealed record VegPlanOptions
 {
-	public bool Stubs { get; init; } = true;
+	public bool Stubs { get; set; } = true;
 }

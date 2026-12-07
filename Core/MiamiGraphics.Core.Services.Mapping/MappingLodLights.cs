@@ -203,7 +203,7 @@ public static class MappingLodLights
 
 	public static Dictionary<(string Model, int Index), Look> FinalLooks(IReadOnlyDictionary<string, byte[]> files)
 	{
-		return Final(files, (VanillaLight v, LightAttributes? la) => (la != null) ? LookOf(la) : LookOf(v)with
+		return Final(files, (VanillaLight v, LightAttributes? la) => (la != null) ? LookOf(la) : LookOf(v) with
 		{
 			I = 0
 		});
@@ -267,7 +267,7 @@ public static class MappingLodLights
 			foreach (LightAttributes l in array2)
 			{
 				global::System.Numerics.Vector3 vector = new global::System.Numerics.Vector3(l.Position.X, l.Position.Y, l.Position.Z);
-				Bone bone = array?.FirstOrDefault((Bone b) => b.Tag == l.BoneId);
+				Bone bone = ((array != null) ? array.FirstOrDefault((Bone b) => b.Tag == l.BoneId) : null);
 				if (bone != null)
 				{
 					Matrix absTransform = bone.AbsTransform;

@@ -9,17 +9,17 @@ namespace MiamiGraphics.Core.System;
 
 public sealed class GraphicsCapabilities
 {
-	public GpuVendor Vendor { get; init; }
+	public GpuVendor Vendor { get; set; }
 
-	public string GpuName { get; init; } = "Unknown GPU";
+	public string GpuName { get; set; } = "Unknown GPU";
 
-	public RtxGeneration RtxGen { get; init; }
+	public RtxGeneration RtxGen { get; set; }
 
-	public string DriverVersionRaw { get; init; } = "";
+	public string DriverVersionRaw { get; set; } = "";
 
-	public double NvidiaDriverVersion { get; init; }
+	public double NvidiaDriverVersion { get; set; }
 
-	public bool HagsEnabled { get; init; }
+	public bool HagsEnabled { get; set; }
 
 	public bool SmoothMotionSupported => RtxGen switch
 	{

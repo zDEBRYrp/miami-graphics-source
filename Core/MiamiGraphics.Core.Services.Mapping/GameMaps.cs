@@ -13,13 +13,13 @@ public sealed class GameMaps
 {
 	public sealed class Copy
 	{
-		public string Name { get; init; } = "";
+		public string Name { get; set; } = "";
 
-		public string Archive { get; init; } = "";
+		public string Archive { get; set; } = "";
 
-		public string Inner { get; init; } = "";
+		public string Inner { get; set; } = "";
 
-		public string? PatchPath { get; init; }
+		public string? PatchPath { get; set; }
 	}
 
 	private sealed record Raw(string Name, string Archive, string Inner, string? Dlc, string? Device);

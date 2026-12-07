@@ -83,7 +83,7 @@ internal sealed class MgCoreNative : IMgCoreBackend
 		string fullPath;
 		try
 		{
-			fullPath = global::System.IO.Path.GetFullPath(path);
+			fullPath = System.IO.Path.GetFullPath(path);
 		}
 		catch (Exception ex)
 		{

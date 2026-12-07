@@ -23,9 +23,9 @@ public static class BackpacksService
 
 	public sealed class BackpackStatus
 	{
-		public BackpackSource Source { get; init; }
+		public BackpackSource Source { get; set; }
 
-		public string? ForeignPath { get; init; }
+		public string? ForeignPath { get; set; }
 	}
 
 	public const string FileName = "miamibackpacks.rpf";

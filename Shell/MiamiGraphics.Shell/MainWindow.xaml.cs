@@ -125,6 +125,10 @@ public partial class MainWindow : Window, IComponentConnector
 
 	private bool _bgLastPidIsGame;
 
+	private nint _bgGameHwnd;
+
+	private const uint GW_HWNDPREV = 3u;
+
 	private const string WebView2BootstrapperUrl = "https://go.microsoft.com/fwlink/p/?LinkId=2124703";
 
 	private const int WM_NCHITTEST = 132;
@@ -145,11 +149,15 @@ public partial class MainWindow : Window, IComponentConnector
 
 	private AssetCache? _assetCache;
 
+	private Task? _assetIndexWarm;
+
 	private bool _splashHidden;
 
 	private bool _webViewNavigated;
 
 	private DateTime _splashShownAt = DateTime.UtcNow;
+
+	private DateTime _splashNavigatedAt = DateTime.UtcNow;
 
 	private const int MinSplashDurationMs = 1800;
 
@@ -393,17 +401,38 @@ public partial class MainWindow : Window, IComponentConnector
 			{
 			}
 		}
-		if (!_bgLastPidIsGame)
-		{
-			return false;
-		}
 		nint handle = new WindowInteropHelper(this).Handle;
-		nint num = MonitorFromWindow(handle, 2);
-		if (num == IntPtr.Zero || MonitorFromWindow(foregroundWindow, 2) != num)
+		if (_bgLastPidIsGame)
+		{
+			if (!GameCoversUs(foregroundWindow, handle))
+			{
+				_bgGameHwnd = IntPtr.Zero;
+				return false;
+			}
+			_bgGameHwnd = foregroundWindow;
+			why = "поверх окна игра";
+			return true;
+		}
+		if (_bgHidden && _bgGameHwnd != IntPtr.Zero)
+		{
+			if (IsWindow(_bgGameHwnd) && IsWindowVisible(_bgGameHwnd) && !IsIconic(_bgGameHwnd) && GameCoversUs(_bgGameHwnd, handle) && IsAboveInZOrder(_bgGameHwnd, handle))
+			{
+				why = "поверх окна игра";
+				return true;
+			}
+			_bgGameHwnd = IntPtr.Zero;
+		}
+		return false;
+	}
+
+	private static bool GameCoversUs(nint gameWnd, nint own)
+	{
+		nint num = MonitorFromWindow(own, 2);
+		if (num == IntPtr.Zero || MonitorFromWindow(gameWnd, 2) != num)
 		{
 			return false;
 		}
-		if (!GetWindowRect(foregroundWindow, out var rect) || !GetWindowRect(handle, out var rect2))
+		if (!GetWindowRect(gameWnd, out var rect) || !GetWindowRect(own, out var rect2))
 		{
 			return false;
 		}
@@ -411,12 +440,29 @@ public partial class MainWindow : Window, IComponentConnector
 		{
 			cbSize = Marshal.SizeOf<MONITORINFO>()
 		};
-		if ((!GetMonitorInfo(num, ref lpmi) || !Covers(rect, lpmi.rcMonitor)) && !Covers(rect, rect2))
+		if (!GetMonitorInfo(num, ref lpmi) || !Covers(rect, lpmi.rcMonitor))
 		{
-			return false;
+			return Covers(rect, rect2);
 		}
-		why = "поверх окна игра";
 		return true;
+	}
+
+	private static bool IsAboveInZOrder(nint above, nint below)
+	{
+		nint window = GetWindow(below, 3u);
+		for (int i = 0; i < 4096; i++)
+		{
+			if (window == IntPtr.Zero)
+			{
+				break;
+			}
+			if (window == above)
+			{
+				return true;
+			}
+			window = GetWindow(window, 3u);
+		}
+		return false;
 	}
 
 	private static bool Covers(RECTSTRUCT outer, RECTSTRUCT inner)
@@ -474,6 +520,18 @@ public partial class MainWindow : Window, IComponentConnector
 
 	[DllImport("user32.dll")]
 	private static extern bool GetWindowRect(nint hWnd, out RECTSTRUCT rect);
+
+	[DllImport("user32.dll")]
+	private static extern nint GetWindow(nint hWnd, uint cmd);
+
+	[DllImport("user32.dll")]
+	private static extern bool IsWindow(nint hWnd);
+
+	[DllImport("user32.dll")]
+	private static extern bool IsWindowVisible(nint hWnd);
+
+	[DllImport("user32.dll")]
+	private static extern bool IsIconic(nint hWnd);
 
 	private void RegisterBridgeResourcesInterceptor()
 	{
@@ -1213,7 +1271,7 @@ public partial class MainWindow : Window, IComponentConnector
 		}
 		_assetCache = new AssetCache();
 		AssetCache assetCache = _assetCache;
-		await Task.Run(() =>
+		_assetIndexWarm = Task.Run(() =>
 		{
 			assetCache.WarmInMemoryIndex();
 		});
@@ -1412,14 +1470,14 @@ public partial class MainWindow : Window, IComponentConnector
 		catch (Exception)
 		{
 		}
-		_splashShownAt = DateTime.UtcNow;
+		_splashNavigatedAt = DateTime.UtcNow;
 		_splashFallback = new DispatcherTimer
 		{
 			Interval = TimeSpan.FromSeconds(2.0)
 		};
 		_splashFallback.Tick += (object? _, EventArgs _) =>
 		{
-			double totalMilliseconds = (DateTime.UtcNow - _splashShownAt).TotalMilliseconds;
+			double totalMilliseconds = (DateTime.UtcNow - _splashNavigatedAt).TotalMilliseconds;
 			if ((_webViewNavigated && totalMilliseconds >= 3000.0) || totalMilliseconds >= 25000.0)
 			{
 				_splashFallback?.Stop();
@@ -1784,6 +1842,17 @@ public partial class MainWindow : Window, IComponentConnector
 		}
 		catch (Exception)
 		{
+		}
+		Task assetIndexWarm = _assetIndexWarm;
+		if (assetIndexWarm != null)
+		{
+			try
+			{
+				await assetIndexWarm;
+			}
+			catch (Exception)
+			{
+			}
 		}
 		new WebView2BypassInterceptor(WebView.CoreWebView2, _assetCache).Register();
 	}

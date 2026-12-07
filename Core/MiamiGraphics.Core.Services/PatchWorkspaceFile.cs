@@ -4,9 +4,9 @@ namespace MiamiGraphics.Core.Services;
 
 public sealed class PatchWorkspaceFile
 {
-	public string TargetPath { get; init; } = "";
+	public string TargetPath { get; set; } = "";
 
-	public string PhysicalPath { get; init; } = "";
+	public string PhysicalPath { get; set; } = "";
 
 	public ActionType ActionType { get; set; }
 

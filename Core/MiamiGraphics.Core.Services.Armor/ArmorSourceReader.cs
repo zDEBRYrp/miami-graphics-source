@@ -248,7 +248,15 @@ public static class ArmorSourceReader
 					Origin = vanillaVestFiles.YddSource,
 					Letters = vanillaVestFiles.Letters.Select(((string Letter, string YtdName, byte[] Ytd, string Source) l, int i) =>
 					{
-						return new ArmorSourceLetter { Index = i, Letter = l.Letter, YtdName = l.YtdName, Ytd = l.Ytd, Origin = l.Source };
+						ArmorSourceLetter armorSourceLetter = new ArmorSourceLetter
+						{
+							Index = i
+						};
+						armorSourceLetter.Letter = l.Letter;
+						armorSourceLetter.YtdName = l.YtdName;
+						armorSourceLetter.Ytd = l.Ytd;
+						armorSourceLetter.Origin = l.Source;
+						return armorSourceLetter;
 					}).ToList()
 				};
 			}
@@ -344,7 +352,7 @@ public static class ArmorSourceReader
 					Origin = e.Path
 				}).ToList()
 			};
-			if (list2.Count((Entry e) => ArmorWorksPaths.GenderOfFolder(e.Folder) == g) > 1)
+			if (Enumerable.Count(list2, (Entry e) => ArmorWorksPaths.GenderOfFolder(e.Folder) == g) > 1)
 			{
 				b.Notes.Add($"{((g == 'm') ? "Мужских" : "Женских")} жилетов несколько, взят {best.Folder}/{best.Num:000} (сетка {best.E.Name})");
 			}

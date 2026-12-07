@@ -138,6 +138,48 @@ public static class FileShaCache
 		}
 	}
 
+	public static string? TryGetCached(string path)
+	{
+		try
+		{
+			FileInfo fileInfo = new FileInfo(path);
+			if (!fileInfo.Exists)
+			{
+				return null;
+			}
+			long length = fileInfo.Length;
+			long ticks = fileInfo.LastWriteTimeUtc.Ticks;
+			string key = Path.GetFullPath(path).ToLowerInvariant();
+			lock (_gate)
+			{
+				LoadIfNeeded();
+				Entry value;
+				return (_entries.TryGetValue(key, out value) && value.Size == length && value.MtimeTicks == ticks) ? value.Sha : null;
+			}
+		}
+		catch
+		{
+			return null;
+		}
+	}
+
+	public static void Seed(string path, long size, long mtimeTicks, string sha)
+	{
+		string key = Path.GetFullPath(path).ToLowerInvariant();
+		lock (_gate)
+		{
+			LoadIfNeeded();
+			_entries[key] = new Entry
+			{
+				Size = size,
+				MtimeTicks = mtimeTicks,
+				Sha = sha,
+				TouchedAt = DateTime.UtcNow.Ticks
+			};
+			TrimAndSave();
+		}
+	}
+
 	public static IDisposable Defer(string path, string marker)
 	{
 		if (string.IsNullOrEmpty(marker))

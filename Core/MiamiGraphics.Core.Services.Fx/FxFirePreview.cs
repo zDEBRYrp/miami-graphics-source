@@ -12,11 +12,11 @@ public static class FxFirePreview
 {
 	public sealed class Result
 	{
-		public JsonElement Fx { get; init; }
+		public JsonElement Fx { get; set; }
 
-		public Dictionary<string, string> Tex { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
+		public Dictionary<string, string> Tex { get; set; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
-		public Dictionary<string, List<string>> Targets { get; init; } = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+		public Dictionary<string, List<string>> Targets { get; set; } = new Dictionary<string, List<string>>(StringComparer.Ordinal);
 	}
 
 	public const int MaxTexture = 1024;

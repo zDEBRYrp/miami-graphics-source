@@ -8,36 +8,36 @@ public sealed class MinimapCard
 {
 	public sealed class Layout
 	{
-		public required ShotImage Base { get; init; }
+		public required ShotImage Base { get; set; }
 
-		public int Sw { get; init; }
+		public int Sw { get; set; }
 
-		public int Sh { get; init; }
+		public int Sh { get; set; }
 
-		public int X { get; init; }
+		public int X { get; set; }
 
-		public int Y { get; init; }
+		public int Y { get; set; }
 	}
 
 	public sealed class PairLayout
 	{
-		public required ShotImage Base { get; init; }
+		public required ShotImage Base { get; set; }
 
-		public int Sw { get; init; }
+		public int Sw { get; set; }
 
-		public int Sh { get; init; }
+		public int Sh { get; set; }
 
-		public int Sx { get; init; }
+		public int Sx { get; set; }
 
-		public int Sy { get; init; }
+		public int Sy { get; set; }
 
-		public int Bw { get; init; }
+		public int Bw { get; set; }
 
-		public int Bh { get; init; }
+		public int Bh { get; set; }
 
-		public int Bx { get; init; }
+		public int Bx { get; set; }
 
-		public int By { get; init; }
+		public int By { get; set; }
 	}
 
 	public const int W = 1920;

@@ -1197,7 +1197,7 @@ internal static class OtherTweaksRules
 		{
 			return null;
 		}
-		return dictionary.Count((KeyValuePair<uint, short> kv) => kv.Value <= CollisionSoundVanilla[kv.Key] + -450) * 10 >= dictionary.Count * 9;
+		return Enumerable.Count(dictionary, (KeyValuePair<uint, short> kv) => kv.Value <= CollisionSoundVanilla[kv.Key] + -450) * 10 >= dictionary.Count * 9;
 	}
 
 	public static byte[] CollisionSoundsPatchFrom(string path, byte[] live, byte[]? reference, string? level)
@@ -1211,7 +1211,8 @@ internal static class OtherTweaksRules
 		}
 		RelFile relFile = LoadRel(live);
 		int num2 = 0;
-		foreach (RelSound item in relFile.RelDatas?.OfType<RelSound>() ?? Enumerable.Empty<RelSound>())
+		RelData[] relDatas = relFile.RelDatas;
+		foreach (RelSound item in ((relDatas != null) ? relDatas.OfType<RelSound>() : null) ?? Enumerable.Empty<RelSound>())
 		{
 			uint key = item.NameHash;
 			if (item.Header != null && CollisionSoundVanilla.ContainsKey(key))
@@ -1238,7 +1239,8 @@ internal static class OtherTweaksRules
 		Dictionary<uint, RelSoundHeader> dictionary = new Dictionary<uint, RelSoundHeader>();
 		try
 		{
-			foreach (RelSound item in LoadRel(reference).RelDatas?.OfType<RelSound>() ?? Enumerable.Empty<RelSound>())
+			RelData[] relDatas = LoadRel(reference).RelDatas;
+			foreach (RelSound item in ((relDatas != null) ? relDatas.OfType<RelSound>() : null) ?? Enumerable.Empty<RelSound>())
 			{
 				if (item.Header != null && CollisionSoundVanilla.ContainsKey(item.NameHash))
 				{
@@ -1251,7 +1253,8 @@ internal static class OtherTweaksRules
 			return null;
 		}
 		RelFile relFile = LoadRel(live);
-		foreach (RelSound item2 in relFile.RelDatas?.OfType<RelSound>() ?? Enumerable.Empty<RelSound>())
+		RelData[] relDatas2 = relFile.RelDatas;
+		foreach (RelSound item2 in ((relDatas2 != null) ? relDatas2.OfType<RelSound>() : null) ?? Enumerable.Empty<RelSound>())
 		{
 			if (item2.Header == null || !dictionary.TryGetValue(item2.NameHash, out var value))
 			{
@@ -2192,7 +2195,8 @@ internal static class OtherTweaksRules
 		List<Dat22Category> list;
 		try
 		{
-			list = LoadRel(bytes).RelDatas?.OfType<Dat22Category>().ToList() ?? new List<Dat22Category>();
+			RelData[] relDatas = LoadRel(bytes).RelDatas;
+			list = ((relDatas != null) ? relDatas.OfType<Dat22Category>().ToList() : null) ?? new List<Dat22Category>();
 		}
 		catch
 		{
@@ -2241,10 +2245,12 @@ internal static class OtherTweaksRules
 		{
 			return null;
 		}
-		Dictionary<MetaHash, short> dictionary = (from c in LoadRel(reference).RelDatas?.OfType<Dat22Category>() ?? Enumerable.Empty<Dat22Category>()
+		RelData[] relDatas = LoadRel(reference).RelDatas;
+		Dictionary<MetaHash, short> dictionary = (from c in ((relDatas != null) ? relDatas.OfType<Dat22Category>() : null) ?? Enumerable.Empty<Dat22Category>()
 			group c by c.NameHash).ToDictionary((IGrouping<MetaHash, Dat22Category> g) => g.Key, (IGrouping<MetaHash, Dat22Category> g) => g.First().Volume);
 		RelFile relFile = LoadRel(live);
-		foreach (Dat22Category item in relFile.RelDatas?.OfType<Dat22Category>() ?? Enumerable.Empty<Dat22Category>())
+		RelData[] relDatas2 = relFile.RelDatas;
+		foreach (Dat22Category item in ((relDatas2 != null) ? relDatas2.OfType<Dat22Category>() : null) ?? Enumerable.Empty<Dat22Category>())
 		{
 			uint num = item.NameHash;
 			if ((num == 3506430202u || num == 480273725 || num == 3149982308u) && dictionary.TryGetValue(num, out var value))
@@ -2259,7 +2265,8 @@ internal static class OtherTweaksRules
 	{
 		RelFile relFile = LoadRel(live);
 		int num = 0;
-		foreach (Dat22Category item in relFile.RelDatas?.OfType<Dat22Category>() ?? Enumerable.Empty<Dat22Category>())
+		RelData[] relDatas = relFile.RelDatas;
+		foreach (Dat22Category item in ((relDatas != null) ? relDatas.OfType<Dat22Category>() : null) ?? Enumerable.Empty<Dat22Category>())
 		{
 			uint num2 = item.NameHash;
 			if (num2 == 3506430202u || num2 == 480273725 || num2 == 3149982308u)
@@ -2277,7 +2284,8 @@ internal static class OtherTweaksRules
 
 	internal static List<Dat22Category> Categories(byte[] bytes)
 	{
-		return LoadRel(bytes).RelDatas?.OfType<Dat22Category>().ToList() ?? new List<Dat22Category>();
+		RelData[] relDatas = LoadRel(bytes).RelDatas;
+		return ((relDatas != null) ? relDatas.OfType<Dat22Category>().ToList() : null) ?? new List<Dat22Category>();
 	}
 
 	internal static int? ChainVolume(List<Dat22Category> cats, uint hash)
@@ -2556,7 +2564,8 @@ internal static class OtherTweaksRules
 		List<Dat151AmbientZone> list;
 		try
 		{
-			list = LoadRel(bytes).RelDatas?.OfType<Dat151AmbientZone>().ToList() ?? new List<Dat151AmbientZone>();
+			RelData[] relDatas = LoadRel(bytes).RelDatas;
+			list = ((relDatas != null) ? relDatas.OfType<Dat151AmbientZone>().ToList() : null) ?? new List<Dat151AmbientZone>();
 		}
 		catch
 		{
@@ -2771,7 +2780,8 @@ internal static class OtherTweaksRules
 	{
 		RelFile relFile = LoadRel(live);
 		bool flag = false;
-		foreach (Dat22Category item in relFile.RelDatas?.OfType<Dat22Category>() ?? Enumerable.Empty<Dat22Category>())
+		RelData[] relDatas = relFile.RelDatas;
+		foreach (Dat22Category item in ((relDatas != null) ? relDatas.OfType<Dat22Category>() : null) ?? Enumerable.Empty<Dat22Category>())
 		{
 			if (volumes.TryGetValue(item.NameHash, out var value))
 			{
@@ -2792,10 +2802,12 @@ internal static class OtherTweaksRules
 		{
 			return null;
 		}
-		Dictionary<MetaHash, short> dictionary = (from c in LoadRel(reference).RelDatas?.OfType<Dat22Category>() ?? Enumerable.Empty<Dat22Category>()
+		RelData[] relDatas = LoadRel(reference).RelDatas;
+		Dictionary<MetaHash, short> dictionary = (from c in ((relDatas != null) ? relDatas.OfType<Dat22Category>() : null) ?? Enumerable.Empty<Dat22Category>()
 			group c by c.NameHash).ToDictionary((IGrouping<MetaHash, Dat22Category> g) => g.Key, (IGrouping<MetaHash, Dat22Category> g) => g.First().Volume);
 		RelFile relFile = LoadRel(live);
-		foreach (Dat22Category item in relFile.RelDatas?.OfType<Dat22Category>() ?? Enumerable.Empty<Dat22Category>())
+		RelData[] relDatas2 = relFile.RelDatas;
+		foreach (Dat22Category item in ((relDatas2 != null) ? relDatas2.OfType<Dat22Category>() : null) ?? Enumerable.Empty<Dat22Category>())
 		{
 			if (Enumerable.Contains<uint>(hashes, item.NameHash) && dictionary.TryGetValue(item.NameHash, out var value))
 			{
@@ -2821,7 +2833,8 @@ internal static class OtherTweaksRules
 			try
 			{
 				uint[] hashes = Subtree(Categories(vanilla), roots).ToArray();
-				return RestoreVolumes(live, vanilla, hashes)?.AsSpan().SequenceEqual(LoadRel(vanilla).Save()) ?? false;
+				byte[] array = RestoreVolumes(live, vanilla, hashes);
+				return array != null && array.AsSpan().SequenceEqual(LoadRel(vanilla).Save());
 			}
 			catch
 			{
@@ -3245,10 +3258,24 @@ internal static class OtherTweaksRules
 	{
 		PsoFile psoFile = new PsoFile();
 		psoFile.Load(bytes);
-		PsoStructureInfo? obj = psoFile.SchemaSection?.Entries?.OfType<PsoStructureInfo>().FirstOrDefault((PsoStructureInfo x) => x.IndexInfo.NameHash == MetaName.CExplosionTagData) ?? throw new InvalidDataException("explosion: no CExplosionTagData in schema");
-		int structureLength = obj.StructureLength;
-		PsoStructureEntryInfo psoStructureEntryInfo = obj.Entries?.FirstOrDefault((PsoStructureEntryInfo e) => e.EntryNameHash == MetaName.camShakeName);
-		PsoStructureEntryInfo psoStructureEntryInfo2 = obj.Entries?.FirstOrDefault((PsoStructureEntryInfo e) => e.EntryNameHash == MetaName.camShake);
+		PsoSchemaSection schemaSection = psoFile.SchemaSection;
+		object obj;
+		if (schemaSection == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			PsoElementInfo[] entries = schemaSection.Entries;
+			obj = ((entries != null) ? entries.OfType<PsoStructureInfo>().FirstOrDefault((PsoStructureInfo x) => x.IndexInfo.NameHash == MetaName.CExplosionTagData) : null);
+		}
+		if (obj == null)
+		{
+			throw new InvalidDataException("explosion: no CExplosionTagData in schema");
+		}
+		int structureLength = ((PsoStructureInfo)obj).StructureLength;
+		PsoStructureEntryInfo psoStructureEntryInfo = ((PsoStructureInfo)obj).Entries?.FirstOrDefault((PsoStructureEntryInfo e) => e.EntryNameHash == MetaName.camShakeName);
+		PsoStructureEntryInfo psoStructureEntryInfo2 = ((PsoStructureInfo)obj).Entries?.FirstOrDefault((PsoStructureEntryInfo e) => e.EntryNameHash == MetaName.camShake);
 		if (structureLength <= 0 || psoStructureEntryInfo == null || psoStructureEntryInfo2 == null || psoStructureEntryInfo2.Type != PsoDataType.Float || psoStructureEntryInfo.Type != PsoDataType.String || psoStructureEntryInfo.DataOffset + 4 > structureLength || psoStructureEntryInfo2.DataOffset + 4 > structureLength)
 		{
 			throw new InvalidDataException("explosion: no shake fields in schema");
@@ -4112,7 +4139,8 @@ internal static class OtherTweaksRules
 		HashSet<uint> tree = SilenceCategories.ToHashSet();
 		HashSet<uint> collisions = CollisionSounds.Select(((uint Sound, short Volume) x) => x.Sound).ToHashSet();
 		Dictionary<uint, RelSound> dictionary = new Dictionary<uint, RelSound>();
-		foreach (RelSound item in sounds.RelDatas?.OfType<RelSound>() ?? Enumerable.Empty<RelSound>())
+		RelData[] relDatas = sounds.RelDatas;
+		foreach (RelSound item in ((relDatas != null) ? relDatas.OfType<RelSound>() : null) ?? Enumerable.Empty<RelSound>())
 		{
 			dictionary.TryAdd(item.NameHash, item);
 		}
@@ -4221,7 +4249,8 @@ internal static class OtherTweaksRules
 		RelFile relFile = LoadRel(live);
 		HashSet<uint> hashSet = SilenceTargets(relFile);
 		int num = 0;
-		foreach (RelSound item in relFile.RelDatas?.OfType<RelSound>() ?? Enumerable.Empty<RelSound>())
+		RelData[] relDatas = relFile.RelDatas;
+		foreach (RelSound item in ((relDatas != null) ? relDatas.OfType<RelSound>() : null) ?? Enumerable.Empty<RelSound>())
 		{
 			if (item.Header != null && hashSet.Contains(item.NameHash))
 			{
@@ -4328,7 +4357,7 @@ internal static class OtherTweaksRules
 	public static int StockModsLiveCount(byte[] bytes)
 	{
 		string input = TextEncoding(bytes).GetString(bytes);
-		return ModBlock.Matches(input).Count(IsLivePlaceMod);
+		return Enumerable.Count(ModBlock.Matches(input), IsLivePlaceMod);
 	}
 
 	public static byte[] StockModsPatch(string path, byte[] live, byte[]? payload)

@@ -791,7 +791,7 @@ public sealed class OptimizationModApplyService
 			int num = notes.FindIndex((Note n) => n.Kind == noteKind && string.Equals(n.GroupKey, text10, StringComparison.OrdinalIgnoreCase) && string.Equals(n.TargetPath, text11, StringComparison.OrdinalIgnoreCase));
 			if (num >= 0)
 			{
-				notes[num] = notes[num]with
+				notes[num] = notes[num] with
 				{
 					Count = notes[num].Count + 1
 				};

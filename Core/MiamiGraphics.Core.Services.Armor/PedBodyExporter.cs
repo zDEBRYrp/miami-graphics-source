@@ -120,7 +120,8 @@ public static class PedBodyExporter
 			}
 			PartSpec partSpec = array.First((PartSpec s) => s.Kind == "hair");
 			Texture texture = PedPreviewGlbWriter.TexturesOf(pedGameFiles.LoadYtd(text2, partSpec.Ytd)).FirstOrDefault((Texture t) => t.Name.Contains("_diff_", StringComparison.OrdinalIgnoreCase));
-			byte[] tint = ((texture != null) ? PedPreviewGlbWriter.MeanColour(texture) : null)?.Select((byte c) => (byte)((float)(int)c * 0.8f)).ToArray();
+			byte[]? obj = ((texture != null) ? PedPreviewGlbWriter.MeanColour(texture) : null);
+			byte[] tint = ((obj != null) ? obj.Select((byte c) => (byte)((float)(int)c * 0.8f)).ToArray() : null);
 			Directory.CreateDirectory(text);
 			if (File.Exists(text3))
 			{

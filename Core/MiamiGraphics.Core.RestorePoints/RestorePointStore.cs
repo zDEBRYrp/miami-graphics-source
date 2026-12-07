@@ -42,13 +42,13 @@ public sealed class RestorePointStore
 
 	private string SettingsPath => Path.Combine(Root, "settings.json");
 
-	public long MinFreeBytes { get; init; } = 2147483648L;
+	public long MinFreeBytes { get; set; } = 2147483648L;
 
-	public Func<string, long> FreeBytes { get; init; } = DefaultFreeBytes;
+	public Func<string, long> FreeBytes { get; set; } = DefaultFreeBytes;
 
-	public Func<DateTime> Now { get; init; } = () => DateTime.UtcNow;
+	public Func<DateTime> Now { get; set; } = () => DateTime.UtcNow;
 
-	public long? BudgetOverride { get; init; }
+	public long? BudgetOverride { get; set; }
 
 	public long BudgetBytes
 	{

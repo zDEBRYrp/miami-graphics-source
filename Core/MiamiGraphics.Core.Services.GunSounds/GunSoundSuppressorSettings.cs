@@ -4,11 +4,11 @@ namespace MiamiGraphics.Core.Services.GunSounds;
 
 public sealed record GunSoundSuppressorSettings
 {
-	public double Strength { get; init; } = 60.0;
+	public double Strength { get; set; } = 60.0;
 
-	public double Tone { get; init; }
+	public double Tone { get; set; }
 
-	public double TailMs { get; init; } = 350.0;
+	public double TailMs { get; set; } = 350.0;
 
 	public double CutoffHz
 	{

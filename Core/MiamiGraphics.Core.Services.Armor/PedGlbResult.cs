@@ -5,25 +5,25 @@ namespace MiamiGraphics.Core.Services.Armor;
 
 public sealed class PedGlbResult
 {
-	public byte[] Glb { get; init; } = Array.Empty<byte>();
+	public byte[] Glb { get; set; } = Array.Empty<byte>();
 
-	public int Primitives { get; init; }
+	public int Primitives { get; set; }
 
-	public int Triangles { get; init; }
+	public int Triangles { get; set; }
 
-	public int DroppedTriangles { get; init; }
+	public int DroppedTriangles { get; set; }
 
-	public float[] Min { get; init; } = new float[3];
+	public float[] Min { get; set; } = new float[3];
 
-	public float[] Max { get; init; } = new float[3];
+	public float[] Max { get; set; } = new float[3];
 
-	public IReadOnlyList<string> Materials { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> Materials { get; set; } = Array.Empty<string>();
 
-	public IReadOnlyList<string> Notes { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> Notes { get; set; } = Array.Empty<string>();
 
-	public int MissingDiffuse { get; init; }
+	public int MissingDiffuse { get; set; }
 
-	public bool Skinned { get; init; }
+	public bool Skinned { get; set; }
 
-	public int UnweightedVertices { get; init; }
+	public int UnweightedVertices { get; set; }
 }

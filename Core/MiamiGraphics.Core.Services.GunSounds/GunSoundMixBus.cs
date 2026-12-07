@@ -4,11 +4,11 @@ namespace MiamiGraphics.Core.Services.GunSounds;
 
 public sealed record GunSoundMixBus
 {
-	public double Glue { get; init; }
+	public double Glue { get; set; }
 
-	public double CeilingDb { get; init; } = -0.3;
+	public double CeilingDb { get; set; } = -0.3;
 
-	public double OutputDb { get; init; }
+	public double OutputDb { get; set; }
 
 	public bool IsNeutral
 	{

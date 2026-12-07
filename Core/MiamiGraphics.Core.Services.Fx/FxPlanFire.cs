@@ -4,9 +4,9 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxPlanFire
 {
-	public int Targets { get; init; }
+	public int Targets { get; set; }
 
-	public int Effects { get; init; }
+	public int Effects { get; set; }
 
-	public List<string> Missing { get; init; } = new List<string>();
+	public List<string> Missing { get; set; } = new List<string>();
 }

@@ -582,7 +582,7 @@ public static class CaptZonesPaint
 				Replace(item5, ytypFile.Save());
 			}
 		}
-		return (Pack: Pack(outFiles, seal), Report: new BuildReport(list2.Count, list3.Count(((CaptZoneInfo Zone, (string Colour, int Alpha, float Glow) Look) r) => r.Look.Colour != r.Zone.ModColour || r.Look.Alpha != r.Zone.ModAlpha), list3.Count(((CaptZoneInfo Zone, (string Colour, int Alpha, float Glow) Look) r) => r.Look.Alpha == 0), num, AsMod: false));
+		return (Pack: Pack(outFiles, seal), Report: new BuildReport(list2.Count, Enumerable.Count(list3, ((CaptZoneInfo Zone, (string Colour, int Alpha, float Glow) Look) r) => r.Look.Colour != r.Zone.ModColour || r.Look.Alpha != r.Zone.ModAlpha), Enumerable.Count(list3, ((CaptZoneInfo Zone, (string Colour, int Alpha, float Glow) Look) r) => r.Look.Alpha == 0), num, AsMod: false));
 		void Replace(string text, byte[] bytes)
 		{
 			int num4 = outFiles.FindIndex(((string Name, byte[] Bytes) f) => f.Name.Equals(text, StringComparison.OrdinalIgnoreCase));

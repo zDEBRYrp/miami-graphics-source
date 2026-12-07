@@ -94,7 +94,8 @@ public static class AmbientMixRules
 		}
 		RelFile relFile = LoadRel(live);
 		int num = 0;
-		foreach (RelSound item in relFile.RelDatas?.OfType<RelSound>() ?? Enumerable.Empty<RelSound>())
+		RelData[] relDatas = relFile.RelDatas;
+		foreach (RelSound item in ((relDatas != null) ? relDatas.OfType<RelSound>() : null) ?? Enumerable.Empty<RelSound>())
 		{
 			if (item.Header == null || !want.TryGetValue(item.NameHash, out var value))
 			{

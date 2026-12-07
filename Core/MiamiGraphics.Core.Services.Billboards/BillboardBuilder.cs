@@ -165,7 +165,7 @@ public static class BillboardBuilder
 			billboardBuild.Files.Add(item4);
 		}
 		report.Files = billboardBuild.Files.Count;
-		report.Copies = billboardBuild.Files.Count((BbBuiltFile x) => x.Route == BillboardRoute.Txds);
+		report.Copies = Enumerable.Count(billboardBuild.Files, (BbBuiltFile x) => x.Route == BillboardRoute.Txds);
 		foreach (string item5 in report.Bases.Keys.ToList())
 		{
 			if (!dictionary3.ContainsKey(item5))

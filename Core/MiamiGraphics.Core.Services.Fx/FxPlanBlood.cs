@@ -2,7 +2,7 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxPlanBlood
 {
-	public string Mode { get; init; } = "";
+	public string Mode { get; set; } = "";
 
-	public string? Donor { get; init; }
+	public string? Donor { get; set; }
 }

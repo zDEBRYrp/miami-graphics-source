@@ -162,7 +162,7 @@ public static class FxKillWriter
 			}
 			if (list.Any(((string Name, int Index, Match M) o) => o.Name.Equals("hud_def_desat_cold_kill", StringComparison.OrdinalIgnoreCase)))
 			{
-				fxKillResult.Copies += list.Count(((string Name, int Index, Match M) o) => o.Name.Equals("hud_def_desat_cold_kill", StringComparison.OrdinalIgnoreCase));
+				fxKillResult.Copies += Enumerable.Count(list, ((string Name, int Index, Match M) o) => o.Name.Equals("hud_def_desat_cold_kill", StringComparison.OrdinalIgnoreCase));
 			}
 			if (merged != text4)
 			{
@@ -210,7 +210,7 @@ public static class FxKillWriter
 					});
 				}
 			}
-			fxKillResult.Copies = list3.Count(((string Name, int Index, Match M) o) => o.Name.Equals("hud_def_desat_cold_kill", StringComparison.OrdinalIgnoreCase));
+			fxKillResult.Copies = Enumerable.Count(list3, ((string Name, int Index, Match M) o) => o.Name.Equals("hud_def_desat_cold_kill", StringComparison.OrdinalIgnoreCase));
 			fxKillResult.Texts["common/data/timecycle/timecycle_mods_4.xml"] = text6;
 		}
 		return fxKillResult;

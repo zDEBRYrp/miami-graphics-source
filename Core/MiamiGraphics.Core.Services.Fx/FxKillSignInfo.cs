@@ -2,17 +2,17 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxKillSignInfo
 {
-	public string Id { get; init; } = "";
+	public string Id { get; set; } = "";
 
-	public int Width { get; init; }
+	public int Width { get; set; }
 
-	public int Height { get; init; }
+	public int Height { get; set; }
 
-	public int Frames { get; init; }
+	public int Frames { get; set; }
 
-	public int DurationMs { get; init; }
+	public int DurationMs { get; set; }
 
-	public string Preview { get; init; } = "";
+	public string Preview { get; set; } = "";
 
-	public int WeightKb { get; init; }
+	public int WeightKb { get; set; }
 }

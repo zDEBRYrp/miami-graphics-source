@@ -129,7 +129,7 @@ public static class AmbientReplaceAnswers
 
 	private static int FreshOther(AmbientReplaceResult r, ISet<string> mine)
 	{
-		return r.UnknownNow.Count((string b) => !mine.Contains(b));
+		return Enumerable.Count(r.UnknownNow, (string b) => !mine.Contains(b));
 	}
 
 	private static (string? Lead, string? Other) BanksParts(AmbientReplaceResult r, bool applyHelps)
@@ -179,7 +179,7 @@ public static class AmbientReplaceAnswers
 
 	public static (string? Message, bool Ok) Silence(AmbientReplaceResult r, IReadOnlySet<string> silenceBanks, bool on = true)
 	{
-		int num = r.UnknownBanks.Count(silenceBanks.Contains);
+		int num = Enumerable.Count(r.UnknownBanks, silenceBanks.Contains);
 		string text = OtherUnknown(r, silenceBanks.Contains);
 		if (num > 0)
 		{
@@ -193,7 +193,7 @@ public static class AmbientReplaceAnswers
 		{
 			return (Message: Sentences((r.Written + r.Restored == 0) ? Loc.T("warn.otherTweaks.silenceNotSynced") : null, JournalWhy(r), Loc.T("errors.ambientReplace.banksSkipped", ("count", r.Skipped)), text), Ok: false);
 		}
-		int num2 = r.RetryBanks.Count(silenceBanks.Contains);
+		int num2 = Enumerable.Count(r.RetryBanks, silenceBanks.Contains);
 		if (num2 > 0 || r.NoBackup.Any(silenceBanks.Contains))
 		{
 			HashSet<string> hashSet = AmbientReplaceService.BanksOf(r.Committed);
@@ -298,7 +298,7 @@ public static class AmbientReplaceAnswers
 				readOnlyList = readOnlyList2;
 			}
 			IReadOnlyList<string> said = readOnlyList;
-			int num = install.UnknownOwn.Count((string b) => !said.Contains(b, StringComparer.OrdinalIgnoreCase));
+			int num = Enumerable.Count(install.UnknownOwn, (string b) => !said.Contains(b, StringComparer.OrdinalIgnoreCase));
 			if (num > 0)
 			{
 				item = Loc.T("errors.ambientReplace.banksUnknown", ("count", num));

@@ -211,7 +211,7 @@ public static class GunSoundTargetsGenerator
 					select o.Key).OrderBy((string x) => x, StringComparer.Ordinal).ToList();
 			}
 		}
-		log?.Invoke($"стволов с player-записью: {gunSoundTargets.Weapons.Count}, из них в стартовой группе: {gunSoundTargets.Weapons.Count((KeyValuePair<string, GunSoundWeaponTarget> w) => w.Value.RegistrationGroup == "startup")}");
+		log?.Invoke($"стволов с player-записью: {gunSoundTargets.Weapons.Count}, из них в стартовой группе: {Enumerable.Count(gunSoundTargets.Weapons, (KeyValuePair<string, GunSoundWeaponTarget> w) => w.Value.RegistrationGroup == "startup")}");
 		return gunSoundTargets;
 	}
 

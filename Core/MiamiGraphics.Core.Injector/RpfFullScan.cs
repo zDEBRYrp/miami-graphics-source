@@ -31,17 +31,17 @@ public static class RpfFullScan
 			}
 		}
 
-		public IReadOnlyList<TreeEntry> Tree { get; init; } = Array.Empty<TreeEntry>();
+		public IReadOnlyList<TreeEntry> Tree { get; set; } = Array.Empty<TreeEntry>();
 
-		public IReadOnlyList<TreeEntry> Removed { get; init; } = Array.Empty<TreeEntry>();
+		public IReadOnlyList<TreeEntry> Removed { get; set; } = Array.Empty<TreeEntry>();
 
-		public bool TreeComplete { get; init; }
+		public bool TreeComplete { get; set; }
 
-		public bool TreeDiffed { get; init; }
+		public bool TreeDiffed { get; set; }
 
-		public IReadOnlyList<string> LockedNested { get; init; } = Array.Empty<string>();
+		public IReadOnlyList<string> LockedNested { get; set; } = Array.Empty<string>();
 
-		public IReadOnlyList<string> ShortWholeResources { get; init; } = Array.Empty<string>();
+		public IReadOnlyList<string> ShortWholeResources { get; set; } = Array.Empty<string>();
 	}
 
 	public sealed record TreeEntry(string Path, string Kind, long Stored, long Payload, bool Encrypted, bool Compressed, char Mark, string? Error, bool Locked = false);
@@ -393,7 +393,7 @@ public static class RpfFullScan
 					List<(Item it, int i, int p)> list5 = (from x in index2.Items.Select((Item it, int i) => (it: it, i: i, p: Priority(it, cleanMap)))
 						orderby x.p, x.i
 						select x).ToList();
-					num = list5.Count(((Item it, int i, int p) x) => x.p < 2);
+					num = Enumerable.Count(list5, ((Item it, int i, int p) x) => x.p < 2);
 					otherTotal = list5.Count - num;
 					int num7 = 0;
 					foreach (var item in list5)
@@ -551,7 +551,7 @@ public static class RpfFullScan
 		}
 		if (r.TreeDiffed)
 		{
-			return text + $"; отличий от чистого: новых {r.Tree.Count((TreeEntry t) => t.Mark == '+')}, других {r.Tree.Count((TreeEntry t) => t.Mark == '*')}, переписанных {r.Tree.Count((TreeEntry t) => t.Mark == '~')}, удалённых {r.Removed.Count}";
+			return text + $"; отличий от чистого: новых {Enumerable.Count(r.Tree, (TreeEntry t) => t.Mark == '+')}, других {Enumerable.Count(r.Tree, (TreeEntry t) => t.Mark == '*')}, переписанных {Enumerable.Count(r.Tree, (TreeEntry t) => t.Mark == '~')}, удалённых {r.Removed.Count}";
 		}
 		return text + "; без сверки с чистым";
 	}
@@ -650,7 +650,7 @@ public static class RpfFullScan
 			return "архив не открылся: " + r.OpenError;
 		}
 		string text = ((r.BrokenTotal == 0) ? "битых записей нет" : $"БИТЫХ ЗАПИСЕЙ: {r.BrokenTotal}");
-		int num = r.Broken.Count((BrokenEntry b) => !b.Vanilla && b.SameRecordAsClean);
+		int num = Enumerable.Count(r.Broken, (BrokenEntry b) => !b.Vanilla && b.SameRecordAsClean);
 		if (num > 0)
 		{
 			text += $" (из них записей игры на своём месте с чужими байтами: {num} - недописанный файл)";
@@ -723,7 +723,7 @@ public static class RpfFullScan
 				select b.FileOffset).ToList();
 			list.Add($"Битые лежат в файле от {source.Min() / 1048576:N0} МБ до {source.Max() / 1048576:N0} МБ (смещение каждой - ниже).");
 		}
-		int num = list2.Count((BrokenEntry b) => b.SameRecordAsClean);
+		int num = Enumerable.Count(list2, (BrokenEntry b) => b.SameRecordAsClean);
 		if (num > 0)
 		{
 			list.Add($"Из них {num} - записи игры на своём месте (оглавление как в чистом), а байты не её: файл дописан не до конца. " + "Так оставляет оборванный ремонт Rockstar Launcher (Majestic гасит его по таймауту), установки лаунчера так не пишут (bug-001211).");

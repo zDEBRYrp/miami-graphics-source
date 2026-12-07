@@ -13,17 +13,17 @@ public static class MappingStudioModels
 {
 	public sealed class Prop
 	{
-		public string Arch { get; init; } = "";
+		public string Arch { get; set; } = "";
 
-		public global::System.Numerics.Vector3 Position { get; init; }
+		public global::System.Numerics.Vector3 Position { get; set; }
 
-		public global::System.Numerics.Quaternion Orientation { get; init; } = global::System.Numerics.Quaternion.Identity;
+		public global::System.Numerics.Quaternion Orientation { get; set; } = global::System.Numerics.Quaternion.Identity;
 
-		public global::System.Numerics.Vector3 Scale { get; init; } = global::System.Numerics.Vector3.One;
+		public global::System.Numerics.Vector3 Scale { get; set; } = global::System.Numerics.Vector3.One;
 
-		public global::System.Numerics.Vector3 Min { get; init; }
+		public global::System.Numerics.Vector3 Min { get; set; }
 
-		public global::System.Numerics.Vector3 Max { get; init; }
+		public global::System.Numerics.Vector3 Max { get; set; }
 	}
 
 	public const float RowGap = 2.5f;

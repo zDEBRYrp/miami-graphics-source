@@ -341,7 +341,7 @@ public static class FxKillSignStore
 				{
 					num4 += frames[num5++].DelayMs;
 				}
-				list.Add(frames[num5]with
+				list.Add(frames[num5] with
 				{
 					DelayMs = delayMs
 				});

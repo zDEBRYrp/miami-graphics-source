@@ -16,11 +16,11 @@ public static class MinimapFontFallback
 
 	private sealed class LibFont
 	{
-		public required HashSet<int> Own { get; init; }
+		public required HashSet<int> Own { get; set; }
 
-		public required byte[] Body { get; init; }
+		public required byte[] Body { get; set; }
 
-		public required Tag Tag { get; init; }
+		public required Tag Tag { get; set; }
 
 		public string DigitString => new string("0123456789".Where((char c) => Own.Contains(c)).ToArray());
 

@@ -35,45 +35,45 @@ public sealed class MinimapApplyCore : IDisposable
 
 	public sealed record Request
 	{
-		public byte[]? BaseGfx { get; init; }
+		public byte[]? BaseGfx { get; set; }
 
-		public MinimapTweaks? Tweaks { get; init; }
+		public MinimapTweaks? Tweaks { get; set; }
 
-		public Img? Hit { get; init; }
+		public Img? Hit { get; set; }
 
-		public string? HitGifPath { get; init; }
+		public string? HitGifPath { get; set; }
 
-		public Img? Arrow { get; init; }
+		public Img? Arrow { get; set; }
 
-		public Img? Gps { get; init; }
+		public Img? Gps { get; set; }
 
-		public Logo? LogoSmall { get; init; }
+		public Logo? LogoSmall { get; set; }
 
-		public Logo? LogoBig { get; init; }
+		public Logo? LogoBig { get; set; }
 
-		public Kit? BarKit { get; init; }
+		public Kit? BarKit { get; set; }
 
-		public Kit? BarBigKit { get; init; }
+		public Kit? BarBigKit { get; set; }
 
-		public bool BarNoBg { get; init; }
+		public bool BarNoBg { get; set; }
 
-		public IReadOnlyList<int>? Rings { get; init; }
+		public IReadOnlyList<int>? Rings { get; set; }
 
-		public IReadOnlyDictionary<string, object?>? Layout { get; init; }
+		public IReadOnlyDictionary<string, object?>? Layout { get; set; }
 
-		public MinimapRangeService.Request? Range { get; init; }
+		public MinimapRangeService.Request? Range { get; set; }
 
-		public byte[]? BaseYmt { get; init; }
+		public byte[]? BaseYmt { get; set; }
 
-		public double? Zoom { get; init; }
+		public double? Zoom { get; set; }
 
-		public double? ZoomStockEntry { get; init; }
+		public double? ZoomStockEntry { get; set; }
 
-		public byte[]? BaseMeta { get; init; }
+		public byte[]? BaseMeta { get; set; }
 
-		public (string Hp, string Armor)? Colors { get; init; }
+		public (string Hp, string Armor)? Colors { get; set; }
 
-		public Img? HitOutline { get; init; }
+		public Img? HitOutline { get; set; }
 	}
 
 	public sealed class UndoFailed : Exception

@@ -579,8 +579,10 @@ public static class FxSlotBuilder
 			where = a.Name + " ≠ " + b.Name;
 			return false;
 		}
-		Dictionary<string, string> dictionary = a.Attributes?.OfType<XmlAttribute>().ToDictionary((XmlAttribute x) => x.Name, (XmlAttribute x) => x.Value) ?? new Dictionary<string, string>();
-		Dictionary<string, string> dictionary2 = b.Attributes?.OfType<XmlAttribute>().ToDictionary((XmlAttribute x) => x.Name, (XmlAttribute x) => x.Value) ?? new Dictionary<string, string>();
+		XmlAttributeCollection? attributes = a.Attributes;
+		Dictionary<string, string> dictionary = ((attributes != null) ? attributes.OfType<XmlAttribute>().ToDictionary((XmlAttribute x) => x.Name, (XmlAttribute x) => x.Value) : null) ?? new Dictionary<string, string>();
+		XmlAttributeCollection? attributes2 = b.Attributes;
+		Dictionary<string, string> dictionary2 = ((attributes2 != null) ? attributes2.OfType<XmlAttribute>().ToDictionary((XmlAttribute x) => x.Name, (XmlAttribute x) => x.Value) : null) ?? new Dictionary<string, string>();
 		if (dictionary.Count != dictionary2.Count)
 		{
 			where = a.Name + ": атрибуты";

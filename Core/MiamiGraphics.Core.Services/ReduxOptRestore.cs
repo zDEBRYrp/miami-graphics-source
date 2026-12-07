@@ -177,7 +177,7 @@ public static class ReduxOptRestore
 					}
 					else
 					{
-						plan.Notes.Add($"{text4}: оставлен - свои архетипы мода ({hashSet2.Count((uint h) => !known.ContainsKey(h))})");
+						plan.Notes.Add($"{text4}: оставлен - свои архетипы мода ({Enumerable.Count(hashSet2, (uint h) => !known.ContainsKey(h))})");
 					}
 				}
 			}
@@ -264,7 +264,7 @@ public static class ReduxOptRestore
 			{
 				return null;
 			}
-			int num = b.Archetypes.Count((uint h) => !a.Archetypes.Contains(h));
+			int num = Enumerable.Count(b.Archetypes, (uint h) => !a.Archetypes.Contains(h));
 			bool flag = a.Entities < b.Entities;
 			if (!flag && num == 0)
 			{

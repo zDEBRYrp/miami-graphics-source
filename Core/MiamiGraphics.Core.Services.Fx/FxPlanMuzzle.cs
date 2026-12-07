@@ -4,17 +4,17 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxPlanMuzzle
 {
-	public int Weapons { get; init; }
+	public int Weapons { get; set; }
 
-	public int Fields { get; init; }
+	public int Fields { get; set; }
 
-	public int Clones { get; init; }
+	public int Clones { get; set; }
 
-	public int Restored { get; init; }
+	public int Restored { get; set; }
 
-	public int BudgetUsed { get; init; }
+	public int BudgetUsed { get; set; }
 
-	public int BudgetLimit { get; init; }
+	public int BudgetLimit { get; set; }
 
-	public List<string> Skipped { get; init; } = new List<string>();
+	public List<string> Skipped { get; set; } = new List<string>();
 }

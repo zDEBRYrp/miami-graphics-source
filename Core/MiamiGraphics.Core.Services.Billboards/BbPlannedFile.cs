@@ -4,13 +4,13 @@ namespace MiamiGraphics.Core.Services.Billboards;
 
 public sealed class BbPlannedFile
 {
-	public string Name { get; init; } = "";
+	public string Name { get; set; } = "";
 
-	public string SourceFile { get; init; } = "";
+	public string SourceFile { get; set; } = "";
 
-	public string At { get; init; } = "";
+	public string At { get; set; } = "";
 
-	public uint? CopyArch { get; init; }
+	public uint? CopyArch { get; set; }
 
 	public List<BbPlannedSheet> Sheets { get; } = new List<BbPlannedSheet>();
 

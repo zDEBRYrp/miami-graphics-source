@@ -110,7 +110,7 @@ public static class TornRepairCheck
 		{
 			return Done(Verdict.Unknown, "проход без сверки с чистой копией: " + (report.CleanNote ?? "нет"), report);
 		}
-		int num = report.Broken.Count((RpfFullScan.BrokenEntry b) => !b.Vanilla && b.SameRecordAsClean);
+		int num = Enumerable.Count(report.Broken, (RpfFullScan.BrokenEntry b) => !b.Vanilla && b.SameRecordAsClean);
 		if (num > 0)
 		{
 			return Done(Verdict.Torn, $"оглавление как в чистой копии, а записей игры на своём месте с чужими байтами {num}" + (report.TimedOut ? " (проход до конца не дошёл)" : ""), report);

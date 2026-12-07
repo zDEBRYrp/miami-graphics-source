@@ -13,15 +13,15 @@ public static class MappingMloGraft
 {
 	public sealed class Host
 	{
-		public ArenaEntity Entity { get; init; } = new ArenaEntity();
+		public ArenaEntity Entity { get; set; } = new ArenaEntity();
 
-		public Vector3 Min { get; init; }
+		public Vector3 Min { get; set; }
 
-		public Vector3 Max { get; init; }
+		public Vector3 Max { get; set; }
 
-		public bool Whole { get; init; }
+		public bool Whole { get; set; }
 
-		public bool SameRoom { get; init; }
+		public bool SameRoom { get; set; }
 	}
 
 	public const float HostMargin = 0.3f;

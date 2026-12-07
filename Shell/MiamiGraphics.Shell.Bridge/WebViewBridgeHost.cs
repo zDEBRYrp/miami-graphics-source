@@ -776,6 +776,7 @@ internal sealed class WebViewBridgeHost
 			},
 			["sessionCheck"] = async (JsonElement? _) => await _bridge.SessionCheckAsync(),
 			["betaEnabled"] = async (JsonElement? _) => await _bridge.BetaEnabledAsync(),
+			["announcementsActive"] = async (JsonElement? _) => await _bridge.AnnouncementsActiveAsync(),
 			["activityLog"] = async (JsonElement? payload) =>
 			{
 				if (!payload.HasValue)
@@ -1192,7 +1193,7 @@ internal sealed class WebViewBridgeHost
 			["adminPreviewFlagsList"] = async (JsonElement? _) => await _bridge.AdminPreviewFlagsListAsync(),
 			["adminPreviewFlagSet"] = async (JsonElement? payload) =>
 			{
-				PreviewFlagDto flag = payload?.Deserialize<PreviewFlagDto>(JsonOptions) ?? throw new ArgumentException("flag required");
+				PreviewFlagDto flag = (payload.HasValue ? payload.GetValueOrDefault().Deserialize<PreviewFlagDto>(JsonOptions) : null) ?? throw new ArgumentException("flag required");
 				await _bridge.AdminPreviewFlagSetAsync(flag);
 				return (object?)null;
 			},
@@ -1237,7 +1238,7 @@ internal sealed class WebViewBridgeHost
 			},
 			["flagsInstall"] = async (JsonElement? payload) =>
 			{
-				FlagsInstallRequestDto req = payload?.Deserialize<FlagsInstallRequestDto>(JsonOptions) ?? throw new ArgumentException("payload required");
+				FlagsInstallRequestDto req = (payload.HasValue ? payload.GetValueOrDefault().Deserialize<FlagsInstallRequestDto>(JsonOptions) : null) ?? throw new ArgumentException("payload required");
 				return await _bridge.FlagsInstallAsync(req);
 			},
 			["flagsRemove"] = async (JsonElement? _) => await _bridge.FlagsRemoveAsync(),
@@ -1256,13 +1257,17 @@ internal sealed class WebViewBridgeHost
 			},
 			["gasSignsInstall"] = async (JsonElement? payload) =>
 			{
-				GasSignsInstallRequestDto req = payload?.Deserialize<GasSignsInstallRequestDto>(JsonOptions) ?? throw new ArgumentException("payload required");
+				GasSignsInstallRequestDto req = (payload.HasValue ? payload.GetValueOrDefault().Deserialize<GasSignsInstallRequestDto>(JsonOptions) : null) ?? throw new ArgumentException("payload required");
 				return await _bridge.GasSignsInstallAsync(req);
 			},
 			["gasSignsRemove"] = async (JsonElement? _) => await _bridge.GasSignsRemoveAsync(),
 			["worldLookState"] = (JsonElement? payload) => World(async (IWorldLookBridge b) => await b.WorldLookStateAsync(Opt(payload, "kind") ?? "")),
 			["worldLookModel"] = (JsonElement? payload) => World(async (IWorldLookBridge b) => await b.WorldLookModelAsync(Opt(payload, "kind") ?? "", Opt(payload, "target") ?? "")),
-			["worldLookInstall"] = (JsonElement? payload) => World(async (IWorldLookBridge b) => await b.WorldLookInstallAsync(payload?.Deserialize<WorldLookInstallRequestDto>(JsonOptions) ?? throw new ArgumentException("payload required"))),
+			["worldLookInstall"] = (JsonElement? payload) => World(async (IWorldLookBridge b) =>
+			{
+				ref JsonElement? reference = ref payload;
+				return await b.WorldLookInstallAsync((reference.HasValue ? reference.GetValueOrDefault().Deserialize<WorldLookInstallRequestDto>(JsonOptions) : null) ?? throw new ArgumentException("payload required"));
+			}),
 			["worldLookRemove"] = (JsonElement? payload) => World(async (IWorldLookBridge b) => await b.WorldLookRemoveAsync(Opt(payload, "kind") ?? "")),
 			["arenaRestore"] = async (JsonElement? _) => await _bridge.ArenaRestoreAsync(),
 			["reduxVersions"] = async (JsonElement? payload) =>
@@ -1680,7 +1685,7 @@ internal sealed class WebViewBridgeHost
 			},
 			["workshopOpen"] = async (JsonElement? payload) =>
 			{
-				WorkshopOpenRequestDto req = payload?.GetProperty("req").Deserialize<WorkshopOpenRequestDto>(JsonOptions) ?? new WorkshopOpenRequestDto(null, null);
+				WorkshopOpenRequestDto req = (payload.HasValue ? payload.GetValueOrDefault().GetProperty("req").Deserialize<WorkshopOpenRequestDto>(JsonOptions) : null) ?? new WorkshopOpenRequestDto(null, null);
 				return await _bridge.WorkshopOpenAsync(req);
 			},
 			["workshopReplaceTexture"] = async (JsonElement? payload) =>

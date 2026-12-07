@@ -13,19 +13,19 @@ public sealed class FxHitsLook
 {
 	public const double MinPeak = 0.15;
 
-	public SortedDictionary<string, double> Keys { get; init; } = new SortedDictionary<string, double>(StringComparer.Ordinal);
+	public SortedDictionary<string, double> Keys { get; set; } = new SortedDictionary<string, double>(StringComparer.Ordinal);
 
-	public byte[] Dds { get; init; } = Array.Empty<byte>();
+	public byte[] Dds { get; set; } = Array.Empty<byte>();
 
-	public string TextureId { get; init; } = "";
+	public string TextureId { get; set; } = "";
 
-	public bool OwnKeys { get; init; }
+	public bool OwnKeys { get; set; }
 
-	public bool OwnTexture { get; init; }
+	public bool OwnTexture { get; set; }
 
-	public bool Vanilla { get; init; }
+	public bool Vanilla { get; set; }
 
-	public bool Off { get; init; }
+	public bool Off { get; set; }
 
 	public static bool MarksVisible(IReadOnlyDictionary<string, double> keys, int peakRed, string prefix)
 	{

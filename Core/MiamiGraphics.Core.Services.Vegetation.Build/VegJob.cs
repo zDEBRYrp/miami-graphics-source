@@ -8,13 +8,13 @@ namespace MiamiGraphics.Core.Services.Vegetation.Build;
 
 public sealed class VegJob
 {
-	public required VegJobKind Kind { get; init; }
+	public required VegJobKind Kind { get; set; }
 
-	public required string Name { get; init; }
+	public required string Name { get; set; }
 
-	public string? District { get; init; }
+	public string? District { get; set; }
 
-	public VegPlace? Place { get; init; }
+	public VegPlace? Place { get; set; }
 
 	public VegLeafEdit? Leaves { get; set; }
 

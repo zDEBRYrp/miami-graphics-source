@@ -8,37 +8,37 @@ namespace MiamiGraphics.Core.Services.GunSounds;
 
 public sealed record GunSoundEdit
 {
-	public double VolumeDb { get; init; }
+	public double VolumeDb { get; set; }
 
-	public double PitchSt { get; init; }
+	public double PitchSt { get; set; }
 
-	public double LowDb { get; init; }
+	public double LowDb { get; set; }
 
-	public double MidDb { get; init; }
+	public double MidDb { get; set; }
 
-	public double HighDb { get; init; }
+	public double HighDb { get; set; }
 
-	public double LowCutHz { get; init; }
+	public double LowCutHz { get; set; }
 
-	public double HighCutHz { get; init; }
+	public double HighCutHz { get; set; }
 
-	public double Punch { get; init; }
+	public double Punch { get; set; }
 
-	public double Drive { get; init; }
+	public double Drive { get; set; }
 
-	public double TrimStartMs { get; init; }
+	public double TrimStartMs { get; set; }
 
-	public double TrimEndMs { get; init; }
+	public double TrimEndMs { get; set; }
 
-	public double FadeInMs { get; init; }
+	public double FadeInMs { get; set; }
 
-	public double FadeOutMs { get; init; }
+	public double FadeOutMs { get; set; }
 
-	public double Comp { get; init; }
+	public double Comp { get; set; }
 
-	public double Room { get; init; }
+	public double Room { get; set; }
 
-	public double RoomSize { get; init; }
+	public double RoomSize { get; set; }
 
 	public bool IsNeutral
 	{

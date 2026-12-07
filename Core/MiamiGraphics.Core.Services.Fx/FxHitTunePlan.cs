@@ -6,17 +6,17 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxHitTunePlan
 {
-	public string BloodText { get; init; } = "";
+	public string BloodText { get; set; } = "";
 
-	public List<FxHitClone> Clones { get; init; } = new List<FxHitClone>();
+	public List<FxHitClone> Clones { get; set; } = new List<FxHitClone>();
 
-	public List<string> Notes { get; init; } = new List<string>();
+	public List<string> Notes { get; set; } = new List<string>();
 
-	public int Rerouted { get; init; }
+	public int Rerouted { get; set; }
 
-	public List<string> Elsewhere { get; init; } = new List<string>();
+	public List<string> Elsewhere { get; set; } = new List<string>();
 
-	public List<(string Effect, int Id)> Partial { get; init; } = new List<(string, int)>();
+	public List<(string Effect, int Id)> Partial { get; set; } = new List<(string, int)>();
 
 	public static FxHitTunePlan Make(string bloodText, FxHitTune tune)
 	{
@@ -147,7 +147,7 @@ public sealed class FxHitTunePlan
 		int backLost = 0;
 		foreach (string zone in FxHitZone.All)
 		{
-			if (tune.Extras.Count((FxHitExtra x) => x.Zone == zone) > 5)
+			if (Enumerable.Count(tune.Extras, (FxHitExtra x) => x.Zone == zone) > 5)
 			{
 				throw new FxException("hitLayers", ("max", 6));
 			}
@@ -363,7 +363,7 @@ public sealed class FxHitTunePlan
 			string item = FxDoc.HitLayerJson(layer) + "|" + string.Join("|", extras.Select(FxDoc.HitExtraJson));
 			if (!composites.TryGetValue((tag, side, src, item), out string value4))
 			{
-				int index = composites.Keys.Count(((string Tag, char Side, string Src, string Key) k) => k.Tag == tag && k.Side == side && k.Src == src);
+				int index = Enumerable.Count(composites.Keys, ((string Tag, char Side, string Src, string Key) k) => k.Tag == tag && k.Side == side && k.Src == src);
 				value4 = FxHitTuneBuilder.CompositeName(tag, side, index, text2);
 				composites[(tag, side, src, item)] = value4;
 				clones[value4] = new FxHitClone(tag, src, value4, layer)
@@ -381,7 +381,7 @@ public sealed class FxHitTunePlan
 			{
 				if (!(x.Side != side) && !(x.Zone != text2) && zoneApart(x.Zone))
 				{
-					int num12 = list6.Count(((string Table, int Col) c) => x.Matches(c.Table, c.Col));
+					int num12 = Enumerable.Count(list6, ((string Table, int Col) c) => x.Matches(c.Table, c.Col));
 					if (num12 != 0)
 					{
 						if (num12 < list6.Count)

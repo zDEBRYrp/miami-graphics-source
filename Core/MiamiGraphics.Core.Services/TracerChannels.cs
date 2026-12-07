@@ -8,21 +8,21 @@ public static class TracerChannels
 {
 	public sealed class Channel
 	{
-		public string EffectRule { get; init; } = "";
+		public string EffectRule { get; set; } = "";
 
-		public string RuLabel { get; init; } = "";
+		public string RuLabel { get; set; } = "";
 
-		public IReadOnlyList<string> ParticleRules { get; init; } = Array.Empty<string>();
+		public IReadOnlyList<string> ParticleRules { get; set; } = Array.Empty<string>();
 
-		public IReadOnlyList<string> ExclusiveParticleRules { get; init; } = Array.Empty<string>();
+		public IReadOnlyList<string> ExclusiveParticleRules { get; set; } = Array.Empty<string>();
 
-		public IReadOnlyList<string> Textures { get; init; } = Array.Empty<string>();
+		public IReadOnlyList<string> Textures { get; set; } = Array.Empty<string>();
 
-		public bool RequiresCustomCore { get; init; }
+		public bool RequiresCustomCore { get; set; }
 
-		public float BaseThickness { get; init; }
+		public float BaseThickness { get; set; }
 
-		public float BaseLength { get; init; }
+		public float BaseLength { get; set; }
 
 		public IReadOnlyList<string> BodyRules => ExclusiveParticleRules.Where((string r) => r.IndexOf("smoke", StringComparison.OrdinalIgnoreCase) < 0).ToList();
 

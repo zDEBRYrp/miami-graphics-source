@@ -157,7 +157,7 @@ public static class MappingPlaceLods
 		{
 			log($"lod: ур.{lod2.Level} {lod2.Ydd}/0x{lod2.Hash:X8} txd {lod2.Txd} <- {string.Join(", ", lod2.Of)}");
 		}
-		log($"lod: дальних моделей {ix.Lods.Count}{((ix.Ydr.Count > 0) ? $" (ydr {ix.Ydr.Count})" : "")} (LOD {ix.Lods.Count((MappingLodBaker.LodRef r) => r.Level == 1)}, SLOD1 {ix.Lods.Count((MappingLodBaker.LodRef r) => r.Level == 2)}, SLOD2 {ix.Lods.Count((MappingLodBaker.LodRef r) => r.Level == 3)}), файлов {taken.Count} ({(double)bytes / 1048576.0:F1} МБ)");
+		log($"lod: дальних моделей {ix.Lods.Count}{((ix.Ydr.Count > 0) ? $" (ydr {ix.Ydr.Count})" : "")} (LOD {Enumerable.Count(ix.Lods, (MappingLodBaker.LodRef r) => r.Level == 1)}, SLOD1 {Enumerable.Count(ix.Lods, (MappingLodBaker.LodRef r) => r.Level == 2)}, SLOD2 {Enumerable.Count(ix.Lods, (MappingLodBaker.LodRef r) => r.Level == 3)}), файлов {taken.Count} ({(double)bytes / 1048576.0:F1} МБ)");
 		return ix.Lods.Count;
 		void Chains(YmapFile ym, Func<string, bool> mine)
 		{

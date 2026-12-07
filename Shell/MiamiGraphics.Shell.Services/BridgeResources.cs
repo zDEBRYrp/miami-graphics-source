@@ -405,7 +405,7 @@ public static class BridgeResources
 	{
 		lock (_gate)
 		{
-			return new Stats(_entries.Count, _memBytes, _diskBytes, _entries.Values.Count((Entry e) => e.Data == null));
+			return new Stats(_entries.Count, _memBytes, _diskBytes, Enumerable.Count(_entries.Values, (Entry e) => e.Data == null));
 		}
 	}
 

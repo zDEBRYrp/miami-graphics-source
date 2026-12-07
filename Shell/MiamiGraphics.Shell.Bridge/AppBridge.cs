@@ -109,15 +109,15 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 {
 	private sealed class ArenaPlaceSpec
 	{
-		public required string Id { get; init; }
+		public required string Id { get; set; }
 
-		public required string Kind { get; init; }
+		public required string Kind { get; set; }
 
-		public required string BaseVersion { get; init; }
+		public required string BaseVersion { get; set; }
 
-		public required string R2Base { get; init; }
+		public required string R2Base { get; set; }
 
-		public string? V4R2Base { get; init; }
+		public string? V4R2Base { get; set; }
 
 		public bool UsesV4
 		{
@@ -155,21 +155,21 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			}
 		}
 
-		public bool Outside { get; init; }
+		public bool Outside { get; set; }
 
-		public required string Folder { get; init; }
+		public required string Folder { get; set; }
 
-		public required string File { get; init; }
+		public required string File { get; set; }
 
-		public required string TxdFile { get; init; }
+		public required string TxdFile { get; set; }
 
-		public required string StateFile { get; init; }
+		public required string StateFile { get; set; }
 
-		public required string BuildSub { get; init; }
+		public required string BuildSub { get; set; }
 
-		public required string ServePrefix { get; init; }
+		public required string ServePrefix { get; set; }
 
-		public required string Loc { get; init; }
+		public required string Loc { get; set; }
 
 		public string BaseDir => AppDataRoot.Dir(Id, "base", ActiveVersion);
 
@@ -493,19 +493,19 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private sealed class ReduxCoreHook
 	{
-		public required string UpdateRpf { get; init; }
+		public required string UpdateRpf { get; set; }
 
-		public required string CleanBase { get; init; }
+		public required string CleanBase { get; set; }
 
-		public required string KeysDir { get; init; }
+		public required string KeysDir { get; set; }
 
-		public required string ReduxId { get; init; }
+		public required string ReduxId { get; set; }
 
-		public string? KnownSha256Before { get; init; }
+		public string? KnownSha256Before { get; set; }
 
-		public required Func<Task<InjectResultDto?>> PrepareLegacy { get; init; }
+		public required Func<Task<InjectResultDto?>> PrepareLegacy { get; set; }
 
-		public required ReduxInstallTrace Trace { get; init; }
+		public required ReduxInstallTrace Trace { get; set; }
 	}
 
 	private sealed record AppVersionRow(string Version, string InstallerUrl, string? Sha256, long? SizeBytes, string? ReleaseNotes, bool IsRequired, DateTime PublishedAt, string? InstallerUrlAdmin = null, string? Sha256Admin = null, long? SizeBytesAdmin = null, string? ManifestUrl = null, string? ManifestSha256 = null, string? ReleaseSig = null);
@@ -593,6 +593,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	{
 		[JsonPropertyName("zbt_enabled")]
 		public bool ZbtEnabled { get; set; }
+
+		[JsonPropertyName("announcements")]
+		public string[]? Announcements { get; set; }
 	}
 
 	private sealed class WorkDirDrop : IDisposable
@@ -1504,7 +1507,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private sealed class MajesticEntry
 	{
-		public required ArenaPlaceSpec Sp { get; init; }
+		public required ArenaPlaceSpec Sp { get; set; }
 
 		public string? Key { get; set; }
 
@@ -1578,11 +1581,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private sealed class MappingTexSource
 	{
-		public required string Key { get; init; }
+		public required string Key { get; set; }
 
-		public required ArenaBase Base { get; init; }
+		public required ArenaBase Base { get; set; }
 
-		public required Lazy<Dictionary<string, List<string>>> Index { get; init; }
+		public required Lazy<Dictionary<string, List<string>>> Index { get; set; }
 	}
 
 	internal sealed record LampSources(string? Game, string? Base);
@@ -1884,13 +1887,13 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private sealed class SvoyLayerCtx
 	{
-		public required SvoyLayerView View { get; init; }
+		public required SvoyLayerView View { get; set; }
 
-		public required string UpdateRpf { get; init; }
+		public required string UpdateRpf { get; set; }
 
-		public required string GtaRoot { get; init; }
+		public required string GtaRoot { get; set; }
 
-		public CancellationToken Ct { get; init; }
+		public CancellationToken Ct { get; set; }
 
 		public ClimbLookSpec? ClimbsLook { get; set; }
 	}
@@ -1901,15 +1904,15 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private sealed class SvoyBatch
 	{
-		public required string ReduxId { get; init; }
+		public required string ReduxId { get; set; }
 
-		public required string UpdateRpf { get; init; }
+		public required string UpdateRpf { get; set; }
 
-		public IDisposable? Deferral { get; init; }
+		public IDisposable? Deferral { get; set; }
 
-		public bool Empty { get; init; }
+		public bool Empty { get; set; }
 
-		public required ReduxInstallTrace Trace { get; init; }
+		public required ReduxInstallTrace Trace { get; set; }
 
 		public InjectResultDto? BaseResult { get; set; }
 
@@ -1926,28 +1929,28 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private sealed class ReduxInstallSource
 	{
-		public required string Name { get; init; }
+		public required string Name { get; set; }
 
-		public required string DisplayName { get; init; }
+		public required string DisplayName { get; set; }
 
-		public long QuotaBytes { get; init; }
+		public long QuotaBytes { get; set; }
 
-		public required Func<Action<string, int, string?>, ReduxCoreHook?, CancellationToken, Task<InjectResultDto>> Inject { get; init; }
+		public required Func<Action<string, int, string?>, ReduxCoreHook?, CancellationToken, Task<InjectResultDto>> Inject { get; set; }
 
-		public Action<string>? AfterWrite { get; init; }
+		public Action<string>? AfterWrite { get; set; }
 
-		public Func<Task>? BeforeReapply { get; init; }
+		public Func<Task>? BeforeReapply { get; set; }
 
-		public Func<string, bool>? SkipReapply { get; init; }
+		public Func<string, bool>? SkipReapply { get; set; }
 
-		public Func<InjectResultDto, bool>? QuietFailure { get; init; }
+		public Func<InjectResultDto, bool>? QuietFailure { get; set; }
 
-		public bool NeedsCleanBase { get; init; }
+		public bool NeedsCleanBase { get; set; }
 	}
 
 	private sealed record SvoyInstalledFile(string ReduxId, string Name, string Recipe, DateTime InstalledAt)
 	{
-		public List<string>? Skipped { get; init; }
+		public List<string>? Skipped { get; set; }
 	}
 
 	private sealed record SvoyDonor(string Key, string ReduxId, Guid? VersionId, long PatchBytes, string PatchUrl, string PatchSha256);
@@ -1962,11 +1965,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private sealed class TailPlan
 	{
-		public string? ArmorLibraryId { get; init; }
+		public string? ArmorLibraryId { get; set; }
 
-		public string? ArmorWorkId { get; init; }
+		public string? ArmorWorkId { get; set; }
 
-		public bool SkipArmor { get; init; }
+		public bool SkipArmor { get; set; }
 	}
 
 	private sealed record TailLayerBuilt(string Key, Dictionary<string, object?> CoreLayer, Func<Task>? Commit, Action? Drop, long BuildMs, int Ops);
@@ -4246,15 +4249,16 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						}
 						ctx.View.PutDeep(path, next, compressed: true);
 						SessionLog.Info("svoy", "круги дальности слоем: " + path);
-						return async () =>
+						Func<Task> commit = async () =>
 						{
 							UpdateMinimapTweakBaseLiveSha(next);
-							await SvoyCommitDraftAsync(ctx.UpdateRpf, (CustomizationDraftDto d) =>
-							{
-								MinimapSettingDto minimap = d.Minimap;
-								return d with { Minimap = minimap != null ? minimap with { RangeRingsMeters = radii } : new MinimapSettingDto(Enabled: true, "#34D399", "#60A5FA", "16:9", "default", null, null, null, null, radii) };
-							});
+							await SvoyCommitDraftAsync(ctx.UpdateRpf, d =>
+									{
+										MinimapSettingDto minimap = d.Minimap;
+										return d with { Minimap = ((object)minimap != null) ? minimap with { RangeRingsMeters = radii } : new MinimapSettingDto(Enabled: true, "#34D399", "#60A5FA", "16:9", "default", null, null, null, null, radii) };
+									});
 						};
+						return commit;
 					},
 					["otherSetZalazy"] = async (SvoyLayerCtx ctx, JsonElement a) =>
 					{
@@ -4796,7 +4800,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				List<AmbientWaveDto> list = source.Select((AmbientWave w) => new AmbientWaveDto(w.Key, w.DurationMs, w.SampleRate, w.Replaceable, w.Why, st.Waves.TryGetValue(w.Key, out AmbientReplaceEntry value) ? new AmbientMineDto(value.Name, value.DurationMs, value.Trimmed, InGame(w.Key)) : null)).ToList();
 				HashSet<string> wantKeys = st.Waves.Keys.Concat(st.Silence).ToHashSet(StringComparer.OrdinalIgnoreCase);
 				bool pending = !st.Waves.Keys.All(InGame) || inGameFiles.Keys.Any((string k) => !wantKeys.Contains(k)) || AmbientReplaceService.Unfinished(st);
-				return new AmbientWavesDto(ch.Id, list, pending, list.Count((AmbientWaveDto x) => (object)x.Mine != null));
+				return new AmbientWavesDto(ch.Id, list, pending, Enumerable.Count(list, (AmbientWaveDto x) => (object)x.Mine != null));
 				bool InGame(string k)
 				{
 					if (inGameFiles.ContainsKey(k))
@@ -5687,7 +5691,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						BackpackDlcService.UnmergeNestedRpf(gtaRoot, pack, "miami_anims.rpf");
 					}, "animations", "animations", pretty);
 				}
-				Console.WriteLine($"[Анимации] включено {works.Count((AnimWork w) => w.Installed)}, rpf {rpf?.Length ?? 0:N0} б за {sw.ElapsedMilliseconds} мс" + ((skipped.Count > 0) ? (", пропущены: " + string.Join("; ", skipped)) : ""));
+				Console.WriteLine($"[Анимации] включено {Enumerable.Count(works, (AnimWork w) => w.Installed)}, rpf {rpf?.Length ?? 0:N0} б за {sw.ElapsedMilliseconds} мс" + ((skipped.Count > 0) ? (", пропущены: " + string.Join("; ", skipped)) : ""));
 				if (skipped.Count > 0)
 				{
 					string errorMessage3 = Loc.T("error.animations.filesNotFetched", ("list", string.Join(", ", skipped)));
@@ -6578,7 +6582,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		};
 		foreach (string rel in ArenaManifestPatchRels(sp))
 		{
-			list.Add((rel, patches?.FirstOrDefault(((string rel, byte[] bytes) p) => p.rel.Equals(rel, StringComparison.OrdinalIgnoreCase)).Item2));
+			list.Add((rel, (patches != null) ? patches.FirstOrDefault(((string rel, byte[] bytes) p) => p.rel.Equals(rel, StringComparison.OrdinalIgnoreCase)).bytes : null));
 		}
 		DlcPatchService.SetMany(updateRpf, "mazearena", list);
 		return true;
@@ -6617,7 +6621,12 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		{
 			return false;
 		}
-		List<(string, byte[])> files = list.Select((string r) => (r: r, bytes: patches?.FirstOrDefault(((string rel, byte[] bytes) p) => p.rel.Equals(r, StringComparison.OrdinalIgnoreCase)).Item2)).ToList();
+		List<(string, byte[])> files = list.Select((string r) =>
+		{
+			string item = r;
+			IReadOnlyList<(string rel, byte[] bytes)>? readOnlyList = patches;
+			return (r: item, bytes: (readOnlyList != null) ? readOnlyList.FirstOrDefault(((string rel, byte[] bytes) p) => p.rel.Equals(r, StringComparison.OrdinalIgnoreCase)).bytes : null);
+		}).ToList();
 		DlcPatchService.SetMany(updateRpf, text2, files);
 		return true;
 	}
@@ -7475,7 +7484,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				Arena = arena
 			};
 			InstallState installState = fresh;
-			installState.PostInstallSha256 = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+			installState.PostInstallSha256 = await Task.Run(() => SealShaAfterWrite(updateRpf));
 			fresh.InstalledAt = DateTime.UtcNow;
 			WriteInstallState(fresh);
 		}
@@ -10014,11 +10023,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				lang = (string.IsNullOrWhiteSpace(lang) ? "ru" : lang),
 				doc = doc,
 				fields = fieldsText,
-				history = history?.Select((PcDiagAiMsgDto h) => new
+				history = ((history != null) ? history.Select((PcDiagAiMsgDto h) => new
 				{
 					role = h.Role,
 					text = h.Text
-				}).ToList()
+				}).ToList() : null)
 			};
 			return await _supabase.AssistantChatAsync(payload);
 		}
@@ -10202,7 +10211,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			bool flag2 = !claimed && asLeft != true;
 			if (flag2)
 			{
-				flag2 = await Task.Run(() => PatchCustomizationSupport.ReadAudioFileFromArchive(hostArchive, fileName)?.AsSpan().SequenceEqual(modBytes) ?? false);
+				flag2 = await Task.Run(() =>
+				{
+					byte[] array = PatchCustomizationSupport.ReadAudioFileFromArchive(hostArchive, fileName);
+					return array != null && array.AsSpan().SequenceEqual(modBytes);
+				});
 			}
 			bool flag3 = flag2;
 			bool flag4 = !claimed && !flag3 && asLeft != true && AwcHostBackups.UntrackedSuspect(AwcUntrackedWindow(), gtaRoot, rel);
@@ -10247,7 +10260,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			bool flag2 = !claimed && asLeft != true;
 			if (flag2)
 			{
-				flag2 = await Task.Run(() => patches.Any((GunSoundAwcPatch p) => GunSoundSfxBuilder.ReadEntry(new GunSoundArchiveRef(p.ArchiveDisk, p.ArchiveRel, p.Inner))?.AsSpan().SequenceEqual(p.Bytes) ?? false));
+				flag2 = await Task.Run(() => patches.Any((GunSoundAwcPatch p) =>
+				{
+					byte[] array = GunSoundSfxBuilder.ReadEntry(new GunSoundArchiveRef(p.ArchiveDisk, p.ArchiveRel, p.Inner));
+					return array != null && array.AsSpan().SequenceEqual(p.Bytes);
+				}));
 			}
 			bool flag3 = flag2;
 			bool flag4 = !claimed && !flag3 && asLeft != true && AwcHostBackups.UntrackedSuspect(AwcUntrackedWindow(), gtaRoot, rel);
@@ -10574,7 +10591,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			};
 		}).ToList();
 		List<BillboardDistrictDto> districts = inv.Districts.Select((BbDistrict d) => new BillboardDistrictDto(d.Name, d.Zones.ToList(), d.Ids.ToList())).ToList();
-		return new BillboardsCatalogDto(inv.Version, sheets, boards, districts, inv.Boards.Count((BbBoard b) => b.Glow));
+		return new BillboardsCatalogDto(inv.Version, sheets, boards, districts, Enumerable.Count(inv.Boards, (BbBoard b) => b.Glow));
 		static BillboardEntryDto Entry(BbEntry e)
 		{
 			string sheet = e.Sheet;
@@ -12128,17 +12145,19 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	{
 		if ((object)d != null)
 		{
-			return CaptZonesPaint.Normalize(new CaptZonesLook
+			CaptZonesLook captZonesLook = new CaptZonesLook
 			{
 				Colour = d.Colour,
 				Opacity = d.Opacity,
-				Glow = d.Glow,
-				Zones = d.Zones?.ToDictionary((KeyValuePair<string, CaptZoneOwnLookDto> z) => z.Key, (KeyValuePair<string, CaptZoneOwnLookDto> z) => new CaptZoneOwnLook
-				{
-					Colour = z.Value?.Colour,
-					Opacity = z.Value?.Opacity
-				})
-			});
+				Glow = d.Glow
+			};
+			Dictionary<string, CaptZoneOwnLookDto>? zones = d.Zones;
+			captZonesLook.Zones = ((zones != null) ? zones.ToDictionary((KeyValuePair<string, CaptZoneOwnLookDto> z) => z.Key, (KeyValuePair<string, CaptZoneOwnLookDto> z) => new CaptZoneOwnLook
+			{
+				Colour = z.Value?.Colour,
+				Opacity = z.Value?.Opacity
+			}) : null);
+			return CaptZonesPaint.Normalize(captZonesLook);
 		}
 		return null;
 	}
@@ -12147,7 +12166,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	{
 		if (l != null)
 		{
-			return new CaptZonesLookDto(l.Colour, l.Opacity, l.Glow, l.Zones?.ToDictionary((KeyValuePair<string, CaptZoneOwnLook> z) => z.Key, (KeyValuePair<string, CaptZoneOwnLook> z) => new CaptZoneOwnLookDto(z.Value.Colour, z.Value.Opacity)));
+			string? colour = l.Colour;
+			double? opacity = l.Opacity;
+			double? glow = l.Glow;
+			Dictionary<string, CaptZoneOwnLook>? zones = l.Zones;
+			return new CaptZonesLookDto(colour, opacity, glow, (zones != null) ? zones.ToDictionary((KeyValuePair<string, CaptZoneOwnLook> z) => z.Key, (KeyValuePair<string, CaptZoneOwnLook> z) => new CaptZoneOwnLookDto(z.Value.Colour, z.Value.Opacity)) : null);
 		}
 		return null;
 	}
@@ -12177,7 +12200,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 							using IDisposable _rpfProbe = await UpdateRpfMutex.TryAcquireAsync("probe:capt-look", ProbeLockWait);
 							if (_rpfProbe != null)
 							{
-								lookInGame = await Task.Run(() => CaptZonesPaint.InstalledPack(updateRpf)?.AsSpan().SequenceEqual(expected) ?? false);
+								lookInGame = await Task.Run(() =>
+								{
+									byte[] array = CaptZonesPaint.InstalledPack(updateRpf);
+									return array != null && array.AsSpan().SequenceEqual(expected);
+								});
 							}
 						}
 					}
@@ -14069,7 +14096,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		{
 			flag = await Task.Run(() => ClothingMerged(gtaRoot));
 		}
-		int num = works.Count((ClothingWork w) => w.Installed);
+		int num = Enumerable.Count(works, (ClothingWork w) => w.Installed);
 		return new
 		{
 			gtaFound = !string.IsNullOrWhiteSpace(gtaRoot),
@@ -15080,7 +15107,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			vt = null;
 			vs = null;
 		}
-		Console.WriteLine($"[Одежда] №{s.Id} вместо №{t.Id}, руки №{at.SrcId} вместо №{at.TgtId}: перчаток под показанный верх {w.Variants.Count((ClothingWorkVariant v) => v.ByLetter)}");
+		Console.WriteLine($"[Одежда] №{s.Id} вместо №{t.Id}, руки №{at.SrcId} вместо №{at.TgtId}: перчаток под показанный верх {Enumerable.Count(w.Variants, (ClothingWorkVariant v) => v.ByLetter)}");
 	}
 
 	private static async Task ClothingGloveOnGloveVariantsAsync(ClothingWork w)
@@ -15945,7 +15972,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				{
 					Console.WriteLine($"[Одежда] в игре {item.Id} ({item.Source}{(item.Removed ? ", удалена из списка" : "")}): {ClothingLogKey(item.SourceItem)} -> {ClothingLogKey(item.Target)} «{item.Name}»");
 				}
-				Console.WriteLine($"[Одежда] включено {works.Count((ClothingWork clothingWork) => clothingWork.Installed)}, rpf {rpf?.Length ?? 0:N0} б, в patch2024_01 {late?.Length ?? 0:N0} б" + ((slim.Files > 0) ? $", текстуры в DXT у {slim.Files} файлов (память игры {(double)slim.MemoryBefore / 1048576.0:0.0} -> {(double)slim.MemoryAfter / 1048576.0:0.0} МБ)" : ""));
+				Console.WriteLine($"[Одежда] включено {Enumerable.Count(works, (ClothingWork clothingWork) => clothingWork.Installed)}, rpf {rpf?.Length ?? 0:N0} б, в patch2024_01 {late?.Length ?? 0:N0} б" + ((slim.Files > 0) ? $", текстуры в DXT у {slim.Files} файлов (память игры {(double)slim.MemoryBefore / 1048576.0:0.0} -> {(double)slim.MemoryAfter / 1048576.0:0.0} МБ)" : ""));
 				EmitInstallProgress("clothing", pretty, "done", 100, null);
 				long num = (rpf?.Length ?? 0) + (late?.Length ?? 0);
 				if (num > 41943040)
@@ -16070,7 +16097,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			return new
 			{
 				items = items,
-				missing = missing
+				missing = (object)missing
 			};
 		}));
 	}
@@ -16203,7 +16230,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			string reduxId = (string.IsNullOrWhiteSpace(fresh.ReduxId) ? "vanilla" : fresh.ReduxId);
 			fresh.CustomizationDraft = edit(fresh.CustomizationDraft ?? BuildDefaultDraft(reduxId, fresh.VersionId));
 			InstallState installState = fresh;
-			installState.PostInstallSha256 = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+			installState.PostInstallSha256 = await Task.Run(() => SealShaAfterWrite(updateRpf));
 			fresh.InstalledAt = DateTime.UtcNow;
 			WriteInstallState(fresh);
 		}
@@ -16624,7 +16651,15 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				result2 = "error";
 			}
 			(long, long, long, long)? legacySanitize = trace.LegacySanitize;
-
+			ReduxTimingRecord reduxTimingRecord = new ReduxTimingRecord
+			{
+				Sanitizer = (flag ? coreReduxResult.Sanitizer : (legacySanitize.HasValue ? "csharp" : "none")),
+				SanitizeMs = (flag ? coreReduxResult.SanitizeMs : (legacySanitize?.Item1 ?? 0)),
+				SanitizeRemoved = (flag ? coreReduxResult.SanitizeRemoved : (legacySanitize?.Item2 ?? 0)),
+				SanitizeShrunk = (flag ? coreReduxResult.SanitizeShrunk : (legacySanitize?.Item3 ?? 0)),
+				SanitizePacks = (flag ? coreReduxResult.SanitizePacks : (legacySanitize?.Item4 ?? 0)),
+				SanitizeRefused = coreReduxResult?.SanitizeRefused
+			};
 			string path;
 			if (!flag)
 			{
@@ -16638,39 +16673,30 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			path = "core";
 			goto IL_01f2;
 			IL_01f2:
-			ReduxTimingRecord reduxTimingRecord = new ReduxTimingRecord
-			{
-				Sanitizer = (flag ? coreReduxResult.Sanitizer : (legacySanitize.HasValue ? "csharp" : "none")),
-				SanitizeMs = (flag ? coreReduxResult.SanitizeMs : (legacySanitize?.Item1 ?? 0)),
-				SanitizeRemoved = (flag ? coreReduxResult.SanitizeRemoved : (legacySanitize?.Item2 ?? 0)),
-				SanitizeShrunk = (flag ? coreReduxResult.SanitizeShrunk : (legacySanitize?.Item3 ?? 0)),
-				SanitizePacks = (flag ? coreReduxResult.SanitizePacks : (legacySanitize?.Item4 ?? 0)),
-				SanitizeRefused = coreReduxResult?.SanitizeRefused,
-				Path = path,
-				Result = result2,
-				Reason = (flag ? null : coreReduxResult?.ReasonKey),
-				ReduxId = trace.ReduxId,
-				ReduxBytes = trace.PatchBytes,
-				TotalMs = trace.Clock.TotalMs,
-				WaitMs = trace.Clock.WaitMs,
-				Stages = trace.Clock.Stages,
-				Substages = trace.Clock.Substages,
-				PatchSource = trace.PatchSource,
-				PatchSet = trace.PatchSet,
-				CleanReason = trace.CleanReason,
-				CleanDetail = trace.CleanDetail,
-				CleanRules = trace.CleanRules,
-				TracerPath = trace.TracerPath,
-				TracerReason = trace.TracerReason,
-				TracerDetail = trace.TracerDetail,
-				CoreMode = coreReduxResult?.Mode,
-				CoreMs = coreReduxResult?.CoreMs ?? 0,
-				CorePhases = coreReduxResult?.Phases ?? Array.Empty<KeyValuePair<string, long>>(),
-				RpfBytesAfter = trace.RpfBytesAfter,
-				MgVersion = SafeAppVersion(),
-				CoreVersion = coreReduxResult?.CoreVersion ?? "",
-				Parts = parts ?? Array.Empty<ReduxTimingPart>()
-			};
+			reduxTimingRecord.Path = path;
+			reduxTimingRecord.Result = result2;
+			reduxTimingRecord.Reason = (flag ? null : coreReduxResult?.ReasonKey);
+			reduxTimingRecord.ReduxId = trace.ReduxId;
+			reduxTimingRecord.ReduxBytes = trace.PatchBytes;
+			reduxTimingRecord.TotalMs = trace.Clock.TotalMs;
+			reduxTimingRecord.WaitMs = trace.Clock.WaitMs;
+			reduxTimingRecord.Stages = trace.Clock.Stages;
+			reduxTimingRecord.Substages = trace.Clock.Substages;
+			reduxTimingRecord.PatchSource = trace.PatchSource;
+			reduxTimingRecord.PatchSet = trace.PatchSet;
+			reduxTimingRecord.CleanReason = trace.CleanReason;
+			reduxTimingRecord.CleanDetail = trace.CleanDetail;
+			reduxTimingRecord.CleanRules = trace.CleanRules;
+			reduxTimingRecord.TracerPath = trace.TracerPath;
+			reduxTimingRecord.TracerReason = trace.TracerReason;
+			reduxTimingRecord.TracerDetail = trace.TracerDetail;
+			reduxTimingRecord.CoreMode = coreReduxResult?.Mode;
+			reduxTimingRecord.CoreMs = coreReduxResult?.CoreMs ?? 0;
+			reduxTimingRecord.CorePhases = coreReduxResult?.Phases ?? Array.Empty<KeyValuePair<string, long>>();
+			reduxTimingRecord.RpfBytesAfter = trace.RpfBytesAfter;
+			reduxTimingRecord.MgVersion = SafeAppVersion();
+			reduxTimingRecord.CoreVersion = coreReduxResult?.CoreVersion ?? "";
+			reduxTimingRecord.Parts = parts ?? Array.Empty<ReduxTimingPart>();
 			ReduxTimingLog.Write(reduxTimingRecord, (string line) =>
 			{
 				SessionLog.Info("core", line);
@@ -18046,9 +18072,10 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			return 0;
 		}
 		ServerRegion region = ServerRegionStore.EffectiveRegion();
+		bool slowChannel = MirrorSelector.SlowChannel;
 		HttpClient http = new HttpClient
 		{
-			Timeout = TimeSpan.FromSeconds(12.0)
+			Timeout = TimeSpan.FromSeconds(slowChannel ? 30 : 12)
 		};
 		string logPath;
 		object logLock;
@@ -18072,7 +18099,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			await PreviewStorage.WhenProbedAsync(TimeSpan.FromSeconds(6.0));
 			Log("[prewarm] хранилище превью " + PreviewStorage.Host + ": " + (PreviewStorage.Usable ? "берём оттуда" : "не отвечает, прежним путём"));
 			fromStorage = 0;
-			SemaphoreSlim sem = new SemaphoreSlim(24);
+			SemaphoreSlim sem = new SemaphoreSlim(slowChannel ? 6 : 24);
 			try
 			{
 				await Task.WhenAll(((IEnumerable<string>)urls).Select((Func<string, Task>)(async (string url) =>
@@ -19081,6 +19108,21 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		});
 	}
 
+	public Task<List<string>> AnnouncementsActiveAsync()
+	{
+		return Task.Run(async () =>
+		{
+			try
+			{
+				return ((await _supabase.RpcSingleAsync<RuntimeConfigRow>("app_runtime_config", new { }))?.Announcements ?? Array.Empty<string>()).Where((string a) => !string.IsNullOrWhiteSpace(a)).Distinct(StringComparer.Ordinal).ToList();
+			}
+			catch (Exception)
+			{
+				return new List<string>();
+			}
+		});
+	}
+
 	public Task<bool> ActivityLogAsync(string eventType, string detail)
 	{
 		return ActivityLogAsync(eventType, detail, null);
@@ -19966,6 +20008,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			catch (Exception ex2)
 			{
 				SessionLog.Error("app-update", "установщик не запустился (" + installerPath + ") - остаёмся работать", ex2);
+				if (AppControlPolicy.LooksBlocked(ex2))
+				{
+					AppControlPolicy.Log("app-update", ex2);
+					return new AppUpdateInstallResultDto(Success: false, AppControlPolicy.ExplainUpdateInstaller(ex2.Message), installerPath);
+				}
 				return new AppUpdateInstallResultDto(Success: false, Loc.T("errors.update.installerDidNotStart", ("reason", ex2.Message), ("installer", installerPath)), installerPath);
 			}
 			Task.Run(async () =>
@@ -22749,12 +22796,15 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private async Task<ResolvedVersion?> ResolveVersionAsync(string reduxId, Guid? versionId)
 	{
-		ReduxItem item = await _catalog.GetByIdAsync(reduxId);
+		Task<ReduxItem?> byIdAsync = _catalog.GetByIdAsync(reduxId);
+		Task<List<ReduxVersion>> versionsTask = _versionsRepo.ListByReduxAsync(reduxId);
+		versionsTask.ContinueWith((Task<List<ReduxVersion>> t) => t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+		ReduxItem item = await byIdAsync;
 		if (item == null)
 		{
 			return null;
 		}
-		List<ReduxVersion> list = await _versionsRepo.ListByReduxAsync(reduxId);
+		List<ReduxVersion> list = await versionsTask;
 		if (list.Count > 0)
 		{
 			ReduxVersion reduxVersion = null;
@@ -23241,7 +23291,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				}
 				try
 				{
-					string postSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					string currentArmorGlbUrl = await ResolveArmorGlbUrlAsync(donorItem, donorReduxId, donorVersionId);
 					InstallState installState = ReadInstallState();
 					WriteInstallState(new InstallState
@@ -23309,7 +23359,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				}
 				try
 				{
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					InstallState installState = ReadInstallState();
 					WriteInstallState(new InstallState
 					{
@@ -24768,7 +24818,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					}
 					try
 					{
-						string postSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+						string postSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 						string currentArmorGlbUrl = await ResolveArmorGlbUrlAsync(item, reduxId, versionId);
 						InstallState installState = ReadInstallState();
 						WriteInstallState(new InstallState
@@ -25371,7 +25421,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						await ReapplyOptimizationModsIfAnyAsync(gtaRoot);
 						try
 						{
-							string text3 = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+							string text3 = await Task.Run(() => SealShaAfterWrite(updateRpf));
 							InstallState installState2 = ReadInstallState();
 							if (installState2 != null && !string.Equals(installState2.PostInstallSha256, text3, StringComparison.OrdinalIgnoreCase))
 							{
@@ -26835,6 +26885,16 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		return false;
 	}
 
+	private static string SealShaAfterWrite(string path)
+	{
+		string lastGtaRoot = _lastGtaRoot;
+		if (string.IsNullOrWhiteSpace(lastGtaRoot) || !string.Equals(Path.GetFullPath(path), Path.GetFullPath(Path.Combine(lastGtaRoot, "update", "update.rpf")), StringComparison.OrdinalIgnoreCase))
+		{
+			return FileShaCache.ComputeSha256Cached(path);
+		}
+		return BackgroundSeal.SealOrDefer(path, "pending-seal-after-reapply");
+	}
+
 	private static void ResealUpdateRpfSha()
 	{
 		try
@@ -26850,14 +26910,24 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				return;
 			}
 			InstallState installState = ReadInstallState();
-			if (installState != null && !string.IsNullOrWhiteSpace(installState.PostInstallSha256))
+			if (installState == null || string.IsNullOrWhiteSpace(installState.PostInstallSha256))
 			{
-				string text = FileShaCache.ComputeSha256Cached(path);
-				if (!string.IsNullOrWhiteSpace(text) && !string.Equals(installState.PostInstallSha256, text, StringComparison.OrdinalIgnoreCase))
+				return;
+			}
+			if (BackgroundSeal.OnSealUnderLock(path, "pending-seal-after-reapply"))
+			{
+				if (!string.Equals(installState.PostInstallSha256, "pending-seal-after-reapply", StringComparison.Ordinal))
 				{
-					installState.PostInstallSha256 = text;
+					installState.PostInstallSha256 = "pending-seal-after-reapply";
 					WriteInstallState(installState);
 				}
+				return;
+			}
+			string text = FileShaCache.ComputeSha256Cached(path);
+			if (!string.IsNullOrWhiteSpace(text) && !string.Equals(installState.PostInstallSha256, text, StringComparison.OrdinalIgnoreCase))
+			{
+				installState.PostInstallSha256 = text;
+				WriteInstallState(installState);
 			}
 		}
 		catch (Exception)
@@ -28099,7 +28169,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 								}
 								try
 								{
-									string text10 = FileShaCache.ComputeSha256Cached(updateRpf);
+									string text10 = SealShaAfterWrite(updateRpf);
 									InstallState installState2 = ReadInstallState();
 									if (installState2 != null && !string.IsNullOrWhiteSpace(installState2.PostInstallSha256) && !string.Equals(installState2.PostInstallSha256, text10, StringComparison.OrdinalIgnoreCase))
 									{
@@ -31447,7 +31517,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				{
 					Minimap = minimap
 				} : new CustomizationDraftDto(reduxId, BaseVersionId: state?.VersionId, Bloodfx: new GenericSettingDto("default", null, null), Crosshair: new GenericSettingDto("default", null, null), Timecycle: new GenericSettingDto("default", null, null), Armor: new GenericSettingDto("default", null, null), Arena: new GenericSettingDto("default", null, null), Minimap: minimap, Tracers: new TracerSettingDto("default", null, null, 255, 255, 255)));
-				string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+				string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 				string reduxId2 = ((!string.IsNullOrWhiteSpace(state?.ReduxId)) ? state.ReduxId : null);
 				WriteInstallState(new InstallState
 				{
@@ -31835,7 +31905,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					if ((object)prevDraft == null)
 					{
 						Guid? versionId = state?.VersionId;
-						customizationDraftDto = BuildDefaultDraft(reduxId, versionId)with
+						customizationDraftDto = BuildDefaultDraft(reduxId, versionId) with
 						{
 							Timecycle = timecycle
 						};
@@ -31848,7 +31918,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						};
 					}
 					CustomizationDraftDto nextDraft = customizationDraftDto;
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = ((!string.IsNullOrWhiteSpace(state?.ReduxId)) ? state.ReduxId : null),
@@ -32196,7 +32266,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 							TimecycleEditJson = null,
 							VisualSettingsEditJson = null
 						};
-						string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+						string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 						WriteInstallState(new InstallState
 						{
 							ReduxId = state?.ReduxId,
@@ -34402,7 +34472,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					if (st != null)
 					{
 						InstallState installState = st;
-						installState.PostInstallSha256 = await Task.Run(() => FileShaCache.ComputeSha256Cached(target));
+						installState.PostInstallSha256 = await Task.Run(() => SealShaAfterWrite(target));
 						WriteInstallState(st);
 					}
 				}
@@ -34972,7 +35042,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						VersionId = st.VersionId
 					};
 					InstallState installState2 = installState;
-					installState2.PostInstallSha256 = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					installState2.PostInstallSha256 = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					installState.InstalledAt = st.InstalledAt;
 					installState.CustomizationDraft = prev with
 					{
@@ -36709,7 +36779,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					{
 						string reduxId = state?.ReduxId ?? "vanilla";
 						Guid? versionId = state?.VersionId;
-						customizationDraftDto2 = BuildDefaultDraft(reduxId, versionId)with
+						customizationDraftDto2 = BuildDefaultDraft(reduxId, versionId) with
 						{
 							Minimap = minimap
 						};
@@ -36722,7 +36792,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						};
 					}
 					CustomizationDraftDto nextDraft = customizationDraftDto2;
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -36912,7 +36982,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						{
 							Minimap = minimap
 						};
-						string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+						string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 						WriteInstallState(new InstallState
 						{
 							ReduxId = state?.ReduxId,
@@ -37030,7 +37100,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						ZapretkiEnabled = zapCarry.On,
 						ZapretkiServer = zapCarry.Server
 					};
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -37507,7 +37577,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						(bool?, bool) tuple3 = ReduxMclChoice.AfterRemove(prevDraft.MclAnalog, prevDraft.MclHatemodsOff, reduxRemoved: true, reduxMclHatemods);
 						bool? analog = tuple3.Item1;
 						bool off = tuple3.Item2;
-						string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+						string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 						WriteInstallState(new InstallState
 						{
 							ReduxId = state?.ReduxId,
@@ -37617,7 +37687,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						FastJoinEnabled = enabled,
 						FastJoinUserInstalled = enabled
 					};
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -37823,7 +37893,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						GreenZoneEnabled = enabled
 					};
 					WriteGreenZoneLook(new ZoneLookDto(string.Equals(gzColor, "#00FF00", StringComparison.OrdinalIgnoreCase) ? null : gzColor, gzOpacity, gzGlow));
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -38066,7 +38136,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					{
 						CarLogosEnabled = enabled
 					};
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -38320,7 +38390,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 							MclHatemodsOff = item2
 						};
 					}
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -38445,6 +38515,13 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		try
 		{
 			CustomizationDraftDto draft = ReadInstallState()?.CustomizationDraft;
+			if ((object)draft == null || draft.MclAnalog != true)
+			{
+				if (((object)draft == null || !draft.MclHatemodsOff) && !(draft?.MclEnabled ?? false))
+				{
+					return;
+				}
+			}
 			OverlayModDetector.DetectResult redux = await ReduxOverlaysForReapplyAsync(updateRpf);
 			ReduxMclChoice.ReapplyPlan plan = ReduxMclChoice.Reapply(redux?.ReduxMclHatemods ?? false, redux?.ReduxMcl ?? false, draft?.MclAnalog, draft?.MclHatemodsOff ?? false, draft?.MclEnabled ?? false);
 			if (plan.PutAnalog)
@@ -38727,7 +38804,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				}
 				try
 				{
-					Remember(await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf)));
+					Remember(await Task.Run(() => SealShaAfterWrite(updateRpf)));
 				}
 				catch (Exception)
 				{
@@ -38976,7 +39053,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 							ReduxOptDonorName = null
 						};
 					}
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -39381,7 +39458,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					{
 						ProstrelEnabled = enabled
 					};
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -40136,7 +40213,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					{
 						NoBackpackEnabled = enabled
 					};
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -40308,33 +40385,31 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			await Task.Run(() =>
 			{
 				Dictionary<string, string> dictionary = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-				string[] coreWeathers = CloudHatPolicy.CoreWeathers;
-				int i;
-				for (i = 0; i < coreWeathers.Length; i++)
+				Dictionary<string, string> dictionary2 = CloudHatPolicy.CoreWeathers.ToDictionary((string w) => w, (string w) => "common/data/timecycle/" + w + ".xml", StringComparer.OrdinalIgnoreCase);
+				Dictionary<string, byte[]> dictionary3 = PatchCustomizationSupport.ExtractManyFromArchive(updateRpf, dictionary2.Values.Append("common/data/clouds.xml"));
+				foreach (var (key, key2) in dictionary2)
 				{
-					string text = coreWeathers[i];
-					byte[] array = PatchCustomizationSupport.TryExtractLiveFileBytes(updateRpf, "common/data/timecycle/" + text + ".xml");
-					if (array != null)
+					if (dictionary3.TryGetValue(key2, out var value))
 					{
-						dictionary[text] = Encoding.UTF8.GetString(array);
+						dictionary[key] = Encoding.UTF8.GetString(value);
 					}
 				}
-				byte[] liveCloudsXml = PatchCustomizationSupport.TryExtractLiveFileBytes(updateRpf, "common/data/clouds.xml");
-				CloudHatPolicy.Verdict verdict = CloudHatPolicy.Decide(dictionary, donorShipsCloudsXml: false, liveCloudsXml);
+				dictionary3.TryGetValue("common/data/clouds.xml", out var value2);
+				CloudHatPolicy.Verdict verdict = CloudHatPolicy.Decide(dictionary, donorShipsCloudsXml: false, value2);
 				if (verdict != CloudHatPolicy.Verdict.None)
 				{
-					byte[] array2 = null;
-					string text2;
+					byte[] array = null;
+					string text3;
 					if (verdict == CloudHatPolicy.Verdict.HideHats)
 					{
-						array2 = CloudHatPolicy.NoHatsCloudsXml();
-						text2 = "небесные облака обнулены, clouds.xml никто не привёз - шапки скрыты";
+						array = CloudHatPolicy.NoHatsCloudsXml();
+						text3 = "небесные облака обнулены, clouds.xml никто не привёз - шапки скрыты";
 					}
 					else
 					{
-						array2 = PatchCustomizationSupport.GetBytesFromArchiveExactPath(Path.Combine(gtaRoot, "common.rpf"), "data/clouds.xml");
-						text2 = "облака нужны - наш clouds.xml без шапок заменён стоковым";
-						if (array2 == null)
+						array = PatchCustomizationSupport.GetBytesFromArchiveExactPath(Path.Combine(gtaRoot, "common.rpf"), "data/clouds.xml");
+						text3 = "облака нужны - наш clouds.xml без шапок заменён стоковым";
+						if (array == null)
 						{
 							SessionLog.Info("timecycle", "сток clouds.xml в common.rpf не найден - наш файл оставлен");
 							return;
@@ -40342,9 +40417,9 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					}
 					bool flag = PatchCustomizationSupport.ReplaceFilesInLiveArchive(updateRpf, new KeyValuePair<string, byte[]>[1]
 					{
-						new KeyValuePair<string, byte[]>("common/data/clouds.xml", array2)
-					}, out i, out List<string> _, addMissingPlainPaths: true);
-					SessionLog.Info("timecycle", flag ? text2 : "clouds.xml: запись в update.rpf не удалась (ArchiveFix)");
+						new KeyValuePair<string, byte[]>("common/data/clouds.xml", array)
+					}, out int _, out List<string> _, addMissingPlainPaths: true);
+					SessionLog.Info("timecycle", flag ? text3 : "clouds.xml: запись в update.rpf не удалась (ArchiveFix)");
 				}
 			});
 		}
@@ -40557,7 +40632,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						BigMapId = row.Id,
 						BigMapName = row.Name
 					};
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -40660,7 +40735,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 							BigMapId = null,
 							BigMapName = null
 						};
-						string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+						string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 						WriteInstallState(new InstallState
 						{
 							ReduxId = state?.ReduxId,
@@ -41323,7 +41398,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						BigMapId = "custom:" + ((!string.IsNullOrWhiteSpace(userMapId)) ? ("user:" + userMapId) : (_mapCreatorBaseId ?? "vanilla")),
 						BigMapName = bigMapName
 					};
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -41582,7 +41657,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					if (st != null)
 					{
 						InstallState installState = st;
-						installState.PostInstallSha256 = await Task.Run(() => FileShaCache.ComputeSha256Cached(target));
+						installState.PostInstallSha256 = await Task.Run(() => SealShaAfterWrite(target));
 						WriteInstallState(st);
 					}
 				}
@@ -41748,7 +41823,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					{
 						SmokeEnabled = enabled
 					};
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -41979,7 +42054,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						NoTracerCategories = (enabled ? string.Join(",", cats) : ""),
 						NoTracerKeepSnipers = (enabled & keepSnipers)
 					};
-					string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					WriteInstallState(new InstallState
 					{
 						ReduxId = state?.ReduxId,
@@ -42821,7 +42896,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				{
 					Crosshair = crosshair
 				} : new CustomizationDraftDto(reduxId, BaseVersionId: state?.VersionId, Bloodfx: new GenericSettingDto("default", null, null), Crosshair: crosshair, Timecycle: new GenericSettingDto("default", null, null), Armor: new GenericSettingDto("default", null, null), Arena: new GenericSettingDto("default", null, null), Minimap: new MinimapSettingDto(Enabled: false, "#34D399", "#60A5FA", "16:9", "default", null, null), Tracers: new TracerSettingDto("default", null, null, 255, 255, 255)));
-				string text5 = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+				string text5 = await Task.Run(() => SealShaAfterWrite(updateRpf));
 				string reduxId2 = ((!string.IsNullOrWhiteSpace(state?.ReduxId)) ? state.ReduxId : null);
 				WriteInstallState(new InstallState
 				{
@@ -43003,7 +43078,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				{
 					Crosshair = crosshair
 				} : new CustomizationDraftDto(reduxId, BaseVersionId: state?.VersionId, Bloodfx: new GenericSettingDto("default", null, null), Crosshair: crosshair, Timecycle: new GenericSettingDto("default", null, null), Armor: new GenericSettingDto("default", null, null), Arena: new GenericSettingDto("default", null, null), Minimap: new MinimapSettingDto(Enabled: false, "#34D399", "#60A5FA", "16:9", "default", null, null), Tracers: new TracerSettingDto("default", null, null, 255, 255, 255)));
-				string postInstallSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+				string postInstallSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 				WriteInstallState(new InstallState
 				{
 					ReduxId = ((!string.IsNullOrWhiteSpace(state?.ReduxId)) ? state.ReduxId : null),
@@ -44096,12 +44171,41 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			{
 				return false;
 			}
-			return Sha256OfFile(text) == Sha256OfFile(packFile);
+			return FilesEqual(text, packFile);
 		}
 		catch (Exception)
 		{
 			return false;
 		}
+	}
+
+	private static bool FilesEqual(string a, string b)
+	{
+		using FileStream fileStream = new FileStream(a, FileMode.Open, FileAccess.Read, FileShare.Read, 1048576, FileOptions.SequentialScan);
+		using FileStream fileStream2 = new FileStream(b, FileMode.Open, FileAccess.Read, FileShare.Read, 1048576, FileOptions.SequentialScan);
+		if (fileStream.Length != fileStream2.Length)
+		{
+			return false;
+		}
+		byte[] array = new byte[1048576];
+		byte[] array2 = new byte[1048576];
+		int num;
+		int num2;
+		do
+		{
+			num = fileStream.ReadAtLeast(array, 1048576, throwOnEndOfStream: false);
+			num2 = fileStream2.ReadAtLeast(array2, 1048576, throwOnEndOfStream: false);
+			if (num != num2)
+			{
+				return false;
+			}
+			if (num == 0)
+			{
+				return true;
+			}
+		}
+		while (array.AsSpan(0, num).SequenceEqual(array2.AsSpan(0, num2)));
+		return false;
 	}
 
 	private static string Sha256OfFile(string path)
@@ -46078,7 +46182,23 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 
 	private static GunpackVariantDto ToGunpackVariantDto(GunpackVariant v)
 	{
-		return new GunpackVariantDto(v.Id, v.GunpackId, v.Name, v.WeaponsRpfUrl, v.WeaponsRpfSize, v.WeaponsRpfSha256, v.PackZipUrl, v.PackZipSize, v.PackZipSha256, v.ManifestUrl, v.CoverUrl, v.IsDefault, v.SortOrder, v.CreatedAt, v.UpdatedAt, v.GunPreviews?.ToDictionary((KeyValuePair<string, VariantGun> kv) => kv.Key, (KeyValuePair<string, VariantGun> kv) => new VariantGunDto(kv.Value.Glb, kv.Value.Webp, kv.Value.DisplayName, kv.Value.Category, kv.Value.WeaponPrefix, kv.Value.Files, kv.Value.SizeBytes, kv.Value.SortOrder)));
+		Guid id = v.Id;
+		string gunpackId = v.GunpackId;
+		string name = v.Name;
+		string weaponsRpfUrl = v.WeaponsRpfUrl;
+		long weaponsRpfSize = v.WeaponsRpfSize;
+		string weaponsRpfSha = v.WeaponsRpfSha256;
+		string? packZipUrl = v.PackZipUrl;
+		long? packZipSize = v.PackZipSize;
+		string? packZipSha = v.PackZipSha256;
+		string? manifestUrl = v.ManifestUrl;
+		string? coverUrl = v.CoverUrl;
+		bool isDefault = v.IsDefault;
+		int sortOrder = v.SortOrder;
+		DateTime createdAt = v.CreatedAt;
+		DateTime updatedAt = v.UpdatedAt;
+		Dictionary<string, VariantGun>? gunPreviews = v.GunPreviews;
+		return new GunpackVariantDto(id, gunpackId, name, weaponsRpfUrl, weaponsRpfSize, weaponsRpfSha, packZipUrl, packZipSize, packZipSha, manifestUrl, coverUrl, isDefault, sortOrder, createdAt, updatedAt, (gunPreviews != null) ? gunPreviews.ToDictionary((KeyValuePair<string, VariantGun> kv) => kv.Key, (KeyValuePair<string, VariantGun> kv) => new VariantGunDto(kv.Value.Glb, kv.Value.Webp, kv.Value.DisplayName, kv.Value.Category, kv.Value.WeaponPrefix, kv.Value.Files, kv.Value.SizeBytes, kv.Value.SortOrder)) : null);
 	}
 
 	private static GunpackGunDto ToGunpackGunDto(GunpackGun g)
@@ -46239,7 +46359,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 		JsonElement payload = JsonSerializer.SerializeToElement(new
 		{
-			knkReticle = SanitizeReticleSpec(spec)with
+			knkReticle = SanitizeReticleSpec(spec) with
 			{
 				Code = ""
 			}
@@ -46283,7 +46403,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				if ((object)reticleSpecDto != null)
 				{
 					string code2 = "KNK-" + (hntCode.Code.StartsWith("HNT-", StringComparison.OrdinalIgnoreCase) ? hntCode.Code.Substring(4) : hntCode.Code);
-					return SanitizeReticleSpec(reticleSpecDto)with
+					return SanitizeReticleSpec(reticleSpecDto) with
 					{
 						Code = code2
 					};
@@ -49247,11 +49367,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				applied = source.Select(PcDiagTweakTitle).ToList(),
 				gameSettingsHeadroomPercent = ((pcDiagFindingDto != null && pcDiagFindingDto.Data.TryGetValue("gain", out string value)) ? value : null),
 				question = (string.IsNullOrWhiteSpace(question) ? null : question),
-				history = history?.Select((PcDiagAiMsgDto h) => new
+				history = ((history != null) ? history.Select((PcDiagAiMsgDto h) => new
 				{
 					role = h.Role,
 					text = h.Text
-				}).ToList()
+				}).ToList() : null)
 			};
 			return await _supabase.PcDiagAiAsync(payload);
 		}
@@ -51289,31 +51409,27 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					await CustomRoadsPlaceGate.WaitAsync();
 					try
 					{
-						try
+						if (RoadsPlaces.TryCached(gtaRoot, b, place) != null)
 						{
-							if (RoadsPlaces.TryCached(gtaRoot, b, place) != null)
-							{
-								goto end_IL_00b9;
-							}
-							if (inv == null)
-							{
-								inv = LoadCustomRoadsInventory(gtaRoot, b, packInstalled);
-							}
-							if (ix == null)
-							{
-								ix = RoadsGameIndex.Build(gtaRoot, b, packInstalled, null, RoadsPlaces.Wanted(places));
-							}
-							RoadsPlaces.Export(gtaRoot, b, packInstalled, place, inv, CustomRoadsPlaceProgress(place.Id), default, (string s) =>
-							{
-							}, ix);
-							goto end_IL_00b9_2;
-							end_IL_00b9:;
+							goto end_IL_00b9;
 						}
-						catch (Exception)
+						if (inv == null)
 						{
-							goto end_IL_00b9_2;
+							inv = LoadCustomRoadsInventory(gtaRoot, b, packInstalled);
 						}
-						end_IL_00b9_2:;
+						if (ix == null)
+						{
+							ix = RoadsGameIndex.Build(gtaRoot, b, packInstalled, null, RoadsPlaces.Wanted(places));
+						}
+						RoadsPlaces.Export(gtaRoot, b, packInstalled, place, inv, CustomRoadsPlaceProgress(place.Id), default, (string s) =>
+						{
+						}, ix);
+						continue;
+						end_IL_00b9:;
+					}
+					catch (Exception)
+					{
+						continue;
 					}
 					finally
 					{
@@ -53789,7 +53905,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			SessionLog.Info("fx-workshop", what + ": " + (fxApplyOutcome.Nothing ? "записывать нечего" : $"ядер {fxApplyOutcome.Cores}, мет {fxApplyOutcome.Metas}, стволов {fxApplyOutcome.Weapons}"));
 			string detailMessage = done ?? (string.IsNullOrWhiteSpace(fxApplyOutcome.Body) ? fxApplyOutcome.Message : (fxApplyOutcome.Message + ". " + fxApplyOutcome.Body));
 			EmitInstallProgress(key, pretty, "done", 100, null, detailMessage);
-			return (done == null) ? FxResult(fxApplyOutcome) : FxResult(fxApplyOutcome)with
+			return (done == null) ? FxResult(fxApplyOutcome) : FxResult(fxApplyOutcome) with
 			{
 				ErrorMessage = done
 			};
@@ -55296,8 +55412,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				value2.WriteTo(w);
 			}
 			w.WriteEndObject();
-			w.WriteNumber("guns", tracers.Weapons.Count((KeyValuePair<string, string> kv) => kv.Value != "none"));
-			w.WriteNumber("noneGuns", tracers.Weapons.Count((KeyValuePair<string, string> kv) => kv.Value == "none"));
+			w.WriteNumber("guns", Enumerable.Count(tracers.Weapons, (KeyValuePair<string, string> kv) => kv.Value != "none"));
+			w.WriteNumber("noneGuns", Enumerable.Count(tracers.Weapons, (KeyValuePair<string, string> kv) => kv.Value == "none"));
 			w.WriteStartObject("lookGuns");
 			foreach (IGrouping<string, string> item in tracers.Weapons.Values.Where((string v) => v != "none").GroupBy((string v) => v, StringComparer.Ordinal))
 			{
@@ -56654,7 +56770,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			});
 			fresh.CustomizationDraft = customizationDraftDto2;
 			InstallState installState = fresh;
-			installState.PostInstallSha256 = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+			installState.PostInstallSha256 = await Task.Run(() => SealShaAfterWrite(updateRpf));
 			fresh.InstalledAt = DateTime.UtcNow;
 			WriteInstallState(fresh);
 		}
@@ -57827,7 +57943,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				{
 					continue;
 				}
-				int stations = source.Count((GasSignCatalog.Station st) => st.Sheets.Contains(s.Id, StringComparer.OrdinalIgnoreCase));
+				int stations = Enumerable.Count(source, (GasSignCatalog.Station st) => st.Sheets.Contains(s.Id, StringComparer.OrdinalIgnoreCase));
 				foreach (GasSignCatalog.Area area in s.Areas)
 				{
 					list.Add(new GasSignAreaDto(GasSignCatalog.AreaKey(s, area), s.Id, s.Texture, area.Label, area.Uv, area.Aspect, area.Bg, area.Fg, area.Far, stations));
@@ -59009,7 +59125,8 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					return new InjectResultDto(Success: false, errorMessage, null);
 				}
 				string text = WeaponDefaultComponents.Decode(array, out var bom);
-				WeaponDefaultComponents.Point point = WeaponDefaultComponents.ParsePoints(text, entry.Weapon)?.FirstOrDefault((WeaponDefaultComponents.Point p) => p.Bone.Equals(bone, StringComparison.OrdinalIgnoreCase));
+				IReadOnlyList<WeaponDefaultComponents.Point> readOnlyList = WeaponDefaultComponents.ParsePoints(text, entry.Weapon);
+				WeaponDefaultComponents.Point point = ((readOnlyList != null) ? readOnlyList.FirstOrDefault((WeaponDefaultComponents.Point p) => p.Bone.Equals(bone, StringComparison.OrdinalIgnoreCase)) : null);
 				if ((object)point == null)
 				{
 					string errorMessage2 = Loc.T("errors.weaponDefaults.noMeta");
@@ -59341,7 +59458,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 		List<(WavPcm, GunSoundMixLayer)> list = new List<(WavPcm, GunSoundMixLayer)>();
 		GunSoundMixLayerDto main = mix.Main;
-		list.Add((item, ((object)main != null) ? ToCoreLayer(main)with
+		list.Add((item, ((object)main != null) ? ToCoreLayer(main) with
 		{
 			Role = "body"
 		} : new GunSoundMixLayer
@@ -62841,7 +62958,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			list.AddRange(list2.Take(30));
 			if (list2.Count > 30)
 			{
-				list.Add(list2[0]with
+				list.Add(list2[0] with
 				{
 					Name = $"+{list2.Count - 30}"
 				});
@@ -63791,7 +63908,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			return (Ok: false, Error: "data");
 		case "minimapMarkers":
 		{
-			MinimapMarkersToolDto minimapMarkersToolDto = data?.Deserialize<MinimapMarkersToolDto>(_hntJsonOpts);
+			MinimapMarkersToolDto minimapMarkersToolDto = (data.HasValue ? data.GetValueOrDefault().Deserialize<MinimapMarkersToolDto>(_hntJsonOpts) : null);
 			if ((object)minimapMarkersToolDto == null)
 			{
 				return (Ok: false, Error: "data");
@@ -63859,7 +63976,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			goto IL_14ee;
 		case "gunSounds":
 		{
-			Dictionary<string, GunSoundSelectionEntryDto> dictionary = data?.Deserialize<Dictionary<string, GunSoundSelectionEntryDto>>(_hntJsonOpts);
+			Dictionary<string, GunSoundSelectionEntryDto> dictionary = (data.HasValue ? data.GetValueOrDefault().Deserialize<Dictionary<string, GunSoundSelectionEntryDto>>(_hntJsonOpts) : null);
 			return (dictionary == null || dictionary.Count <= 0) ? (Ok: false, Error: "data") : R(await GunSoundApplyAsync(dictionary, it.Id, it.Name));
 		}
 		case "reshade":
@@ -64781,13 +64898,10 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 	{
 		return (from p in ArenaPlaces
 			where p != except
-			select (p: p, s: ReadArenaState(p)) into x
-			where !string.IsNullOrEmpty(x.s.Installed)
-			orderby x.s.InstalledAt ?? DateTime.MinValue
-			select x).Select(((ArenaPlaceSpec p, ArenaStateFile s) x) =>
-		{
-			return new MajesticEntry { Sp = x.p };
-		}).ToList();
+			let state = ReadArenaState(p)
+			where !string.IsNullOrEmpty(state.Installed)
+			orderby state.InstalledAt ?? DateTime.MinValue
+			select new MajesticEntry { Sp = p }).ToList();
 	}
 
 	private async Task<List<MajesticEntry>> MajesticResolveAsync(string gtaRoot, string updateRpf, List<MajesticEntry> entries, MajesticDlcSig? sig, string work)
@@ -67389,7 +67503,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			{
 				return hashSet != null && DlcListEditor.HasItem(updateRpf, MappingDlc.DlcListItem) != false && hashSet.Any(Placed);
 			}
-			return hashSet2?.Any((string f) => Placed(f) && File.Exists(MappingArchivePath(Path.GetFileNameWithoutExtension(f)))) ?? false;
+			return hashSet2 != null && hashSet2.Any((string f) => Placed(f) && File.Exists(MappingArchivePath(Path.GetFileNameWithoutExtension(f))));
 			bool Placed(string f)
 			{
 				if (state.ContainsKey(Path.GetFileNameWithoutExtension(f)))
@@ -69280,7 +69394,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			InstallState installState = ReadInstallState();
 			if (installState != null)
 			{
-				installState.PostInstallSha256 = FileShaCache.ComputeSha256Cached(updateRpf);
+				installState.PostInstallSha256 = SealShaAfterWrite(updateRpf);
 				installState.InstalledAt = DateTime.UtcNow;
 				WriteInstallState(installState);
 			}
@@ -69968,7 +70082,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		catch
 		{
 		}
-		Dictionary<string, string> previewVariants2 = previewVariants?.Where((KeyValuePair<string, string> kv) => !kv.Key.StartsWith("meta.", StringComparison.Ordinal) || kv.Key.EndsWith(".origin", StringComparison.Ordinal)).ToDictionary((KeyValuePair<string, string> kv) => kv.Key, (KeyValuePair<string, string> kv) => kv.Value);
+		Dictionary<string, string> previewVariants2 = ((previewVariants != null) ? previewVariants.Where((KeyValuePair<string, string> kv) => !kv.Key.StartsWith("meta.", StringComparison.Ordinal) || kv.Key.EndsWith(".origin", StringComparison.Ordinal)).ToDictionary((KeyValuePair<string, string> kv) => kv.Key, (KeyValuePair<string, string> kv) => kv.Value) : null);
 		int.TryParse(Meta(previewVariants, "sort"), out var result);
 		return new MarkerPresetDto(r.Id, Meta(previewVariants, "kind") ?? "set", r.Name, Meta(previewVariants, "sourceType") ?? "library", Meta(previewVariants, "sourceId"), Meta(previewVariants, "sourceName") ?? r.Name, r.Author ?? "", r.PreviewUrl ?? "", previewVariants2, defaults, result, Meta(previewVariants, "hasArrow") != "0", Meta(previewVariants, "hasGroup") != "0", Meta(previewVariants, "hasPointer") != "0");
 	}
@@ -70550,7 +70664,15 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 						if ((object)m?.Small != null)
 						{
 							MinimapHudShotDto small = m.Small with { Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(pngS)) };
-							MinimapHudShotDto big = m.Big != null && File.Exists(pngB) ? m.Big with { Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(pngB)) } : null;
+							MinimapHudShotDto big;
+							if ((object)m.Big != null && File.Exists(pngB))
+							{
+								big = m.Big with { Url = BridgeResources.PutPng(await File.ReadAllBytesAsync(pngB)) };
+							}
+							else
+							{
+								big = null;
+							}
 							dto = m with { Small = small, Big = big };
 						}
 					}
@@ -71105,7 +71227,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		}
 		markersToolState.Copies = list4;
 		markersToolState.WorldCopies = list5;
-		markersToolState.Settings = settings is null ? null : settings with { };
+		markersToolState.Settings = (((object)settings == null) ? null : settings with { });
 		SaveMarkersTool(markersToolState);
 		if (num > 0 && text != null)
 		{
@@ -71294,7 +71416,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		{
 			return new InjectResultDto(Success: false, Loc.T("error.mapping.workNotFound"), null);
 		}
-		MinimapMarkersToolDto minimapMarkersToolDto2 = MarkersToolFromPortable(minimapMarkersToolDto)with
+		MinimapMarkersToolDto minimapMarkersToolDto2 = MarkersToolFromPortable(minimapMarkersToolDto) with
 		{
 			WorkId = w.Id,
 			WorkName = w.Name
@@ -73719,7 +73841,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				ReduxOptOff = (reduxOptOff ?? customizationDraftDto.ReduxOptOff)
 			};
 			InstallState installState = fresh;
-			installState.PostInstallSha256 = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+			installState.PostInstallSha256 = await Task.Run(() => SealShaAfterWrite(updateRpf));
 			fresh.InstalledAt = DateTime.UtcNow;
 			WriteInstallState(fresh);
 		}
@@ -74254,7 +74376,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			if (fresh != null)
 			{
 				InstallState installState = fresh;
-				installState.PostInstallSha256 = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+				installState.PostInstallSha256 = await Task.Run(() => SealShaAfterWrite(updateRpf));
 				WriteInstallState(fresh);
 			}
 		}
@@ -74542,7 +74664,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				ReduxOptOff = (reduxOptOff ?? customizationDraftDto.ReduxOptOff)
 			};
 			InstallState installState = fresh;
-			installState.PostInstallSha256 = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+			installState.PostInstallSha256 = await Task.Run(() => SealShaAfterWrite(updateRpf));
 			fresh.InstalledAt = DateTime.UtcNow;
 			WriteInstallState(fresh);
 		}
@@ -74969,7 +75091,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 			{
 				ReduxId = installState?.ReduxId,
 				VersionId = installState?.VersionId,
-				PostInstallSha256 = ((refreshShaOf != null) ? FileShaCache.ComputeSha256Cached(refreshShaOf) : installState?.PostInstallSha256),
+				PostInstallSha256 = ((refreshShaOf != null) ? SealShaAfterWrite(refreshShaOf) : installState?.PostInstallSha256),
 				InstalledAt = ((refreshShaOf != null) ? DateTime.UtcNow : (installState?.InstalledAt ?? DateTime.UtcNow)),
 				CustomizationDraft = customizationDraft,
 				CurrentArmorId = installState?.CurrentArmorId,
@@ -76196,7 +76318,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 					}
 					await Task.Run((Action)undo.Commit);
 				}
-				Console.WriteLine($"[Тату и макияж] включено {works.Count((OverlayWork w) => w.Installed)}, rpf {rpf?.Length ?? 0:N0} б");
+				Console.WriteLine($"[Тату и макияж] включено {Enumerable.Count(works, (OverlayWork w) => w.Installed)}, rpf {rpf?.Length ?? 0:N0} б");
 				OverlayWorks.WriteBuilt(OverlayWorks.Signature(works));
 				EmitInstallProgress("overlays", pretty, "done", 100, null);
 				return new InjectResultDto(Success: true, null, null);
@@ -76550,11 +76672,11 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				PauseMapZoomService.Level[] array2 = PauseMapZoomService.ReadLevels(live);
 				if (array2 != null)
 				{
-					array2[0] = array2[0]with
+					array2[0] = array2[0] with
 					{
 						Scale = value2[0]
 					};
-					array2[1] = array2[1]with
+					array2[1] = array2[1] with
 					{
 						Scale = value2[1]
 					};
@@ -77153,37 +77275,33 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				}
 				try
 				{
-					try
+					if (_placeBaseTouched.TryGetValue(sp.Id, out var value2) && (double)(Environment.TickCount64 - value2) < PlaceBaseIdle.TotalMilliseconds)
 					{
-						if (_placeBaseTouched.TryGetValue(sp.Id, out var value2) && (double)(Environment.TickCount64 - value2) < PlaceBaseIdle.TotalMilliseconds)
-						{
-							goto end_IL_01dc;
-						}
-						long size = 0L;
-						foreach (string dir in dirs)
-						{
-							try
-							{
-								size += new DirectoryInfo(dir).EnumerateFiles("*", SearchOption.AllDirectories).Sum((FileInfo f) => f.Length);
-							}
-							catch
-							{
-							}
-							await Task.Run(() =>
-							{
-								Directory.Delete(dir, recursive: true);
-							});
-						}
-						_placeBaseTouched.TryRemove(sp.Id, out var _);
-						SessionLog.Info(sp.Id, $"основа места удалена: не открывали {PlaceBaseIdle.TotalMinutes:0} мин, не стоит и без черновика ({size / 1024 / 1024} МБ)");
-						goto end_IL_01d8;
-						end_IL_01dc:;
+						goto end_IL_01dc;
 					}
-					catch (Exception)
+					long size = 0L;
+					foreach (string dir in dirs)
 					{
-						goto end_IL_01d8;
+						try
+						{
+							size += new DirectoryInfo(dir).EnumerateFiles("*", SearchOption.AllDirectories).Sum((FileInfo f) => f.Length);
+						}
+						catch
+						{
+						}
+						await Task.Run(() =>
+						{
+							Directory.Delete(dir, recursive: true);
+						});
 					}
-					end_IL_01d8:;
+					_placeBaseTouched.TryRemove(sp.Id, out var _);
+					SessionLog.Info(sp.Id, $"основа места удалена: не открывали {PlaceBaseIdle.TotalMinutes:0} мин, не стоит и без черновика ({size / 1024 / 1024} МБ)");
+					continue;
+					end_IL_01dc:;
+				}
+				catch (Exception)
+				{
+					continue;
 				}
 				finally
 				{
@@ -80529,7 +80647,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		});
 		Try(() =>
 		{
-			int num = OtherTweaksService.All.Count((OtherTweaksService.Tweak t) => OtherTweaksService.HasOurState(OtherTweaksStateDir, t));
+			int num = Enumerable.Count(OtherTweaksService.All, (OtherTweaksService.Tweak t) => OtherTweaksService.HasOurState(OtherTweaksStateDir, t));
 			if (num > 0)
 			{
 				items.Add(new ReturnSummaryItem
@@ -82430,7 +82548,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		CustomizationDraftDto arg = state.CustomizationDraft ?? BuildDefaultDraft(string.IsNullOrEmpty(state.ReduxId) ? "vanilla" : state.ReduxId, state.VersionId);
 		state.CustomizationDraft = edit(arg);
 		InstallState installState = state;
-		installState.PostInstallSha256 = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+		installState.PostInstallSha256 = await Task.Run(() => SealShaAfterWrite(updateRpf));
 		state.InstalledAt = DateTime.UtcNow;
 		WriteInstallState(state);
 	}
@@ -82614,7 +82732,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 		string cardName = b.CardName;
 		if (cardName != null)
 		{
-			int num = parts.Count((ReduxTimingPart p) => !p.Ok);
+			int num = Enumerable.Count(parts, (ReduxTimingPart p) => !p.Ok);
 			EmitInstallProgress(b.ReduxId, cardName, "done", 100, null, (num > 0) ? Loc.T("progress.svoy.buildDoneFailed", ("count", num)) : Loc.T("progress.svoy.buildDone"));
 		}
 	}
@@ -89704,7 +89822,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				});
 				gi = index;
 				HashSet<string> quiet = AmbientReplaceService.SilenceKeys(journal);
-				int muted = fits.Count((AmbientWorkFit f) => quiet.Contains(f.Key));
+				int muted = Enumerable.Count(fits, (AmbientWorkFit f) => quiet.Contains(f.Key));
 				if (muted > 0)
 				{
 					warnings.Insert(0, Loc.T("errors.ambientWork.muted", ("count", muted), ("tweak", Loc.T("progress.display.tweak.ambience"))));
@@ -90126,7 +90244,7 @@ internal sealed class AppBridge : IArmorEditorBridge, IAppBridge, IFxWorkshopBri
 				}
 				try
 				{
-					string postSha = await Task.Run(() => FileShaCache.ComputeSha256Cached(updateRpf));
+					string postSha = await Task.Run(() => SealShaAfterWrite(updateRpf));
 					PersistZalazyDraft((CustomizationDraftDto d) => d with
 					{
 						ZapretkiEnabled = enabled,

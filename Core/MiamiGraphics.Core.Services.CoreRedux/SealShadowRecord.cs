@@ -7,23 +7,23 @@ namespace MiamiGraphics.Core.Services.CoreRedux;
 
 public sealed class SealShadowRecord
 {
-	public string At { get; init; } = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffZ");
+	public string At { get; set; } = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffZ");
 
-	public string Name { get; init; } = "";
+	public string Name { get; set; } = "";
 
-	public long Bytes { get; init; }
+	public long Bytes { get; set; }
 
 	public string Result { get; set; } = "";
 
-	public string? AfVia { get; init; }
+	public string? AfVia { get; set; }
 
-	public bool? AfOk { get; init; }
+	public bool? AfOk { get; set; }
 
-	public long AfMs { get; init; } = -1L;
+	public long AfMs { get; set; } = -1L;
 
 	public long CoreMs { get; set; } = -1L;
 
-	public long CopyMs { get; init; }
+	public long CopyMs { get; set; }
 
 	public bool? CoreChanged { get; set; }
 

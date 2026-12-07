@@ -4,27 +4,27 @@ namespace MiamiGraphics.Core.Services.Billboards;
 
 public sealed class ResTexture
 {
-	public string Name { get; init; } = "";
+	public string Name { get; set; } = "";
 
-	public ResTexFormat Format { get; init; }
+	public ResTexFormat Format { get; set; }
 
-	public uint RawFormat { get; init; }
+	public uint RawFormat { get; set; }
 
-	public int Width { get; init; }
+	public int Width { get; set; }
 
-	public int Height { get; init; }
+	public int Height { get; set; }
 
-	public int Levels { get; init; }
+	public int Levels { get; set; }
 
-	public int DataOffset { get; init; }
+	public int DataOffset { get; set; }
 
-	public int Bytes { get; init; }
+	public int Bytes { get; set; }
 
 	public int Writable { get; internal set; }
 
-	public int[] LevelOffsets { get; init; } = Array.Empty<int>();
+	public int[] LevelOffsets { get; set; } = Array.Empty<int>();
 
-	public int[] LevelBytes { get; init; } = Array.Empty<int>();
+	public int[] LevelBytes { get; set; } = Array.Empty<int>();
 
 	public override string ToString()
 	{

@@ -20,24 +20,24 @@ public static class AnimatedGunpackService
 {
 	public sealed class BundleLayout
 	{
-		public string Root { get; init; } = string.Empty;
+		public string Root { get; set; } = string.Empty;
 
-		public List<string> Files { get; init; } = new List<string>();
+		public List<string> Files { get; set; } = new List<string>();
 
-		public List<string> Ignored { get; init; } = new List<string>();
+		public List<string> Ignored { get; set; } = new List<string>();
 
-		public bool HasRootRecipe { get; init; }
+		public bool HasRootRecipe { get; set; }
 	}
 
 	public sealed class Result
 	{
-		public bool Success { get; init; }
+		public bool Success { get; set; }
 
-		public string Error { get; init; } = string.Empty;
+		public string Error { get; set; } = string.Empty;
 
-		public List<string> Warnings { get; init; } = new List<string>();
+		public List<string> Warnings { get; set; } = new List<string>();
 
-		public int Touched { get; init; }
+		public int Touched { get; set; }
 
 		public static Result Fail(string error)
 		{

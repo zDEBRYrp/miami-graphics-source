@@ -231,9 +231,7 @@ public static class VegetationColour
 		{
 			byte[] a = HexBytes(look.Colour);
 			byte[] b = HexBytes(look.Colour2);
-			double A(int i) => a[i] / 255.0;
-			double B(int i) => b[i] / 255.0;
-			return ToBytes((R: A(0) + (B(0) - A(0)) * num, G: A(1) + (B(1) - A(1)) * num, B: A(2) + (B(2) - A(2)) * num));
+			return ToBytes((R: a[0] + (b[0] - a[0]) * num, G: a[1] + (b[1] - a[1]) * num, B: a[2] + (b[2] - a[2]) * num));
 		}
 		case "rainbow":
 			return ToBytes(EffectHslToRgb((double)look.Shift / 360.0 + num, 0.9, 0.55));

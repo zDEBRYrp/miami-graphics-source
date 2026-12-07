@@ -5,9 +5,9 @@ namespace MiamiGraphics.Core.Services.Armor;
 
 public sealed class PedAnimClip
 {
-	public string Name { get; init; } = "idle";
+	public string Name { get; set; } = "idle";
 
-	public float[] Times { get; init; } = Array.Empty<float>();
+	public float[] Times { get; set; } = Array.Empty<float>();
 
 	public SortedDictionary<int, float[]> Rotations { get; } = new SortedDictionary<int, float[]>();
 

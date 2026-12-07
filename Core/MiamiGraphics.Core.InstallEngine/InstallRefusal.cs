@@ -5,7 +5,7 @@ namespace MiamiGraphics.Core.InstallEngine;
 
 public sealed record InstallRefusal(string Code, string? Entry = null, string? Detail = null)
 {
-	public string? Kind { get; init; }
+	public string? Kind { get; set; }
 
 	public string Message
 	{

@@ -214,7 +214,7 @@ public static class VegCoreShadow
 			}
 			byte[] json = PlanJson(plan, inv);
 			List<(string Name, string Kind, string Parts)> jobs = plan.Jobs.Select((VegJob j) => (Name: j.Name, Kind: j.Kind.ToString().ToLowerInvariant(), Parts: string.Join(",", j.Parts))).ToList();
-			int needs = plan.Jobs.Count(NeedsGreen);
+			int needs = Enumerable.Count(plan.Jobs, NeedsGreen);
 			int missing = plan.Missing.Count;
 			Dictionary<string, int> byKind = (from j in plan.Jobs
 				group j by j.Kind.ToString().ToLowerInvariant()).ToDictionary((IGrouping<string, VegJob> g) => g.Key, (IGrouping<string, VegJob> g) => g.Count());

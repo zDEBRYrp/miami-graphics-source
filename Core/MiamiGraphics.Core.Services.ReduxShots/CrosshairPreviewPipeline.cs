@@ -10,13 +10,13 @@ public static class CrosshairPreviewPipeline
 
 	public sealed class Output
 	{
-		public required string Card { get; init; }
+		public required string Card { get; set; }
 
-		public required Dictionary<string, string> Variants { get; init; }
+		public required Dictionary<string, string> Variants { get; set; }
 
-		public bool Kill { get; init; }
+		public bool Kill { get; set; }
 
-		public required List<string> Notes { get; init; }
+		public required List<string> Notes { get; set; }
 	}
 
 	public static Inputs? ResolveInputs(string workDir, string scratch)
@@ -66,9 +66,23 @@ public static class CrosshairPreviewPipeline
 		{
 			Card = card,
 			Variants = dictionary,
-			Notes = list,
-			Kill = crosshairLayers.KillFx?.Frames?.Count > 0
+			Notes = list
 		};
+		CrosshairLayers.Kill killFx2 = crosshairLayers.KillFx;
+		int kill;
+		if ((object)killFx2 != null)
+		{
+			List<CrosshairLayers.KillFrame> frames = killFx2.Frames;
+			if (frames != null)
+			{
+				kill = ((frames.Count > 0) ? 1 : 0);
+				goto IL_0294;
+			}
+		}
+		kill = 0;
+		goto IL_0294;
+		IL_0294:
+		output.Kill = (byte)kill != 0;
 		return output;
 	}
 }

@@ -144,21 +144,33 @@ public static class GameProcessWatcher
 
 	public static bool RockstarLauncherRunning()
 	{
+		bool flag = false;
 		try
 		{
-			string[] array = new string[3] { "Launcher", "RockstarService", "PlayGTAV" };
-			for (int i = 0; i < array.Length; i++)
+			Process[] processes = Process.GetProcesses();
+			foreach (Process process in processes)
 			{
-				if (Process.GetProcessesByName(array[i]).Length != 0)
+				try
 				{
-					return true;
+					if (!flag)
+					{
+						string processName = process.ProcessName;
+						flag = processName.Equals("Launcher", StringComparison.OrdinalIgnoreCase) || processName.Equals("RockstarService", StringComparison.OrdinalIgnoreCase) || processName.Equals("PlayGTAV", StringComparison.OrdinalIgnoreCase);
+					}
+				}
+				catch
+				{
+				}
+				finally
+				{
+					process.Dispose();
 				}
 			}
 		}
 		catch
 		{
 		}
-		return false;
+		return flag;
 	}
 
 	public static int? FindGameProcess()

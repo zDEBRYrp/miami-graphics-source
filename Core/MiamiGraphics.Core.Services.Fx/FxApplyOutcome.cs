@@ -2,21 +2,21 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxApplyOutcome
 {
-	public bool Success { get; init; }
+	public bool Success { get; set; }
 
-	public string? ErrorMessage { get; init; }
+	public string? ErrorMessage { get; set; }
 
-	public string Message { get; init; } = "";
+	public string Message { get; set; } = "";
 
-	public string? Body { get; init; }
+	public string? Body { get; set; }
 
-	public FxVerifyResult? Verify { get; init; }
+	public FxVerifyResult? Verify { get; set; }
 
-	public int Cores { get; init; }
+	public int Cores { get; set; }
 
-	public int Metas { get; init; }
+	public int Metas { get; set; }
 
-	public int Weapons { get; init; }
+	public int Weapons { get; set; }
 
-	public bool Nothing { get; init; }
+	public bool Nothing { get; set; }
 }

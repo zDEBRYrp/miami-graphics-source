@@ -26,76 +26,76 @@ public static class ArenaSceneExporter
 {
 	public sealed class ExternalModel
 	{
-		public string? Name { get; init; }
+		public string? Name { get; set; }
 
-		public string? TxdName { get; init; }
+		public string? TxdName { get; set; }
 
-		public DrawableBase Drawable { get; init; }
+		public DrawableBase Drawable { get; set; }
 
-		public Dictionary<string, Texture> Textures { get; init; } = new Dictionary<string, Texture>(StringComparer.OrdinalIgnoreCase);
+		public Dictionary<string, Texture> Textures { get; set; } = new Dictionary<string, Texture>(StringComparer.OrdinalIgnoreCase);
 	}
 
 	public sealed class GameTxdSource
 	{
-		public Func<uint, string?> NameOf { get; init; } = (uint _) => (string?)null;
+		public Func<uint, string?> NameOf { get; set; } = (uint _) => (string?)null;
 
-		public Func<string, string?> ParentOf { get; init; } = (string _) => (string?)null;
+		public Func<string, string?> ParentOf { get; set; } = (string _) => (string?)null;
 
-		public Func<string, YtdFile?> Load { get; init; } = (string _) => (YtdFile?)null;
+		public Func<string, YtdFile?> Load { get; set; } = (string _) => (YtdFile?)null;
 	}
 
 	public sealed class Options
 	{
-		public int MaxTextureSize { get; init; } = 1024;
+		public int MaxTextureSize { get; set; } = 1024;
 
-		public int MaxClipTextureSize { get; init; } = 4096;
+		public int MaxClipTextureSize { get; set; } = 4096;
 
-		public int WebpQuality { get; init; } = 82;
+		public int WebpQuality { get; set; } = 82;
 
-		public int AnimFps { get; init; } = 24;
+		public int AnimFps { get; set; } = 24;
 
-		public Func<uint, string, ExternalModel?>? ResolveExternal { get; init; }
+		public Func<uint, string, ExternalModel?>? ResolveExternal { get; set; }
 
-		public IReadOnlyList<ArenaEntity>? ExtraEntities { get; init; }
+		public IReadOnlyList<ArenaEntity>? ExtraEntities { get; set; }
 
-		public bool OnlyExtra { get; init; }
+		public bool OnlyExtra { get; set; }
 
-		public Action<string>? Log { get; init; }
+		public Action<string>? Log { get; set; }
 
-		public bool HdTextures { get; init; }
+		public bool HdTextures { get; set; }
 
-		public bool TerrainLayers { get; init; }
+		public bool TerrainLayers { get; set; }
 
-		public int MaxOverlayTextureSize { get; init; }
+		public int MaxOverlayTextureSize { get; set; }
 
-		public Func<string, int>? MaxTextureFor { get; init; }
+		public Func<string, int>? MaxTextureFor { get; set; }
 
-		public Func<string, string?, bool>? SkipOutside { get; init; }
+		public Func<string, string?, bool>? SkipOutside { get; set; }
 
-		public (global::System.Numerics.Vector2 center, float radius)? OutsideNear { get; init; }
+		public (global::System.Numerics.Vector2 center, float radius)? OutsideNear { get; set; }
 
-		public Func<ArenaEntity, bool>? OutsideKeep { get; init; }
+		public Func<ArenaEntity, bool>? OutsideKeep { get; set; }
 
-		public bool ExtraIsStreet { get; init; }
+		public bool ExtraIsStreet { get; set; }
 
-		public IReadOnlySet<string>? StreetOwn { get; init; }
+		public IReadOnlySet<string>? StreetOwn { get; set; }
 
-		public Func<ArenaEntity, bool>? ExtraOwn { get; init; }
+		public Func<ArenaEntity, bool>? ExtraOwn { get; set; }
 
-		public GameTxdSource? GameTxds { get; init; }
+		public GameTxdSource? GameTxds { get; set; }
 
-		public int Format { get; init; } = 3;
+		public int Format { get; set; } = 3;
 
-		public PlaceBaseV4.Settings V4 { get; init; } = new PlaceBaseV4.Settings();
+		public PlaceBaseV4.Settings V4 { get; set; } = new PlaceBaseV4.Settings();
 	}
 
 	internal sealed class SkinRig
 	{
-		public NodeBuilder[] Joints { get; init; } = Array.Empty<NodeBuilder>();
+		public NodeBuilder[] Joints { get; set; } = Array.Empty<NodeBuilder>();
 
-		public Matrix4x4[] InverseBind { get; init; } = Array.Empty<Matrix4x4>();
+		public Matrix4x4[] InverseBind { get; set; } = Array.Empty<Matrix4x4>();
 
-		public double Loop { get; init; }
+		public double Loop { get; set; }
 	}
 
 	internal sealed class Params
@@ -1426,7 +1426,7 @@ public static class ArenaSceneExporter
 		{
 			global::System.Numerics.Vector3 vector = new global::System.Numerics.Vector3(l.Position.X, l.Position.Y, l.Position.Z);
 			global::System.Numerics.Vector3 vector2 = new global::System.Numerics.Vector3(l.Direction.X, l.Direction.Y, l.Direction.Z);
-			Bone bone = array2?.FirstOrDefault((Bone b) => b.Tag == l.BoneId);
+			Bone bone = ((array2 != null) ? array2.FirstOrDefault((Bone b) => b.Tag == l.BoneId) : null);
 			if (bone != null)
 			{
 				Matrix absTransform = bone.AbsTransform;

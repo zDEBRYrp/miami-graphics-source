@@ -160,11 +160,11 @@ public static class MinimapBlipSheetService
 		MinimapPartsCore.Call call = null;
 		if (gfx.Length > 3 && gfx[0] == 71 && gfx[1] == 70 && gfx[2] == 88)
 		{
-			call = MinimapPartsCore.Run("blip_sheet", MinimapPartsCore.Input.Gfx, gfx, new Dictionary<string, object> { ["sheets"] = sheets?.ToDictionary((KeyValuePair<string, (int W, int H)> kv) => kv.Key, (KeyValuePair<string, (int W, int H)> kv) => new int[2]
+			call = MinimapPartsCore.Run("blip_sheet", MinimapPartsCore.Input.Gfx, gfx, new Dictionary<string, object> { ["sheets"] = ((sheets != null) ? sheets.ToDictionary((KeyValuePair<string, (int W, int H)> kv) => kv.Key, (KeyValuePair<string, (int W, int H)> kv) => new int[2]
 			{
 				kv.Value.W,
 				kv.Value.H
-			}) });
+			}) : null) });
 			if (call.Done)
 			{
 				if (!call.Bool("changed"))

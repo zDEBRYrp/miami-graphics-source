@@ -34,7 +34,7 @@ public sealed class BrokerServer
 
 	private readonly Action<string> _log;
 
-	public TimeSpan ConnectTimeout { get; init; } = TimeSpan.FromSeconds(30.0);
+	public TimeSpan ConnectTimeout { get; set; } = TimeSpan.FromSeconds(30.0);
 
 	public BrokerServer(string pipeName, int parentPid, string? expectedClientImage, BrokerOps ops, Action<string>? log = null)
 	{

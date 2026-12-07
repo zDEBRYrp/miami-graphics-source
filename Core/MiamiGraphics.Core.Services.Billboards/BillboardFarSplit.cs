@@ -107,7 +107,9 @@ public static class BillboardFarSplit
 					problems.Add($"{text2}: геометрия {q.Geo} без буферов");
 					continue;
 				}
-				int num3 = (xmlElement7.SelectSingleNode("VertexBuffer/Layout")?.ChildNodes.OfType<XmlElement>().Select((XmlElement e) => e.Name).ToList() ?? new List<string>()).IndexOf("TexCoord0");
+				XmlNode? xmlNode = xmlElement7.SelectSingleNode("VertexBuffer/Layout");
+				int num3 = (((xmlNode != null) ? (from e in xmlNode.ChildNodes.OfType<XmlElement>()
+					select e.Name).ToList() : null) ?? new List<string>()).IndexOf("TexCoord0");
 				if (num3 < 0)
 				{
 					problems.Add(text2 + ": нет развёртки");

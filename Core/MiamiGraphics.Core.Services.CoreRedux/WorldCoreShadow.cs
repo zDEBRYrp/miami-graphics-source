@@ -1323,7 +1323,16 @@ public static class WorldCoreShadow
 				}
 				string text2 = PlanText(r, "content.xml");
 				List<string> mg = ContentDigest(DecodeXml(restored)).Where(keep).ToList();
-				List<string> list3 = ((text2 != null) ? ContentDigest(text2.TrimStart('\ufeff')) : ((before != null) ? ContentDigest(DecodeXml(before)) : null))?.Where(keep).ToList();
+				object obj;
+				if (text2 != null)
+				{
+					obj = ContentDigest(text2.TrimStart('\ufeff'));
+				}
+				else
+				{
+					obj = ((before != null) ? ContentDigest(DecodeXml(before)) : null);
+				}
+				List<string> list3 = ((obj != null) ? ((IEnumerable<string>)obj).Where(keep).ToList() : null);
 				if (list3 == null)
 				{
 					list2.Add("content.xml: сравнить не с чем");

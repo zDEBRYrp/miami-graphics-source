@@ -5,9 +5,9 @@ namespace MiamiGraphics.Core.Services;
 
 public sealed class ArmorClearResult
 {
-	public bool Success { get; init; }
+	public bool Success { get; set; }
 
-	public string Message { get; init; } = "";
+	public string Message { get; set; } = "";
 
-	public IReadOnlyList<string> ClearedFiles { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> ClearedFiles { get; set; } = Array.Empty<string>();
 }

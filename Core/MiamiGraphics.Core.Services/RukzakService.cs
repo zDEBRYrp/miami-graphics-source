@@ -23,9 +23,9 @@ public static class RukzakService
 
 	public sealed class RukzakStatus
 	{
-		public RukzakSource Source { get; init; }
+		public RukzakSource Source { get; set; }
 
-		public int NulledModels { get; init; }
+		public int NulledModels { get; set; }
 	}
 
 	public const string FileName = "miami_rukzak_v2.rpf";

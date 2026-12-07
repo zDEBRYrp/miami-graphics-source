@@ -387,8 +387,8 @@ public static class NetworkDoctor
 		{
 			return (Problems: list, Verdict: Loc.T("net.verdictNoServersRespond"), Best: null);
 		}
-		int num = source.Count((NodeResult n) => n.Ok);
-		int num2 = source2.Count((NodeResult n) => n.Ok);
+		int num = Enumerable.Count(source, (NodeResult n) => n.Ok);
+		int num2 = Enumerable.Count(source2, (NodeResult n) => n.Ok);
 		if (num == 0 && num2 > 0)
 		{
 			list.Add(Loc.T("net.problemCloudflareBlocked"));

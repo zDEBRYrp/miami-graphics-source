@@ -355,12 +355,12 @@ public static class MappingBoards
 			{
 				if (idx[t] < vd.VertexCount && idx[t + 1] < vd.VertexCount && idx[t + 2] < vd.VertexCount)
 				{
-					yield return (a: P(idx[t]), b: P(idx[t + 1]), c: P(idx[t + 2]));
+					yield return (a: P(vd, idx[t]), b: P(vd, idx[t + 1]), c: P(vd, idx[t + 2]));
 				}
 			}
-			global::System.Numerics.Vector3 P(int i)
+			global::System.Numerics.Vector3 P(dynamic vertexData, int i)
 			{
-				SharpDX.Vector3 vector = vd.GetVector3(i, 0);
+				SharpDX.Vector3 vector = vertexData.GetVector3(i, 0);
 				return new global::System.Numerics.Vector3(vector.X, vector.Y, vector.Z);
 			}
 		}

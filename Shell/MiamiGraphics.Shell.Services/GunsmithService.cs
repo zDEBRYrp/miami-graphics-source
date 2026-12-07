@@ -1504,7 +1504,7 @@ public sealed class GunsmithService
 				gunName = m.DisplayName,
 				savedAt = m.UpdatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
 			}).ToList();
-		int num = source.Count((CustomGunItem m) =>
+		int num = Enumerable.Count(source, (CustomGunItem m) =>
 		{
 			string status = m.Status;
 			return (status == "pending" || status == "published") ? true : false;

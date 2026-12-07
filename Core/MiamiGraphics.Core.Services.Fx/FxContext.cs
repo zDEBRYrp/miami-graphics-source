@@ -7,29 +7,29 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxContext
 {
-	public string GtaRoot { get; init; } = "";
+	public string GtaRoot { get; set; } = "";
 
-	public bool Lab { get; init; }
+	public bool Lab { get; set; }
 
-	public FxFlags Flags { get; init; } = FxFlags.Current;
+	public FxFlags Flags { get; set; } = FxFlags.Current;
 
-	public Action<string, int, string>? Progress { get; init; }
+	public Action<string, int, string>? Progress { get; set; }
 
-	public Func<FxBloodStep, Task<bool>>? Blood { get; init; }
+	public Func<FxBloodStep, Task<bool>>? Blood { get; set; }
 
-	public Func<IReadOnlyDictionary<string, string>, Task>? OnWritten { get; init; }
+	public Func<IReadOnlyDictionary<string, string>, Task>? OnWritten { get; set; }
 
-	public bool OldStudioEnabled { get; init; }
+	public bool OldStudioEnabled { get; set; }
 
-	public string? DonorBloodName { get; init; }
+	public string? DonorBloodName { get; set; }
 
-	public Func<bool, Task<(string Java, string Jar)?>>? KillSignTools { get; init; }
+	public Func<bool, Task<(string Java, string Jar)?>>? KillSignTools { get; set; }
 
-	public FxAmmoPart? Ammo { get; init; }
+	public FxAmmoPart? Ammo { get; set; }
 
-	public Func<FxBloodDonor, Task<byte[]?>>? FireDonor { get; init; }
+	public Func<FxBloodDonor, Task<byte[]?>>? FireDonor { get; set; }
 
-	public FxLampFxPart? LampFx { get; init; }
+	public FxLampFxPart? LampFx { get; set; }
 
-	public CancellationToken Cancel { get; init; }
+	public CancellationToken Cancel { get; set; }
 }

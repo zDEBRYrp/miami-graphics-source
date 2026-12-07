@@ -39,32 +39,32 @@ public class TracerBuilderService
 
 	private sealed class DonorTexture
 	{
-		public string Name { get; init; } = "";
+		public string Name { get; set; } = "";
 
-		public string? DdsPath { get; init; }
+		public string? DdsPath { get; set; }
 
-		public int Width { get; init; }
+		public int Width { get; set; }
 
-		public int Height { get; init; }
+		public int Height { get; set; }
 
-		public int MipMapLevels { get; init; }
+		public int MipMapLevels { get; set; }
 
-		public int Stride { get; init; }
+		public int Stride { get; set; }
 
-		public RageLib.ResourceWrappers.TextureFormat Format { get; init; }
+		public RageLib.ResourceWrappers.TextureFormat Format { get; set; }
 
-		public byte[] RawData { get; init; } = Array.Empty<byte>();
+		public byte[] RawData { get; set; } = Array.Empty<byte>();
 	}
 
 	private sealed class DonorTextures
 	{
-		public DonorTexture? Main { get; init; }
+		public DonorTexture? Main { get; set; }
 
-		public DonorTexture? Heat { get; init; }
+		public DonorTexture? Heat { get; set; }
 
-		public DonorTexture? Rg { get; init; }
+		public DonorTexture? Rg { get; set; }
 
-		public DonorTexture? Blood { get; init; }
+		public DonorTexture? Blood { get; set; }
 
 		public string? CoreYptPath { get; set; }
 	}

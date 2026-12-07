@@ -17,15 +17,15 @@ public sealed class StockManifestSource
 {
 	private static readonly Lazy<HttpClient> SharedHttp = new Lazy<HttpClient>(() => new HttpClient());
 
-	public IReadOnlyList<string> LocalDirs { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> LocalDirs { get; set; } = Array.Empty<string>();
 
-	public string? CacheDir { get; init; }
+	public string? CacheDir { get; set; }
 
-	public Uri? RemoteBase { get; init; }
+	public Uri? RemoteBase { get; set; }
 
-	public HttpClient? Http { get; init; }
+	public HttpClient? Http { get; set; }
 
-	public GtaVersionsRegistry? Registry { get; init; }
+	public GtaVersionsRegistry? Registry { get; set; }
 
 	public static Uri? DefaultRemoteBase { get; set; }
 

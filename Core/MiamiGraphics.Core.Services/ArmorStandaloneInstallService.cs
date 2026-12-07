@@ -25,11 +25,11 @@ public sealed class ArmorStandaloneInstallService
 {
 	public sealed class InstallResult
 	{
-		public bool Success { get; init; }
+		public bool Success { get; set; }
 
-		public string ErrorMessage { get; init; } = "";
+		public string ErrorMessage { get; set; } = "";
 
-		public string WorkDir { get; init; } = "";
+		public string WorkDir { get; set; } = "";
 	}
 
 	private readonly BackupService _backupService;

@@ -5,9 +5,9 @@ namespace MiamiGraphics.Core.Services;
 
 public sealed class ArmorTransferResult
 {
-	public bool Success { get; init; }
+	public bool Success { get; set; }
 
-	public string Message { get; init; } = "";
+	public string Message { get; set; } = "";
 
-	public IReadOnlyList<string> TransferredFiles { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> TransferredFiles { get; set; } = Array.Empty<string>();
 }

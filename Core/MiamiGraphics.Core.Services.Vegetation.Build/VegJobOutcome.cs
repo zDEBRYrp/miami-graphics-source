@@ -18,7 +18,7 @@ public sealed class VegJobOutcome
 
 	public List<string> Skipped { get; } = new List<string>();
 
-	internal CancellationToken Cancel { get; init; }
+	internal CancellationToken Cancel { get; set; }
 
 	public void Add(string key, long value = 1L)
 	{

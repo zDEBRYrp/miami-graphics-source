@@ -107,12 +107,19 @@ public sealed class SupabaseOptimizationCatalogRepository : IOptimizationCatalog
 
 	public async Task<OptimizationCatalog> GetAsync(CancellationToken ct = default(CancellationToken))
 	{
-		List<GroupRow> groupRows = await _sb.SelectAsync<GroupRow>("optimization_groups", "select=*&enabled=eq.true&order=position.asc", ct);
-		List<OptionRow> optionRows = await _sb.SelectAsync<OptionRow>("optimization_options", "select=*&order=idx.asc", ct);
-		List<OptionSettingRow> settingRows = await _sb.SelectAsync<OptionSettingRow>("optimization_option_settings", "select=*", ct);
-		List<KeyOwnerRow> ownerRows = await _sb.SelectAsync<KeyOwnerRow>("optimization_key_owner", "select=*", ct);
-		List<OptionFileEditRow> fileEditRows = await _sb.SelectAsync<OptionFileEditRow>("optimization_option_file_edits", "select=*", ct);
-		List<FileKeyOwnerRow> list = await _sb.SelectAsync<FileKeyOwnerRow>("optimization_file_key_owner", "select=*", ct);
+		Task<List<GroupRow>> groupTask = _sb.SelectAsync<GroupRow>("optimization_groups", "select=*&enabled=eq.true&order=position.asc", ct);
+		Task<List<OptionRow>> optionTask = _sb.SelectAsync<OptionRow>("optimization_options", "select=*&order=idx.asc", ct);
+		Task<List<OptionSettingRow>> settingTask = _sb.SelectAsync<OptionSettingRow>("optimization_option_settings", "select=*", ct);
+		Task<List<KeyOwnerRow>> ownerTask = _sb.SelectAsync<KeyOwnerRow>("optimization_key_owner", "select=*", ct);
+		Task<List<OptionFileEditRow>> fileEditTask = _sb.SelectAsync<OptionFileEditRow>("optimization_option_file_edits", "select=*", ct);
+		Task<List<FileKeyOwnerRow>> fileOwnerTask = _sb.SelectAsync<FileKeyOwnerRow>("optimization_file_key_owner", "select=*", ct);
+		await Task.WhenAll(groupTask, optionTask, settingTask, ownerTask, fileEditTask, fileOwnerTask);
+		List<GroupRow> groupRows = await groupTask;
+		List<OptionRow> optionRows = await optionTask;
+		List<OptionSettingRow> settingRows = await settingTask;
+		List<KeyOwnerRow> ownerRows = await ownerTask;
+		List<OptionFileEditRow> fileEditRows = await fileEditTask;
+		List<FileKeyOwnerRow> list = await fileOwnerTask;
 		Dictionary<string, IReadOnlyDictionary<string, string>> settingsByOption = (from s in settingRows
 			group s by s.OptionId).ToDictionary((Func<IGrouping<string, OptionSettingRow>, string>)((IGrouping<string, OptionSettingRow> g) => g.Key), (Func<IGrouping<string, OptionSettingRow>, IReadOnlyDictionary<string, string>>)((IGrouping<string, OptionSettingRow> g) => g.GroupBy((OptionSettingRow x) => x.SettingKey, StringComparer.OrdinalIgnoreCase).ToDictionary((IGrouping<string, OptionSettingRow> x) => x.Key, (IGrouping<string, OptionSettingRow> x) => x.First().SettingValue, StringComparer.OrdinalIgnoreCase)));
 		Dictionary<string, List<OptionRow>> optionsByGroup = (from o in optionRows

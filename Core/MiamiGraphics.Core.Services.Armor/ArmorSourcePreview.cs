@@ -5,17 +5,17 @@ namespace MiamiGraphics.Core.Services.Armor;
 
 public sealed class ArmorSourcePreview
 {
-	public string SourceKey { get; init; } = "";
+	public string SourceKey { get; set; } = "";
 
-	public string Title { get; init; } = "";
+	public string Title { get; set; } = "";
 
-	public ArmorSourceKind Kind { get; init; }
+	public ArmorSourceKind Kind { get; set; }
 
-	public string Dir { get; init; } = "";
+	public string Dir { get; set; } = "";
 
-	public IReadOnlyDictionary<char, ArmorGenderPreview> Genders { get; init; } = new Dictionary<char, ArmorGenderPreview>();
+	public IReadOnlyDictionary<char, ArmorGenderPreview> Genders { get; set; } = new Dictionary<char, ArmorGenderPreview>();
 
-	public IReadOnlyList<string> Notes { get; init; } = Array.Empty<string>();
+	public IReadOnlyList<string> Notes { get; set; } = Array.Empty<string>();
 
-	public bool CacheHit { get; init; }
+	public bool CacheHit { get; set; }
 }

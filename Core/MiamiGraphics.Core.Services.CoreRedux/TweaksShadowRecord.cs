@@ -8,11 +8,11 @@ namespace MiamiGraphics.Core.Services.CoreRedux;
 
 public sealed class TweaksShadowRecord
 {
-	public string At { get; init; } = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffZ");
+	public string At { get; set; } = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ss.fffZ");
 
-	public string Op { get; init; } = "";
+	public string Op { get; set; } = "";
 
-	public string Name { get; init; } = "";
+	public string Name { get; set; } = "";
 
 	public string Result { get; set; } = "";
 

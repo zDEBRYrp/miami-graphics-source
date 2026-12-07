@@ -192,7 +192,7 @@ public static class GpsRoutesService
 		}
 		Dictionary<string, string> dictionary2 = dictionary.ToDictionary((KeyValuePair<string, byte[]> kv) => Leaf(kv.Key), (KeyValuePair<string, byte[]> kv) => Sha(kv.Value), StringComparer.OrdinalIgnoreCase);
 		Dictionary<string, string> ours = ReadState(stateDir).Ours;
-		bool ours2 = ours != null && ours.Count > 0 && dictionary2.Count((KeyValuePair<string, string> kv) => ours.TryGetValue(kv.Key, out string value2) && value2 == kv.Value) * 10 >= dictionary2.Count * 9;
+		bool ours2 = ours != null && ours.Count > 0 && Enumerable.Count(dictionary2, (KeyValuePair<string, string> kv) => ours.TryGetValue(kv.Key, out string value2) && value2 == kv.Value) * 10 >= dictionary2.Count * 9;
 		Dictionary<string, string> dictionary3 = VanillaFingerprint(stateDir);
 		int num = 0;
 		if (dictionary3 != null)

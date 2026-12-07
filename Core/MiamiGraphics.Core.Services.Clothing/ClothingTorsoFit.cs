@@ -1506,8 +1506,8 @@ public static class ClothingTorsoFit
 					list3.Add(HandShare(item, num3) >= 0.5f);
 				}
 			}
-			int num4 = list2.Count((bool x) => x);
-			int num5 = list3.Count((bool x) => x);
+			int num4 = Enumerable.Count(list2, (bool x) => x);
+			int num5 = Enumerable.Count(list3, (bool x) => x);
 			if (list.Count == 0 || (double)num4 > (double)list.Count * 0.95)
 			{
 				return null;

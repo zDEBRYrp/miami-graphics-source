@@ -141,7 +141,7 @@ public static class VectorMapGuard
 			return null;
 		}
 		List<string> list = order.Select((string s) => (s ?? "").Trim().ToLowerInvariant()).ToList();
-		if (list.Count != Layers.Count || list.Distinct().Count() != Layers.Count || !list.All(((IEnumerable<string>)Layers).Contains<string>))
+		if (list.Count != Layers.Count || list.Distinct().Count() != Layers.Count || !list.All(Layers.Contains))
 		{
 			return null;
 		}

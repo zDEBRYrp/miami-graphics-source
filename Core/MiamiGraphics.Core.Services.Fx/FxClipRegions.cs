@@ -268,7 +268,7 @@ public static class FxClipRegions
 			why = $"кадров {num}, в заголовке {list[1].Text.Trim()}";
 			return false;
 		}
-		int num2 = list2.Count((Line l) => string.Equals(NameOf(l.Text), "mg_tracer_tex", StringComparison.OrdinalIgnoreCase));
+		int num2 = Enumerable.Count(list2, (Line l) => string.Equals(NameOf(l.Text), "mg_tracer_tex", StringComparison.OrdinalIgnoreCase));
 		if (num2 != (wantSlotTexture ? 1 : 0))
 		{
 			why = $"строк {"mg_tracer_tex"}: {num2}";

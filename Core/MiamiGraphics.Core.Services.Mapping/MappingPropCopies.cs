@@ -108,10 +108,11 @@ public static class MappingPropCopies
 							string mloYtyp = value2.Ytyp?.RpfFileEntry?.Name;
 							if (mloYtyp != null && mloYtyp.Length > 0)
 							{
-								List<(XmlElement, string)> list5 = FindArchetype(Doc(mloYtyp, value2.Ytyp, outDir, dictionary), num2)?.SelectNodes(".//entities/Item").Cast<XmlElement>().Select((XmlElement en) => en.SelectSingleNode("archetypeName") as XmlElement)
-									.Where((XmlElement an) => an != null && MetaHashOf(an.InnerText) == h)
-									.Select((XmlElement an) => (an, mloYtyp: mloYtyp))
-									.ToList();
+								XmlElement? xmlElement = FindArchetype(Doc(mloYtyp, value2.Ytyp, outDir, dictionary), num2);
+								List<(XmlElement, string)> list5 = ((xmlElement != null) ? (from XmlElement en in xmlElement.SelectNodes(".//entities/Item")
+									select en.SelectSingleNode("archetypeName") as XmlElement into an
+									where an != null && MetaHashOf(an.InnerText) == h
+									select (an, mloYtyp: mloYtyp)).ToList() : null);
 								if (list5 == null || list5.Count == 0)
 								{
 									flag = false;
@@ -125,8 +126,8 @@ public static class MappingPropCopies
 						break;
 					}
 					XmlDocument xmlDocument2 = Doc(text, value.Ytyp, outDir, dictionary);
-					XmlElement xmlElement = FindArchetype(xmlDocument2, h);
-					if (!flag || xmlElement == null)
+					XmlElement xmlElement2 = FindArchetype(xmlDocument2, h);
+					if (!flag || xmlElement2 == null)
 					{
 						rep.Warnings.Add(m + ": экземпляры интерьера или описание пропа не найдены - правка остаётся у всех таких пропов города");
 						continue;
@@ -152,10 +153,10 @@ public static class MappingPropCopies
 					{
 						xmlDocument = OwnDoc(loc, outDir, xmlDocument2);
 					}
-					XmlElement xmlElement2 = (XmlElement)xmlDocument.ImportNode(xmlElement, deep: true);
-					SetText(xmlElement2, "name", text2);
-					SetText(xmlElement2, "assetName", text2);
-					xmlDocument.SelectSingleNode("/CMapTypes/archetypes").AppendChild(xmlElement2);
+					XmlElement xmlElement3 = (XmlElement)xmlDocument.ImportNode(xmlElement2, deep: true);
+					SetText(xmlElement3, "name", text2);
+					SetText(xmlElement3, "assetName", text2);
+					xmlDocument.SelectSingleNode("/CMapTypes/archetypes").AppendChild(xmlElement3);
 					foreach (var item4 in list4)
 					{
 						XmlElement item = item4.Item1;

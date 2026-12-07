@@ -13,13 +13,13 @@ public sealed class SmokeInstallService
 {
 	public sealed class Result
 	{
-		public bool Success { get; init; }
+		public bool Success { get; set; }
 
-		public string ErrorMessage { get; init; } = "";
+		public string ErrorMessage { get; set; } = "";
 
-		public int Patched { get; init; }
+		public int Patched { get; set; }
 
-		public bool UsedStockBase { get; init; }
+		public bool UsedStockBase { get; set; }
 	}
 
 	public sealed record CutProbe(bool Found, IReadOnlyList<string> Cut);

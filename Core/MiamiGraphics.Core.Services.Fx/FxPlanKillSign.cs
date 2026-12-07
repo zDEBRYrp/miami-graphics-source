@@ -2,7 +2,7 @@ namespace MiamiGraphics.Core.Services.Fx;
 
 public sealed class FxPlanKillSign
 {
-	public string Mode { get; init; } = "";
+	public string Mode { get; set; } = "";
 
-	public int Copies { get; init; }
+	public int Copies { get; set; }
 }

@@ -262,11 +262,11 @@ public static class ReduxShipsScanner
 				Partial = item4.Partial,
 				Models = item4.Models,
 				Stubs = item4.Stubs,
-				Ymaps = item4.Names.Count((string n) => n.EndsWith(".ymap", StringComparison.OrdinalIgnoreCase)),
-				Ytyps = item4.Names.Count((string n) => n.EndsWith(".ytyp", StringComparison.OrdinalIgnoreCase)),
-				Ytds = item4.Names.Count((string n) => n.EndsWith(".ytd", StringComparison.OrdinalIgnoreCase)),
-				MinimapYdd = item4.Names.Count((string n) => n.EndsWith(".ydd", StringComparison.OrdinalIgnoreCase) && BigMapService.LooksLikeMinimapAsset(n)),
-				WeaponFiles = item4.Names.Count((string n) => WeaponName.IsMatch(n)),
+				Ymaps = Enumerable.Count(item4.Names, (string n) => n.EndsWith(".ymap", StringComparison.OrdinalIgnoreCase)),
+				Ytyps = Enumerable.Count(item4.Names, (string n) => n.EndsWith(".ytyp", StringComparison.OrdinalIgnoreCase)),
+				Ytds = Enumerable.Count(item4.Names, (string n) => n.EndsWith(".ytd", StringComparison.OrdinalIgnoreCase)),
+				MinimapYdd = Enumerable.Count(item4.Names, (string n) => n.EndsWith(".ydd", StringComparison.OrdinalIgnoreCase) && BigMapService.LooksLikeMinimapAsset(n)),
+				WeaponFiles = Enumerable.Count(item4.Names, (string n) => WeaponName.IsMatch(n)),
 				Sample = item4.Names.Where((string n) => !n.EndsWith(".ymf", StringComparison.OrdinalIgnoreCase)).Take(12).ToList(),
 				Names = (KeepNames ? item4.Names.ToList() : null)
 			};
@@ -298,7 +298,7 @@ public static class ReduxShipsScanner
 				shipsArchive.Kinds.Add("optimization");
 				shipsArchive.Hits["optimization"] = LeafName(item4.Path);
 			}
-			else if (item4.Names.Count((string n) => GrassYmap.IsMatch(n)) >= 50)
+			else if (Enumerable.Count(item4.Names, (string n) => GrassYmap.IsMatch(n)) >= 50)
 			{
 				shipsArchive.Kinds.Add("optimization");
 				shipsArchive.Hits["optimization"] = item4.Names.First((string n) => GrassYmap.IsMatch(n));
@@ -678,7 +678,7 @@ public static class ReduxShipsScanner
 
 	public static bool IsOptimizationArchive(string archivePath, IReadOnlyCollection<string> names, int models, int stubs)
 	{
-		if (!OptimizationName.IsMatch(Path.GetFileNameWithoutExtension(archivePath)) && names.Count((string n) => GrassYmap.IsMatch(n)) < 50)
+		if (!OptimizationName.IsMatch(Path.GetFileNameWithoutExtension(archivePath)) && Enumerable.Count(names, (string n) => GrassYmap.IsMatch(n)) < 50)
 		{
 			return OptimizationByContent(archivePath, names, models, stubs) != null;
 		}
@@ -1092,7 +1092,7 @@ public static class ReduxShipsScanner
 			List<string> list = (from n in Encoding.ASCII.GetString(bytes).Split('\0', StringSplitOptions.RemoveEmptyEntries)
 				where n.Length > 0 && n.All((char c) => c >= ' ' && c < '\u007f')
 				select n).ToList();
-			return (list.Count((string n) => n.Contains('.')) == 0) ? null : list;
+			return (Enumerable.Count(list, (string n) => n.Contains('.')) == 0) ? null : list;
 		}
 		catch
 		{

@@ -15,9 +15,9 @@ public static class LiveFxWorkspace
 {
 	public sealed class Staged
 	{
-		public string WorkDir { get; init; } = "";
+		public string WorkDir { get; set; } = "";
 
-		public DiffManifest Manifest { get; init; } = new DiffManifest();
+		public DiffManifest Manifest { get; set; } = new DiffManifest();
 
 		public Dictionary<string, byte[]> Original { get; } = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
 

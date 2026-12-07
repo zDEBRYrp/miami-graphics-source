@@ -4,7 +4,7 @@ namespace MiamiGraphics.Core.Services.Billboards;
 
 public sealed record BbQuad(int Level, string File, string At, uint? Model, int Geo, string Tex, IReadOnlyList<int[]> Tris, double[] Uv)
 {
-	public IReadOnlyList<double[]>? Uvs { get; init; }
+	public IReadOnlyList<double[]>? Uvs { get; set; }
 
-	public int Lod { get; init; }
+	public int Lod { get; set; }
 }

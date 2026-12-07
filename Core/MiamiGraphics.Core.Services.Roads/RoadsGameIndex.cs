@@ -14,11 +14,11 @@ public sealed class RoadsGameIndex
 {
 	public sealed class Hit
 	{
-		public RpfFileEntry Entry { get; init; }
+		public RpfFileEntry Entry { get; set; }
 
-		public string Path { get; init; } = "";
+		public string Path { get; set; } = "";
 
-		public int Rank { get; init; }
+		public int Rank { get; set; }
 	}
 
 	private readonly Dictionary<string, Hit> _ytd = new Dictionary<string, Hit>(StringComparer.OrdinalIgnoreCase);
@@ -239,7 +239,8 @@ public sealed class RoadsGameIndex
 
 	private static int ReadOrder(RpfFile rpf)
 	{
-		RpfFileEntry rpfFileEntry = rpf.AllEntries?.OfType<RpfFileEntry>().FirstOrDefault((RpfFileEntry x) => x.File == rpf && x.Name.Equals("setup2.xml", StringComparison.OrdinalIgnoreCase));
+		List<RpfEntry> allEntries = rpf.AllEntries;
+		RpfFileEntry rpfFileEntry = ((allEntries != null) ? allEntries.OfType<RpfFileEntry>().FirstOrDefault((RpfFileEntry x) => x.File == rpf && x.Name.Equals("setup2.xml", StringComparison.OrdinalIgnoreCase)) : null);
 		if (rpfFileEntry == null)
 		{
 			return 0;

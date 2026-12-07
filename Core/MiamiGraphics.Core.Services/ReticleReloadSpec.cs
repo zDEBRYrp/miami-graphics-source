@@ -12,10 +12,11 @@ public sealed record ReticleReloadSpec(bool Enabled = false, string? Kind = "rin
 
 	public ReticleReloadSpec Clamped()
 	{
+		bool validSegments = Segments is 4 or 6 or 8 or 12;
 		return this with
 		{
 			Kind = ReticleReloadKind.Normalize(Kind),
-			Segments = Segments is 4 or 6 or 8 or 12 ? Segments : 0,
+			Segments = validSegments ? Segments : 0,
 			Size = Math.Clamp(ReticleAnimSpec.Fin(Size), 6.0, 80.0),
 			Thickness = Math.Clamp(ReticleAnimSpec.Fin(Thickness), 1.0, 10.0),
 			TrackOpacity = Math.Clamp(TrackOpacity, 0, 100),

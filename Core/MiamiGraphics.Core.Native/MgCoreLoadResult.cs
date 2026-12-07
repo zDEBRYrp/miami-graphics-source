@@ -2,15 +2,15 @@ namespace MiamiGraphics.Core.Native;
 
 public sealed class MgCoreLoadResult
 {
-	public MgCore? Core { get; init; }
+	public MgCore? Core { get; set; }
 
 	public bool Loaded => Core != null;
 
-	public MgCoreUnavailable Reason { get; init; }
+	public MgCoreUnavailable Reason { get; set; }
 
-	public string Message { get; init; } = "";
+	public string Message { get; set; } = "";
 
-	public string? ActualSha256 { get; init; }
+	public string? ActualSha256 { get; set; }
 
 	public override string ToString()
 	{

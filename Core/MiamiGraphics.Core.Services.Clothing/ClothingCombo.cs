@@ -201,7 +201,7 @@ public static class ClothingCombo
 			Blit(item14.Normal, item14.Tile, num, array2, num4, item14.X0, item14.W);
 			Blit(item14.Spec, item14.Tile, num, array3, num4, item14.X0, item14.W);
 		}
-		result.Notes.Add($"атлас {num4}x{num}, клеток {cells.Count}" + (cells.Any((Cell c) => c.Span > 1f) ? $", с повтором {cells.Count((Cell c) => c.Span > 1f)}" : ""));
+		result.Notes.Add($"атлас {num4}x{num}, клеток {cells.Count}" + (cells.Any((Cell c) => c.Span > 1f) ? $", с повтором {Enumerable.Count(cells, (Cell c) => c.Span > 1f)}" : ""));
 		Drawable drawable2 = list2[0];
 		Texture texture = MakeTexture("miami_combo_normal", array2, num4, num, drawable2);
 		Texture texture2 = MakeTexture("miami_combo_spec", array3, num4, num, drawable2);

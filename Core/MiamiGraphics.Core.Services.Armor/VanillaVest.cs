@@ -2,17 +2,17 @@ namespace MiamiGraphics.Core.Services.Armor;
 
 public sealed class VanillaVest
 {
-	public string Id { get; init; } = "";
+	public string Id { get; set; } = "";
 
-	public string Title { get; init; } = "";
+	public string Title { get; set; } = "";
 
-	public bool MajesticSlot { get; init; }
+	public bool MajesticSlot { get; set; }
 
-	public ArmorType DefaultType { get; init; }
+	public ArmorType DefaultType { get; set; }
 
-	public VanillaVestSide? Male { get; init; }
+	public VanillaVestSide? Male { get; set; }
 
-	public VanillaVestSide? Female { get; init; }
+	public VanillaVestSide? Female { get; set; }
 
 	public VanillaVestSide? Side(char gender)
 	{

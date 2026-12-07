@@ -6,37 +6,37 @@ namespace MiamiGraphics.Core.Services;
 
 public sealed class TracerCustomizationRequest
 {
-	public TracerScenario Scenario { get; init; }
+	public TracerScenario Scenario { get; set; }
 
-	public string PatchRootDirectory { get; init; } = "";
+	public string PatchRootDirectory { get; set; } = "";
 
-	public DiffManifest Manifest { get; init; }
+	public DiffManifest Manifest { get; set; }
 
-	public string GtaRootPath { get; init; } = "";
+	public string GtaRootPath { get; set; } = "";
 
-	public byte Red { get; init; }
+	public byte Red { get; set; }
 
-	public byte Green { get; init; }
+	public byte Green { get; set; }
 
-	public byte Blue { get; init; }
+	public byte Blue { get; set; }
 
-	public string? ModelDirectory { get; init; }
+	public string? ModelDirectory { get; set; }
 
-	public string? DonorReduxPath { get; init; }
+	public string? DonorReduxPath { get; set; }
 
-	public bool InjectDonorBlood { get; init; }
+	public bool InjectDonorBlood { get; set; }
 
-	public bool UseCleanBaseline { get; init; }
+	public bool UseCleanBaseline { get; set; }
 
-	public bool IncludeQualityVariants { get; init; }
+	public bool IncludeQualityVariants { get; set; }
 
-	public bool OverrideColorWithPicker { get; init; }
+	public bool OverrideColorWithPicker { get; set; }
 
-	public bool ShowOwnTracers { get; init; }
+	public bool ShowOwnTracers { get; set; }
 
-	public bool TracersOnly { get; init; }
+	public bool TracersOnly { get; set; }
 
-	public bool NoWholeCoreFallback { get; init; }
+	public bool NoWholeCoreFallback { get; set; }
 
 	public bool GraftApplied { get; set; }
 

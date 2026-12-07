@@ -427,7 +427,7 @@ public static class ParallelDownloader
 			}
 			if (attempt < 2)
 			{
-				await Task.Delay((int)Math.Pow(3.0, attempt) * 1000, groupCts.Token).ConfigureAwait(continueOnCapturedContext: false);
+				await Task.Delay((int)(Math.Pow(3.0, attempt) * 1000.0 * (0.7 + Random.Shared.NextDouble() * 0.6)), groupCts.Token).ConfigureAwait(continueOnCapturedContext: false);
 			}
 		}
 		groupCts.Cancel();

@@ -458,7 +458,8 @@ public static class FxWeaponMetas
 			try
 			{
 				using IArchive archive2 = RageArchiveWrapper7.OpenRead(text2);
-				IArchiveBinaryFile archiveBinaryFile = Sub(archive2.Root, "dlcpacks", pack)?.GetFiles().OfType<IArchiveBinaryFile>().FirstOrDefault((IArchiveBinaryFile f) => f.Name.Equals("dlc.rpf", StringComparison.OrdinalIgnoreCase));
+				IArchiveDirectory? archiveDirectory = Sub(archive2.Root, "dlcpacks", pack);
+				IArchiveBinaryFile archiveBinaryFile = ((archiveDirectory != null) ? archiveDirectory.GetFiles().OfType<IArchiveBinaryFile>().FirstOrDefault((IArchiveBinaryFile f) => f.Name.Equals("dlc.rpf", StringComparison.OrdinalIgnoreCase)) : null);
 				if (archiveBinaryFile != null)
 				{
 					flag = true;

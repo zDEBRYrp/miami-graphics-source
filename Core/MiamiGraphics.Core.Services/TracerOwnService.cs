@@ -44,15 +44,15 @@ public static class TracerOwnService
 
 	public sealed class Result
 	{
-		public bool Success { get; init; }
+		public bool Success { get; set; }
 
-		public string ErrorMessage { get; init; } = "";
+		public string ErrorMessage { get; set; } = "";
 
-		public int Written { get; init; }
+		public int Written { get; set; }
 
-		public List<string> Skipped { get; init; } = new List<string>();
+		public List<string> Skipped { get; set; } = new List<string>();
 
-		public State State { get; init; } = new State();
+		public State State { get; set; } = new State();
 	}
 
 	public sealed record StagedCore(LiveCore Core, string File, bool Changed);

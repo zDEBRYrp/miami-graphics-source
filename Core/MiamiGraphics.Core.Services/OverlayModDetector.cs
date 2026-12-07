@@ -162,7 +162,7 @@ public static class OverlayModDetector
 
 	public static int CountBackpackModels(IReadOnlyCollection<string> names)
 	{
-		return names.Count((string n) => IsBackpackModelName(LeafName(n)));
+		return Enumerable.Count(names, (string n) => IsBackpackModelName(LeafName(n)));
 	}
 
 	private static string LeafName(string path)

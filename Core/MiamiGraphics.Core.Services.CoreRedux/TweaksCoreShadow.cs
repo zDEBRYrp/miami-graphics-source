@@ -124,7 +124,7 @@ public static class TweaksCoreShadow
 
 	internal sealed record Val(string Kind, string? Text, string? File = null)
 	{
-		public byte[]? Bytes { get; init; }
+		public byte[]? Bytes { get; set; }
 
 		public static readonly Val Null = new Val("null", null);
 

@@ -4,21 +4,21 @@ namespace MiamiGraphics.Core.Services.Vegetation.Data;
 
 public sealed class GreenImage
 {
-	public required int Index { get; init; }
+	public required int Index { get; set; }
 
-	public required string Format { get; init; }
+	public required string Format { get; set; }
 
-	public required int Width { get; init; }
+	public required int Width { get; set; }
 
-	public required int Height { get; init; }
+	public required int Height { get; set; }
 
-	public required int Levels { get; init; }
+	public required int Levels { get; set; }
 
-	public required bool Green { get; init; }
+	public required bool Green { get; set; }
 
-	public required string Sha256 { get; init; }
+	public required string Sha256 { get; set; }
 
-	public required byte[] Payload { get; init; }
+	public required byte[] Payload { get; set; }
 
 	public int LevelOffset(int level)
 	{

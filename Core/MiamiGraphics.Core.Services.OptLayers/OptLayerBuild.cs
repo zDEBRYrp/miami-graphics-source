@@ -9,21 +9,21 @@ public sealed class OptLayerBuild : IDisposable
 {
 	private string? _sha;
 
-	public required OptLayerDef Def { get; init; }
+	public required OptLayerDef Def { get; set; }
 
-	public string? ContainerPath { get; init; }
+	public string? ContainerPath { get; set; }
 
-	internal string? TempDir { get; init; }
+	internal string? TempDir { get; set; }
 
-	public IReadOnlyList<KeyValuePair<string, long>> Files { get; init; } = Array.Empty<KeyValuePair<string, long>>();
+	public IReadOnlyList<KeyValuePair<string, long>> Files { get; set; } = Array.Empty<KeyValuePair<string, long>>();
 
-	public byte[]? Entry { get; init; }
+	public byte[]? Entry { get; set; }
 
-	public byte[]? Live { get; init; }
+	public byte[]? Live { get; set; }
 
-	public bool EntryFromBase { get; init; }
+	public bool EntryFromBase { get; set; }
 
-	public required OptLayerStats Stats { get; init; }
+	public required OptLayerStats Stats { get; set; }
 
 	public long PayloadLength
 	{

@@ -496,7 +496,7 @@ public static class BbCoreShadow
 			rec.Mg = $"files={mg.Count} boards={mgReport.Boards} copies={mgReport.Copies} glow={mgReport.Glow} frames={mgReport.Frames} missing={mgReport.Missing} skipped={mgReport.Skipped}";
 			rec.Core = $"built={list.Count} far_unfinished={farNames.Count} boards={Num(e2, "boards")} copies={Num(e2, "copies")} glow={Num(e2, "glow")} frames={Num(e2, "frames")} missing={Count(e2, "missing")} skipped={Count(e2, "skipped")}";
 		}
-		int value9 = hashSet.Count((string n) => mine.ContainsKey(n) && core.ContainsKey(n) && !diffs.Any((string d) => d.StartsWith(n + ":", StringComparison.OrdinalIgnoreCase) || d.StartsWith("~far~" + n + ":", StringComparison.OrdinalIgnoreCase)));
+		int value9 = Enumerable.Count(hashSet, (string n) => mine.ContainsKey(n) && core.ContainsKey(n) && !diffs.Any((string d) => d.StartsWith(n + ":", StringComparison.OrdinalIgnoreCase) || d.StartsWith("~far~" + n + ":", StringComparison.OrdinalIgnoreCase)));
 		rec.Note = $"сравнено {mine.Keys.Intersect(core.Keys, StringComparer.OrdinalIgnoreCase).Count()}, равны {num}, дальних без квадов {farNames.Count}" + ((hashSet.Count > 0) ? $", дальних ядром {hashSet.Count} (равны {value9})" : "");
 		return diffs;
 		static long Count(JsonElement e3, string k)

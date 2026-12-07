@@ -720,18 +720,13 @@ public static class MinimapMarkerService
 					{
 						(double, double) tuple3 = SymbolContentCenter(x, "radar_pointer") ?? (0.0, -148.0);
 						Affine a2 = new Affine(p, 0.0, 0.0, p, tuple3.Item1 * k - p * tuple3.Item1, tuple3.Item2 * k - p * tuple3.Item2);
-						object cx2;
-						if (!(op < 0.995))
+						return RewriteSymbol(x, "radar_pointer", a2, (op < 0.995) ? new CxOperation(new int[4]
 						{
-							cx2 = null;
-						}
-						else
-						{
-							int[] array5 = new int[4] { 256, 256, 256, 0 };
-							array5[3] = (int)Math.Round(op * 256.0);
-							cx2 = new CxOperation(array5, new int[4]);
-						}
-						return RewriteSymbol(x, "radar_pointer", a2, (CxOperation?)cx2);
+							256,
+							256,
+							256,
+							(int)Math.Round(op * 256.0)
+						}, new int[4]) : null);
 					});
 				}
 			}
@@ -1024,10 +1019,8 @@ public static class MinimapMarkerService
 	private static CxOperation? CxOp(MarkerFx fx, bool tint)
 	{
 		int num = (int)Math.Round(Math.Clamp(fx.Opacity, 0.0, 1.0) * 256.0);
-		int[] array = new int[4] { 256, 256, 256, 0 };
-		array[3] = num;
-		int[] array2 = array;
-		int[] array3 = new int[4];
+		int[] array = new int[4] { 256, 256, 256, num };
+		int[] array2 = new int[4];
 		if (tint)
 		{
 			string tint2 = fx.Tint;
@@ -1036,22 +1029,22 @@ public static class MinimapMarkerService
 				var (num2, num3, num4) = MinimapGpsService.Rgb(tint2);
 				if (fx.TintMode == "solid")
 				{
-					array2[0] = (array2[1] = (array2[2] = 0));
-					array3[0] = num2;
-					array3[1] = num3;
-					array3[2] = num4;
+					array[0] = (array[1] = (array[2] = 0));
+					array2[0] = num2;
+					array2[1] = num3;
+					array2[2] = num4;
 				}
 				else
 				{
-					array2[0] = (int)Math.Round((double)(num2 * 256) / 255.0);
-					array2[1] = (int)Math.Round((double)(num3 * 256) / 255.0);
-					array2[2] = (int)Math.Round((double)(num4 * 256) / 255.0);
+					array[0] = (int)Math.Round((double)(num2 * 256) / 255.0);
+					array[1] = (int)Math.Round((double)(num3 * 256) / 255.0);
+					array[2] = (int)Math.Round((double)(num4 * 256) / 255.0);
 				}
 			}
 		}
-		if (!array2.All((int v) => v == 256) || !array3.All((int v) => v == 0))
+		if (!array.All((int v) => v == 256) || !array2.All((int v) => v == 0))
 		{
-			return new CxOperation(array2, array3);
+			return new CxOperation(array, array2);
 		}
 		return null;
 	}

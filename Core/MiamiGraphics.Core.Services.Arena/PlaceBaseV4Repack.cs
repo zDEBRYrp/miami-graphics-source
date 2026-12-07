@@ -177,11 +177,13 @@ public static class PlaceBaseV4Repack
 			result.Packed++;
 			foreach (JsonNode item11 in jsonArray)
 			{
-				foreach (JsonNode item12 in new JsonNode[2]
+				JsonNode[] first = new JsonNode[2]
 				{
 					item11?["key"],
 					item11?["palKey"]
-				}.Concat((item11?["terr"]?["l"] as JsonArray)?.ToArray() ?? Array.Empty<JsonNode>()).Append(item11?["terr"]?["m"]))
+				};
+				JsonArray obj = item11?["terr"]?["l"] as JsonArray;
+				foreach (JsonNode item12 in first.Concat(((obj != null) ? obj.ToArray() : null) ?? Array.Empty<JsonNode>()).Append(item11?["terr"]?["m"]))
 				{
 					if (item12 is JsonValue jsonValue && jsonValue.TryGetValue<string>(out string value5))
 					{

@@ -163,7 +163,12 @@ public static class OverlayPackService
 		{
 			return false;
 		}
-		return ZalazyService.ReadEntryDecoded(archiveFile2)?.AsSpan().SequenceEqual(bytes) ?? false;
+		byte[] array = ZalazyService.ReadEntryDecoded(archiveFile2);
+		if (array != null)
+		{
+			return array.AsSpan().SequenceEqual(bytes);
+		}
+		return false;
 		bool Registered(string rel)
 		{
 			return items.Any((XElement it) => IsPath(it.Element("filename")?.Value, rel) && OnDevice(it.Element("filename")?.Value, device));
