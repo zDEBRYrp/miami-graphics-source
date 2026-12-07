@@ -153,6 +153,13 @@ internal static class BundleCheck
 				}
 				array3[i] = (num4, num5, text2);
 			}
+			// Modern .NET SDKs may generate bundle IDs that are not content hashes.
+			// The manifest ranges have been checked, but such an ID cannot verify content.
+			if (text.Length != 32)
+			{
+				detail = $"bundle ID format not supported for content verification ({num3} files)";
+				return Verdict.Unknown;
+			}
 			using Sha256 sha = new Sha256();
 			byte[] array4 = new byte[32];
 			StringBuilder stringBuilder = new StringBuilder();
