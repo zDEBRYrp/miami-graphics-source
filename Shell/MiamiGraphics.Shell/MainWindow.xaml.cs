@@ -883,8 +883,10 @@ public partial class MainWindow : Window, IComponentConnector
 
 	public MainWindow()
 	{
+		SessionLog.Info("startup", "creating main window");
 		ConfigureWebViewUserDataFolder();
 		InitializeComponent();
+		SessionLog.Info("startup", "main window initialized");
 		if (PartnerPrefs.NovaHidden)
 		{
 			SplashCross.Visibility = Visibility.Collapsed;
@@ -1101,6 +1103,21 @@ public partial class MainWindow : Window, IComponentConnector
 		{
 			Point screenPointFromLParam = GetScreenPointFromLParam(lParam);
 			Point point = PointFromScreen(screenPointFromLParam);
+			// Reserve a usable resize area before handling the custom title bar.
+			if (!_fullscreen && WindowState == WindowState.Normal && point.X >= 0 && point.Y >= 0 && point.X < ActualWidth && point.Y < ActualHeight)
+			{
+				const double border = 10.0;
+				bool left = point.X < border;
+				bool right = point.X >= ActualWidth - border;
+				bool top = point.Y < border;
+				bool bottom = point.Y >= ActualHeight - border;
+				int hit = top ? (left ? 13 : right ? 14 : 12) : bottom ? (left ? 16 : right ? 17 : 15) : left ? 10 : right ? 11 : 0;
+				if (hit != 0)
+				{
+					handled = true;
+					return new IntPtr(hit);
+				}
+			}
 			if (point.Y >= 0.0 && point.Y < 36.0 && point.X >= 245.0 && point.X <= ActualWidth - 152.0)
 			{
 				handled = true;
@@ -1184,94 +1201,93 @@ public partial class MainWindow : Window, IComponentConnector
 		}
 		await Dispatcher.Yield(DispatcherPriority.Background);
 		SetSplashStatus(Loc.T("progress.splash.checkingComponents"));
-		await AdditionalsBootstrapper.EnsureAsync();
-		SetSplashStatus("");
 		StringBuilder keyLog = new StringBuilder();
-		try
+		var componentPreparation = Task.Run(async () =>
 		{
-			string text = AdditionalsResolver.FindAdditionalsRoot();
-			string text2 = ((text == null) ? null : Path.Combine(text, "keys"));
-			StringBuilder stringBuilder = keyLog;
-			StringBuilder stringBuilder2 = stringBuilder;
-			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(16, 1, stringBuilder);
-			handler.AppendLiteral("additionalsRoot=");
-			handler.AppendFormatted(text ?? "<null>");
-			stringBuilder2.AppendLine(ref handler);
-			stringBuilder = keyLog;
-			StringBuilder stringBuilder3 = stringBuilder;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(8, 1, stringBuilder);
-			handler.AppendLiteral("keysDir=");
-			handler.AppendFormatted(text2 ?? "<null>");
-			stringBuilder3.AppendLine(ref handler);
-			if (text2 != null)
-			{
-				string[] array = new string[5] { "gtav_aes_key.dat", "gtav_hash_lut.dat", "gtav_ng_key.dat", "gtav_ng_decrypt_tables.dat", "gtav_ng_encrypt_luts.dat" };
-				foreach (string text3 in array)
-				{
-					string text4 = Path.Combine(text2, text3);
-					stringBuilder = keyLog;
-					StringBuilder stringBuilder4 = stringBuilder;
-					handler = new StringBuilder.AppendInterpolatedStringHandler(17, 3, stringBuilder);
-					handler.AppendLiteral("  ");
-					handler.AppendFormatted(text3);
-					handler.AppendLiteral(": exists=");
-					handler.AppendFormatted(File.Exists(text4));
-					handler.AppendLiteral(" size=");
-					handler.AppendFormatted(File.Exists(text4) ? new FileInfo(text4).Length : (-1));
-					stringBuilder4.AppendLine(ref handler);
-				}
-			}
-			bool loaded = text2 != null && File.Exists(Path.Combine(text2, "gtav_ng_key.dat")) && TryLoad(text2, "installed");
-			if (!loaded)
-			{
-				keyLog.AppendLine("installed keys did not load - forcing fresh additionals download…");
-				string text5 = await AdditionalsBootstrapper.ForceRefreshKeysAsync();
-				stringBuilder = keyLog;
-				StringBuilder stringBuilder5 = stringBuilder;
-				handler = new StringBuilder.AppendInterpolatedStringHandler(24, 1, stringBuilder);
-				handler.AppendLiteral("ForceRefreshKeysAsync → ");
-				handler.AppendFormatted(text5 ?? "<null/failed>");
-				stringBuilder5.AppendLine(ref handler);
-				if (text5 != null)
-				{
-					loaded = TryLoad(text5, "refreshed");
-				}
-			}
-			stringBuilder = keyLog;
-			StringBuilder stringBuilder6 = stringBuilder;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(17, 1, stringBuilder);
-			handler.AppendLiteral("FINAL keysLoaded=");
-			handler.AppendFormatted(loaded);
-			stringBuilder6.AppendLine(ref handler);
-			string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MiamiGraphics", "workdir", "backup", "dlc.rpf");
-			stringBuilder = keyLog;
-			StringBuilder stringBuilder7 = stringBuilder;
-			handler = new StringBuilder.AppendInterpolatedStringHandler(18, 1, stringBuilder);
-			handler.AppendLiteral("эталон test-open: ");
-			handler.AppendFormatted(TargetDlcEditor.TryDiagnosticOpen(path));
-			stringBuilder7.AppendLine(ref handler);
-		}
-		catch (Exception value)
-		{
-			StringBuilder stringBuilder = keyLog;
-			StringBuilder stringBuilder8 = stringBuilder;
-			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(22, 1, stringBuilder);
-			handler.AppendLiteral("[Keys] outer failure: ");
-			handler.AppendFormatted(value);
-			stringBuilder8.AppendLine(ref handler);
-		}
-		finally
-		{
+			var timer = System.Diagnostics.Stopwatch.StartNew();
+
+			await AdditionalsBootstrapper.EnsureAsync();
 			try
 			{
-				string path2 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MiamiGraphics", "keydiag.log");
-				Directory.CreateDirectory(Path.GetDirectoryName(path2));
-				File.WriteAllText(path2, $"[{DateTime.Now:u}]\n{keyLog}");
+				string text = AdditionalsResolver.FindAdditionalsRoot();
+				string text2 = ((text == null) ? null : Path.Combine(text, "keys"));
+				StringBuilder stringBuilder = keyLog;
+				StringBuilder stringBuilder2 = stringBuilder;
+				StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(16, 1, stringBuilder);
+				handler.AppendLiteral("additionalsRoot=");
+				handler.AppendFormatted(text ?? "<null>");
+				stringBuilder2.AppendLine(ref handler);
+				stringBuilder = keyLog;
+				StringBuilder stringBuilder3 = stringBuilder;
+				handler = new StringBuilder.AppendInterpolatedStringHandler(8, 1, stringBuilder);
+				handler.AppendLiteral("keysDir=");
+				handler.AppendFormatted(text2 ?? "<null>");
+				stringBuilder3.AppendLine(ref handler);
+				if (text2 != null)
+				{
+					string[] array = new string[5] { "gtav_aes_key.dat", "gtav_hash_lut.dat", "gtav_ng_key.dat", "gtav_ng_decrypt_tables.dat", "gtav_ng_encrypt_luts.dat" };
+					foreach (string text3 in array)
+					{
+						string text4 = Path.Combine(text2, text3);
+						stringBuilder = keyLog;
+						StringBuilder stringBuilder4 = stringBuilder;
+						handler = new StringBuilder.AppendInterpolatedStringHandler(17, 3, stringBuilder);
+						handler.AppendLiteral("  ");
+						handler.AppendFormatted(text3);
+						handler.AppendLiteral(": exists=");
+						handler.AppendFormatted(File.Exists(text4));
+						handler.AppendLiteral(" size=");
+						handler.AppendFormatted(File.Exists(text4) ? new FileInfo(text4).Length : (-1));
+						stringBuilder4.AppendLine(ref handler);
+					}
+				}
+				bool loaded = text2 != null && File.Exists(Path.Combine(text2, "gtav_ng_key.dat")) && TryLoad(text2, "installed");
+				if (!loaded)
+				{
+					keyLog.AppendLine("installed keys did not load - forcing fresh additionals download…");
+					string text5 = await AdditionalsBootstrapper.ForceRefreshKeysAsync();
+					stringBuilder = keyLog;
+					StringBuilder stringBuilder5 = stringBuilder;
+					handler = new StringBuilder.AppendInterpolatedStringHandler(24, 1, stringBuilder);
+					handler.AppendLiteral("ForceRefreshKeysAsync → ");
+					handler.AppendFormatted(text5 ?? "<null/failed>");
+					stringBuilder5.AppendLine(ref handler);
+					if (text5 != null)
+					{
+						loaded = TryLoad(text5, "refreshed");
+					}
+				}
+				stringBuilder = keyLog;
+				StringBuilder stringBuilder6 = stringBuilder;
+				handler = new StringBuilder.AppendInterpolatedStringHandler(17, 1, stringBuilder);
+				handler.AppendLiteral("FINAL keysLoaded=");
+				handler.AppendFormatted(loaded);
+				stringBuilder6.AppendLine(ref handler);
 			}
-			catch
+			catch (Exception value)
 			{
+				StringBuilder stringBuilder = keyLog;
+				StringBuilder stringBuilder8 = stringBuilder;
+				StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(22, 1, stringBuilder);
+				handler.AppendLiteral("[Keys] outer failure: ");
+				handler.AppendFormatted(value);
+				stringBuilder8.AppendLine(ref handler);
 			}
-		}
+			finally
+			{
+				try
+				{
+					string path2 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MiamiGraphics", "keydiag.log");
+					Directory.CreateDirectory(Path.GetDirectoryName(path2));
+					File.WriteAllText(path2, $"[{DateTime.Now:u}]\n{keyLog}");
+				}
+				catch
+				{
+				}
+			}
+			SessionLog.Info("startup", $"component preparation: {timer.ElapsedMilliseconds} ms");
+		});
+
 		_assetCache = new AssetCache();
 		AssetCache assetCache = _assetCache;
 		_assetIndexWarm = Task.Run(() =>
@@ -1420,6 +1436,8 @@ public partial class MainWindow : Window, IComponentConnector
 		{
 			SessionLog.Warn("wv2", "LaunchingExternalUriScheme недоступен в этом рантайме (" + ex3.GetType().Name + ") - внешние протоколы из iframe не перехватываются");
 		}
+		await componentPreparation;
+		SetSplashStatus("");
 		SupabaseClient supabase = new SupabaseClient();
 		string orCreate = DeviceIdService.GetOrCreate();
 		IAppSettingsRepository settingsRepo = new SupabaseAppSettingsRepository(supabase, orCreate);

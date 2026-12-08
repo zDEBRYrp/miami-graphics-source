@@ -230,7 +230,9 @@ public class App : Application
 		}
 		try
 		{
+			SessionLog.Info("startup", "begin path migration");
 			MiamiPathMigration.EnsureMiamiLayout();
+			SessionLog.Info("startup", "end path migration");
 		}
 		catch (Exception)
 		{
@@ -252,15 +254,21 @@ public class App : Application
 		};
 		try
 		{
+			SessionLog.Info("startup", "begin backup recovery");
 			OrphanBackupRecovery.Run();
+			SessionLog.Info("startup", "end backup recovery");
 		}
 		catch (Exception)
 		{
 		}
+		SessionLog.Info("startup", "begin predecessor wait");
 		WaitForPredecessor(e.Args);
+		SessionLog.Info("startup", "end predecessor wait");
 		try
 		{
+			SessionLog.Info("startup", "begin update leftovers");
 			DeltaUpdater.SweepDeltaLeftovers();
+			SessionLog.Info("startup", "end update leftovers");
 		}
 		catch (Exception)
 		{
